@@ -71,6 +71,12 @@ export default function UrlScanner({ onScanComplete }) {
     }
   };
 
+  const runSample = (sampleUrl, mode = 'full') => {
+    setUrlInput(sampleUrl);
+    setScanMode(mode);
+    handleScan(sampleUrl, mode);
+  };
+
   const getAlertIcon = (level) => {
     if (level === 'RED') return <ShieldAlert size={36} />;
     if (level === 'YELLOW') return <AlertTriangle size={36} />;
@@ -79,7 +85,7 @@ export default function UrlScanner({ onScanComplete }) {
 
   const getScoreColor = (score) => {
     if (score >= 0.65) return '#ef4444';
-    if (score >= 0.40) return '#eab308';
+    if (score >= 0.40) return '#f59e0b';
     return '#22c55e';
   };
 
@@ -97,10 +103,10 @@ export default function UrlScanner({ onScanComplete }) {
       {/* Scanner Input Card */}
       <div className="glass-panel scanner-card">
         <h2 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.25rem' }}>
-          Analyze Web Link & OSINT Footprint
+          Analyze Web Link & Network-Layer Infrastructure Correlation
         </h2>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
-          Test any website URL against XGBoost classification, Isolation Forest anomaly scoring, and deep threat intelligence.
+          Test any website URL against XGBoost classification, Isolation Forest anomaly scoring, and deep OSINT infrastructure correlation.
         </p>
 
         <div className="input-group">
@@ -119,6 +125,35 @@ export default function UrlScanner({ onScanComplete }) {
           >
             <Search size={18} />
             {loading ? 'Analyzing...' : 'Analyze URL'}
+          </button>
+        </div>
+
+        {/* 1-Click Quick Samples */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.85rem' }}>
+          <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>Quick Samples:</span>
+          <button
+            type="button"
+            className="btn-secondary"
+            style={{ fontSize: '0.75rem', padding: '0.3rem 0.65rem', borderRadius: '6px', borderColor: 'rgba(239, 68, 68, 0.4)', color: '#fca5a5', background: 'rgba(23, 38, 61, 0.7)' }}
+            onClick={() => runSample('http://paypal-security-update.xyz', 'full')}
+          >
+            🚨 Phishing Test
+          </button>
+          <button
+            type="button"
+            className="btn-secondary"
+            style={{ fontSize: '0.75rem', padding: '0.3rem 0.65rem', borderRadius: '6px', borderColor: 'rgba(34, 197, 94, 0.4)', color: '#86efac', background: 'rgba(23, 38, 61, 0.7)' }}
+            onClick={() => runSample('https://facebook.com', 'fast')}
+          >
+            ✅ Safe Test (Facebook)
+          </button>
+          <button
+            type="button"
+            className="btn-secondary"
+            style={{ fontSize: '0.75rem', padding: '0.3rem 0.65rem', borderRadius: '6px', borderColor: 'rgba(245, 158, 11, 0.4)', color: '#fcd34d', background: 'rgba(23, 38, 61, 0.7)' }}
+            onClick={() => runSample('http://192.168.1.1/login-verify-account.php', 'full')}
+          >
+            ⚠️ Suspicious IP Test
           </button>
         </div>
 
@@ -210,7 +245,7 @@ export default function UrlScanner({ onScanComplete }) {
         </div>
       )}
 
-      {/* Premium Cyber Dark Results View */}
+      {/* Results View */}
       {result && !loading && (
         <div style={{ marginTop: '1.5rem' }}>
           {/* Main Risk Banner */}
@@ -226,7 +261,7 @@ export default function UrlScanner({ onScanComplete }) {
                   {result.alert_level === 'GREEN' && 'Verified Safe Website'}
                 </div>
                 <div className="alert-desc">
-                  {result.alert_level === 'RED' && 'PhishGuard ML has strong evidence this domain is mimicking a known brand or deploying phishing kits.'}
+                  {result.alert_level === 'RED' && 'PhishScope ML has strong evidence this domain is mimicking a known brand or deploying phishing kits.'}
                   {result.alert_level === 'YELLOW' && 'This domain shows unusual structural patterns or brand-spoofing indicators.'}
                   {result.alert_level === 'GREEN' && 'No phishing or structural anomaly patterns detected on this domain.'}
                 </div>
@@ -250,7 +285,7 @@ export default function UrlScanner({ onScanComplete }) {
               {/* WHOIS & Credentials Card */}
               <div className="glass-panel osint-card">
                 <div className="osint-header">
-                  <Lock size={20} style={{ color: 'var(--accent-cyan)' }} />
+                  <Lock size={20} style={{ color: 'var(--platinum-silver)' }} />
                   WHOIS & Security Credentials
                 </div>
                 <table className="data-table">
@@ -284,8 +319,8 @@ export default function UrlScanner({ onScanComplete }) {
               {/* Infrastructure Footprint Card */}
               <div className="glass-panel osint-card">
                 <div className="osint-header">
-                  <Server size={20} style={{ color: 'var(--accent-blue)' }} />
-                  IP & Infrastructure Footprint
+                  <Server size={20} style={{ color: 'var(--platinum-silver)' }} />
+                  IP & Infrastructure Correlation
                 </div>
                 <table className="data-table">
                   <tbody>

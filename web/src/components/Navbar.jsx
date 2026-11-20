@@ -1,6 +1,5 @@
 import React from 'react';
 import { Shield, Globe, MessageSquare, History } from 'lucide-react';
-import { API_BASE_URL } from '../config';
 
 export default function Navbar({ activeTab, setActiveTab, apiStatus }) {
   return (
@@ -9,7 +8,15 @@ export default function Navbar({ activeTab, setActiveTab, apiStatus }) {
         <div className="brand-icon">
           <Shield size={22} />
         </div>
-        <span>PhishGuard <span style={{ fontSize: '0.8rem', color: 'var(--accent-cyan)', fontWeight: 600 }}>WEB PORTAL</span></span>
+        <div className="brand-text-block">
+          <div className="brand-title">
+            PhishScope
+            <span className="brand-pill">SYSTEM</span>
+          </div>
+          <span className="brand-sub">
+            Multimodal Phishing Detection & Network-Layer Infrastructure Correlation
+          </span>
+        </div>
       </a>
 
       <div className="tabs-nav">
@@ -19,6 +26,13 @@ export default function Navbar({ activeTab, setActiveTab, apiStatus }) {
         >
           <Globe size={18} />
           URL Inspector
+        </button>
+        <button
+          className={`tab-btn ${activeTab === 'text' ? 'active' : ''}`}
+          onClick={() => setActiveTab('text')}
+        >
+          <MessageSquare size={18} />
+          Email / Text Scanner
         </button>
         <button
           className={`tab-btn ${activeTab === 'history' ? 'active' : ''}`}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AlertTriangle, ShieldCheck, ShieldAlert, Sparkles } from 'lucide-react';
+import { AlertTriangle, ShieldCheck, ShieldAlert, Sparkles, MessageSquare } from 'lucide-react';
 import { safeFetch } from '../config';
 import { analyzeTextLocal } from '../utils/localAnalysis';
 
@@ -38,6 +38,11 @@ export default function TextAnalyzer({ onScanComplete }) {
     }
   };
 
+  const runSample = (sampleText) => {
+    setTextInput(sampleText);
+    handleAnalyzeText(sampleText);
+  };
+
   // Score calculations
   const phishingProb = result ? (
     result.phishing_probability !== undefined
@@ -52,36 +57,45 @@ export default function TextAnalyzer({ onScanComplete }) {
     <div>
       <div className="glass-panel scanner-card">
         <h2 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.25rem' }}>
-          Analyze Email & Text Phishing Intent
+          Multimodal Content Analysis: Email & Social Engineering Text
         </h2>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.25rem' }}>
-          Test any email snippet, SMS message, or chat text against transformer NLP classification and social engineering intent scoring.
+          Evaluate message content against NLP transformer classification and language-level intent markers.
         </p>
 
         <textarea
           className="text-analyzer-area"
-          placeholder="Paste email text, SMS, or suspicious message content here..."
+          placeholder="Paste email text, SMS lure, or suspicious message content here..."
           value={textInput}
           onChange={(e) => setTextInput(e.target.value)}
         />
 
-        <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', marginTop: '1rem' }}>
+        {/* 1-Click Quick Samples */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>Quick Samples:</span>
+            <button
+              type="button"
+              className="btn-secondary"
+              style={{ fontSize: '0.75rem', padding: '0.3rem 0.65rem', borderRadius: '6px', borderColor: 'rgba(239, 68, 68, 0.4)', color: '#fca5a5', background: 'rgba(23, 38, 61, 0.7)' }}
+              onClick={() => runSample('URGENT: Your account has been suspended! Click here immediately to verify your identity and enter your credentials or your account will be deleted within 24 hours.')}
+            >
+              🚨 Urgent Phishing Lure
+            </button>
+            <button
+              type="button"
+              className="btn-secondary"
+              style={{ fontSize: '0.75rem', padding: '0.3rem 0.65rem', borderRadius: '6px', borderColor: 'rgba(34, 197, 94, 0.4)', color: '#86efac', background: 'rgba(23, 38, 61, 0.7)' }}
+              onClick={() => runSample('Hi Alex, please find the finalized slides for tomorrow morning’s team sync attached. Let me know if you have any questions.')}
+            >
+              ✅ Legitimate Business Email
+            </button>
+          </div>
+
           <button
             className="btn-primary"
             disabled={loading || !textInput.trim()}
             onClick={() => handleAnalyzeText(textInput)}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              background: 'linear-gradient(135deg, #06b6d4, #3b82f6)',
-              color: '#ffffff',
-              border: 'none',
-              padding: '0.65rem 1.5rem',
-              borderRadius: '8px',
-              fontWeight: 700,
-              cursor: 'pointer'
-            }}
           >
             <Sparkles size={18} />
             {loading ? 'Classifying...' : 'Classify Text'}
@@ -93,10 +107,13 @@ export default function TextAnalyzer({ onScanComplete }) {
         <div className="glass-panel" style={{ marginTop: '1.5rem', textAlign: 'center', padding: '2.5rem' }}>
           <div className="pulse-dot" style={{ width: '16px', height: '16px', margin: '0 auto 1rem' }}></div>
           <h3 style={{ fontWeight: 700, fontSize: '1.1rem' }}>Evaluating Social Engineering Intent...</h3>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', marginTop: '0.5rem' }}>
+            Extracting semantic features, attention embeddings & transformer classification scores.
+          </p>
         </div>
       )}
 
-      {/* Cyber Dark Result Layout matching user screenshot */}
+      {/* Result Layout */}
       {result && !loading && (
         <div style={{ marginTop: '1.5rem' }}>
           {/* Main Threat Banner */}
