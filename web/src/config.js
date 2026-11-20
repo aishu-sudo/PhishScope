@@ -1,4 +1,4 @@
-const TUNNEL_URL = 'https://gif-trainer-protein-retrieve.trycloudflare.com';
+const TUNNEL_URL = 'https://emily-romantic-baltimore-reviewing.trycloudflare.com';
 const LOCAL_URL = 'http://127.0.0.1:8000';
 
 export const API_BASE_URL = TUNNEL_URL;
