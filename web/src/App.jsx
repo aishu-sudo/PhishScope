@@ -33,7 +33,7 @@ export default function App() {
   // Load history from localStorage
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('phishscope_history') || localStorage.getItem('phishguard_history');
+      const saved = localStorage.getItem('phishscope_history');
       if (saved) {
         setHistory(JSON.parse(saved));
       }
@@ -54,7 +54,6 @@ export default function App() {
     setHistory([]);
     try {
       localStorage.removeItem('phishscope_history');
-      localStorage.removeItem('phishguard_history');
     } catch (e) {}
   };
 

@@ -1,4 +1,4 @@
-// PhishGuard Standalone Client-Side AI & Rule Engine
+// PhishScope Standalone Client-Side AI & Rule Engine
 
 const ALLOWLIST = [
   'google.com', 'youtube.com', 'facebook.com', 'github.com', 'microsoft.com',

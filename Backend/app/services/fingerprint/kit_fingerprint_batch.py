@@ -12,7 +12,7 @@ from difflib import SequenceMatcher
 
 import requests
 
-_HEADERS = {"User-Agent": "Mozilla/5.0 (PhishGuard-Fingerprint)"}
+_HEADERS = {"User-Agent": "Mozilla/5.0 (PhishScope-Fingerprint)"}
 
 
 def _tag_skeleton(html):

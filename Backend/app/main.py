@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.routes import health, analyze
 from app.services.correlation.db import init_db
 
-app = FastAPI(title="PhishGuard API", version="1.0")
+app = FastAPI(title="PhishScope API", version="1.0")
 
 app.add_middleware(
     CORSMiddleware,

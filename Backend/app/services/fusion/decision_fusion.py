@@ -120,7 +120,7 @@ from app.config import BASE_DIR
 tranco_candidates = [
     BASE_DIR / "Research/data/Top Sites.csv",
     Path(__file__).resolve().parents[4] / "Research/data/Top Sites.csv",
-    Path(r"E:\CAPSTONE\PhishGuard_Friend\Research\data\Top Sites.csv"),
+    Path(r"E:\CAPSTONE\PhishScope\Research\data\Top Sites.csv"),
     Path(r"E:\Project Demo\Research\data\Top Sites.csv")
 ]
 

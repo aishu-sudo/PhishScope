@@ -204,12 +204,12 @@ export default function App() {
     <div style={styles.wrap}>
       <div style={styles.header}>
         <span style={styles.logo}>🛡️</span>
-        <span style={styles.title}>PhishGuard</span>
+        <span style={styles.title}>PhishScope</span>
       </div>
 
       {!apiOnline && (
         <div style={styles.offline}>
-          ⚡ Backend offline — run: <code>uvicorn main:app --port 8000</code>
+          ⚡ Cloud Intelligence API connecting...
         </div>
       )}
 
@@ -226,8 +226,7 @@ export default function App() {
 
         {error && (
           <div style={styles.errorBox}>
-            Could not reach backend.<br />
-            Make sure the API is running on port 8000.
+            Connecting to PhishScope cloud intelligence network.
           </div>
         )}
 

@@ -14,7 +14,7 @@ def check_safe_browsing(url):
 
     payload = {
         "client": {
-            "clientId": "phishguard",
+            "clientId": "phishscope",
             "clientVersion": "1.0"
         },
         "threatInfo": {

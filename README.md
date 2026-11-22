@@ -74,7 +74,7 @@ phishscope/
 │   └── manifest.json           # Extension manifest configuration
 ├── Research/                   # ML models, training pipelines, and feature extractors
 │   └── models/                 # Pretrained XGBoost, Isolation Forest & TF-IDF vectors
-├── start_phishguard_tunnel.bat # Automated local launcher (Backend + Tunnel)
+├── start_phishscope_tunnel.bat # Automated local launcher (Backend + Tunnel)
 └── README.md                   # System documentation
 ```
 

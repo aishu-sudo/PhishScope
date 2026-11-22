@@ -47,13 +47,13 @@ function applyLevelStyling(level, score) {
         levelIcon.textContent = "🚨";
         levelTitle.textContent = "Dangerous Phishing Website Detected";
         levelDescription.textContent =
-            "PhishGuard has strong evidence this website is attempting to steal passwords, OTPs, banking information, or personal data.";
+            "PhishScope has strong evidence this website is attempting to steal passwords, OTPs, banking information, or personal data.";
     } else if (level === "YELLOW") {
         container.classList.add("level-yellow");
         levelIcon.textContent = "⚠️";
         levelTitle.textContent = "Suspicious Website Detected";
         levelDescription.textContent =
-            "PhishGuard found some suspicious signals on this website. Review the details below before proceeding.";
+            "PhishScope found some suspicious signals on this website. Review the details below before proceeding.";
     }
 
     riskBox.textContent = "Risk Score: " + Math.round(Number(score || 0) * 100) + "%";

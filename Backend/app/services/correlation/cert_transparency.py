@@ -46,7 +46,7 @@ MAX_CERTS = 300           # crt.sh can return thousands for big brands
 
 _session = requests.Session()
 _session.headers.update({
-    "User-Agent": "PhishGuard-Investigator/1.0",
+    "User-Agent": "PhishScope-Investigator/1.0",
     "Accept": "application/json",
 })
 

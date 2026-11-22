@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: phishguard-api
+    name: phishscope-api
     env: docker
     plan: free
     region: singapore

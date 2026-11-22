@@ -4,4 +4,4 @@ router = APIRouter()
 
 @router.get("/health")
 def health():
-    return {"status": "ok", "service": "PhishGuard API"}
+    return {"status": "ok", "service": "PhishScope API"}

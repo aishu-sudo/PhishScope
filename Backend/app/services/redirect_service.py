@@ -15,7 +15,7 @@ def get_redirect_chain(url, timeout=6):
             url,
             timeout=timeout,
             allow_redirects=True,
-            headers={"User-Agent": "Mozilla/5.0 (PhishGuard-Investigator)"},
+            headers={"User-Agent": "Mozilla/5.0 (PhishScope-Investigator)"},
         )
         chain = [r.url for r in resp.history] + [resp.url]
         return {

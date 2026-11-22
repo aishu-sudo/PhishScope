@@ -71,7 +71,7 @@ def _probe_one(host, timeout=PY_TIMEOUT):
                 url,
                 timeout=timeout,
                 allow_redirects=True,
-                headers={"User-Agent": "Mozilla/5.0 (PhishGuard-Investigator)"},
+                headers={"User-Agent": "Mozilla/5.0 (PhishScope-Investigator)"},
             )
         except requests.RequestException:
             continue

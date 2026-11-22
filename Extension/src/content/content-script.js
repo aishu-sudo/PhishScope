@@ -1,4 +1,4 @@
-// PhishGuard content script.
+// PhishScope content script.
 //
 // The dismissable in-page banner has been removed. RED and YELLOW
 // results now both redirect to warning.html (see service-worker.js),

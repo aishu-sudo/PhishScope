@@ -1,7 +1,7 @@
-import { API_BASE, LOCAL_API_BASE } from "../utils/constants";
+import { PRIMARY_CLOUD_API, SECONDARY_CLOUD_API } from "../utils/constants";
 
-async function fetchWithFallback(endpoint, options, timeoutMs = 5000) {
-    const targets = [API_BASE, LOCAL_API_BASE];
+async function fetchWithFallback(endpoint, options, timeoutMs = 4500) {
+    const targets = [PRIMARY_CLOUD_API, SECONDARY_CLOUD_API];
     let lastError = null;
 
     for (const base of targets) {
@@ -24,24 +24,24 @@ async function fetchWithFallback(endpoint, options, timeoutMs = 5000) {
             clearTimeout(timer);
         }
     }
-    throw lastError || new Error(`API call failed for ${endpoint}`);
+    throw lastError || new Error(`Cloud API call failed for ${endpoint}`);
 }
 
-export async function predictURL(url, timeoutMs = 90000) {
+export async function predictURL(url, timeoutMs = 8000) {
     return fetchWithFallback("/predict/url", {
         method: "POST",
         body: JSON.stringify({ url }),
     }, timeoutMs);
 }
 
-export async function predictFast(url, timeoutMs = 5000) {
+export async function predictFast(url, timeoutMs = 4000) {
     return fetchWithFallback("/predict/fast", {
         method: "POST",
         body: JSON.stringify({ url }),
     }, timeoutMs);
 }
 
-export async function investigateURL(url, timeoutMs = 90000) {
+export async function investigateURL(url, timeoutMs = 12000) {
     return fetchWithFallback("/investigate", {
         method: "POST",
         body: JSON.stringify({ url }),

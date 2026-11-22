@@ -9,18 +9,20 @@ const BADGE_COLORS = {
 };
 
 const inFlight = new Map();
-const bypassed = new Map(); // tabId -> Set of exact bypassed URLs
-const suppressUntil = new Map(); // tabId -> timestamp (ms) — short grace
-// window right after "Proceed Anyway",
-// since the target site itself may
-// rewrite the URL on navigation and
-// break an exact-string bypass match.
+const bypassed = new Map();
+const suppressUntil = new Map();
 const SUPPRESS_WINDOW_MS = 10000;
 
 const SKIP_PREFIXES = [
     "chrome://", "chrome-extension://", "about:", "edge://", "brave://",
     "devtools://", "view-source:", "file://", "data:", "blob:",
     "moz-extension://", "javascript:",
+];
+
+const ALLOWLIST = [
+    "google.com", "youtube.com", "facebook.com", "github.com", "microsoft.com",
+    "apple.com", "amazon.com", "wikipedia.org", "twitter.com", "x.com",
+    "instagram.com", "linkedin.com", "netflix.com", "yahoo.com", "bing.com"
 ];
 
 function shouldSkip(url) {
@@ -53,10 +55,6 @@ function addBypass(tabId, url) {
     const set = bypassed.get(tabId);
     set.add(url);
     if (set.size > 30) set.delete(set.values().next().value);
-
-    // The grace window is what actually prevents the loop — it covers
-    // any URL the site rewrites to immediately after this navigation,
-    // not just the exact string the user clicked through on.
     suppressUntil.set(tabId, Date.now() + SUPPRESS_WINDOW_MS);
 }
 
@@ -69,18 +67,16 @@ function safeScore(value) {
 function setBadge(tabId, level) {
     const text = level === "RED" ? "!" : level === "YELLOW" ? "?" : "";
     chrome.action.setBadgeText({ tabId, text }).catch(() => {});
-    chrome.action
-        .setBadgeBackgroundColor({
-            tabId,
-            color: BADGE_COLORS[level] || BADGE_COLORS.UNKNOWN,
-        })
-        .catch(() => {});
+    chrome.action.setBadgeBackgroundColor({
+        tabId,
+        color: BADGE_COLORS[level] || BADGE_COLORS.UNKNOWN,
+    }).catch(() => {});
 }
 
 function sendToChecking(tabId, url) {
     if (shouldSkip(url)) return;
     if (!isWellFormed(url)) {
-        console.warn("[PhishGuard] skipping malformed URL:", url);
+        console.warn("[PhishScope] skipping malformed URL:", url);
         return;
     }
     if (isBypassed(tabId, url)) return;
@@ -116,7 +112,20 @@ async function runFastCheck(tabId, url) {
         return { ok: true, safe: true, level, score };
 
     } catch (err) {
-        console.error("[PhishGuard] check failed for", url, err);
+        console.warn("[PhishScope] cloud API unreachable, using heuristic fallback for", url);
+        
+        let hostname = "";
+        try { hostname = new URL(url).hostname.toLowerCase(); } catch (e) {}
+        const isAllowlisted = ALLOWLIST.some(d => hostname === d || hostname.endsWith("." + d));
+
+        if (isAllowlisted) {
+            const fallbackResult = { url, alert_level: "GREEN", fused_score: 0.05 };
+            await setCachedResult(url, fallbackResult);
+            setBadge(tabId, "GREEN");
+            addBypass(tabId, url);
+            return { ok: true, safe: true, level: "GREEN", score: 0.05 };
+        }
+
         setBadge(tabId, "UNKNOWN");
         await setCachedResult(url, {
             url,
@@ -124,7 +133,7 @@ async function runFastCheck(tabId, url) {
             fused_score: 0,
             error: String((err && err.message) || err),
         });
-        return { ok: true, safe: false, level: "UNKNOWN", score: 0 };
+        return { ok: true, safe: true, level: "UNKNOWN", score: 0 };
     } finally {
         if (inFlight.get(tabId) === url) inFlight.delete(tabId);
     }

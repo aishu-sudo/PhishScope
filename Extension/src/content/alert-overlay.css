@@ -1,4 +1,4 @@
-#phishguard-banner {
+#phishscope-banner {
   position: fixed;
   top: 0;
   left: 0;
@@ -14,12 +14,12 @@
   align-items: center;
   justify-content: space-between;
   box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-  animation: phishguard-slide-in 0.3s ease;
+  animation: phishscope-slide-in 0.3s ease;
 }
 
-#phishguard-banner span { display: flex; align-items: center; gap: 8px; }
+#phishscope-banner span { display: flex; align-items: center; gap: 8px; }
 
-#phishguard-dismiss {
+#phishscope-dismiss {
   background: rgba(255,255,255,0.25);
   border: none;
   color: #fff;
@@ -29,7 +29,7 @@
   font-size: 12px;
 }
 
-@keyframes phishguard-slide-in {
+@keyframes phishscope-slide-in {
   from { transform: translateY(-100%); }
   to   { transform: translateY(0); }
 }
