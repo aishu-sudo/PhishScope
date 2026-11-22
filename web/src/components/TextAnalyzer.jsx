@@ -70,7 +70,7 @@ export default function TextAnalyzer({ onScanComplete }) {
           onChange={(e) => setTextInput(e.target.value)}
         />
 
-        <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '1rem' }}>
+        <div className="text-analyzer-actions">
           <button
             className="btn-primary"
             disabled={loading || !textInput.trim()}

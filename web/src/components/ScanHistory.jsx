@@ -16,7 +16,7 @@ export default function ScanHistory({ history, onClearHistory }) {
 
   return (
     <div className="glass-panel" style={{ padding: '2rem' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+      <div className="history-header">
         <div>
           <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--color-primary)' }}>Recent Analysis History</h2>
           <p style={{ color: 'var(--color-accent)', fontSize: '0.85rem' }}>Stored locally in browser session ({history.length} scans)</p>
@@ -35,19 +35,14 @@ export default function ScanHistory({ history, onClearHistory }) {
           return (
             <div
               key={idx}
-              className="glass-panel"
+              className="glass-panel history-item"
               style={{
-                padding: '1rem 1.25rem',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                background: 'var(--color-surface)',
                 borderLeft: `4px solid ${
                   alertClass === 'RED' ? 'var(--color-danger)' : alertClass === 'YELLOW' ? 'var(--color-warn)' : 'var(--color-safe)'
                 }`,
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+              <div className="history-item-left">
                 <div
                   style={{
                     width: 38,
@@ -59,13 +54,14 @@ export default function ScanHistory({ history, onClearHistory }) {
                     alignItems: 'center',
                     justifyContent: 'center',
                     color: 'var(--color-primary)',
+                    flexShrink: 0,
                   }}
                 >
                   {isUrl ? <Globe size={18} /> : <MessageSquare size={18} />}
                 </div>
 
-                <div>
-                  <div style={{ fontFamily: isUrl ? 'var(--font-mono)' : 'var(--font-sans)', fontWeight: 600, fontSize: '0.9rem', color: 'var(--color-text)' }}>
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontFamily: isUrl ? 'var(--font-mono)' : 'var(--font-sans)', fontWeight: 600, fontSize: '0.9rem', color: 'var(--color-text)', wordBreak: 'break-all' }}>
                     {isUrl ? item.url : `"${item.textPreview}..."`}
                   </div>
                   <div style={{ fontSize: '0.75rem', color: 'var(--color-accent)', marginTop: '0.25rem' }}>
@@ -74,7 +70,7 @@ export default function ScanHistory({ history, onClearHistory }) {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+              <div className="history-item-right">
                 <span className={`tag-badge ${alertClass === 'RED' ? 'danger' : alertClass === 'YELLOW' ? 'warn' : 'success'}`}>
                   {alertClass === 'RED' ? 'PHISHING / HIGH RISK' : alertClass === 'YELLOW' ? 'SUSPICIOUS' : 'SAFE'}
                 </span>

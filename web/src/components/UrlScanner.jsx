@@ -129,7 +129,7 @@ export default function UrlScanner({ onScanComplete }) {
         </div>
 
         {/* Action Controls */}
-        <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1rem' }}>
+        <div className="scanner-mode-buttons">
           <button
             className={`btn-secondary ${scanMode === 'full' ? 'active' : ''}`}
             onClick={() => {
