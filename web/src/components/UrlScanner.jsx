@@ -103,10 +103,10 @@ export default function UrlScanner({ onScanComplete }) {
       {/* Scanner Input Card */}
       <div className="glass-panel scanner-card">
         <h2 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.25rem' }}>
-          Analyze Web Link & Network-Layer Infrastructure Correlation
+          Analyze Web Link & Network Routing Correlation
         </h2>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
-          Test any website URL against XGBoost classification, Isolation Forest anomaly scoring, and deep OSINT infrastructure correlation.
+          Test any website URL against XGBoost classification, Isolation Forest anomaly scoring, and deep network routing correlation.
         </p>
 
         <div className="input-group">
@@ -320,7 +320,7 @@ export default function UrlScanner({ onScanComplete }) {
               <div className="glass-panel osint-card">
                 <div className="osint-header">
                   <Server size={20} style={{ color: 'var(--platinum-silver)' }} />
-                  IP & Infrastructure Correlation
+                  IP & Network Routing Correlation
                 </div>
                 <table className="data-table">
                   <tbody>

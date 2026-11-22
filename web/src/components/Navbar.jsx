@@ -14,7 +14,7 @@ export default function Navbar({ activeTab, setActiveTab, apiStatus }) {
             <span className="brand-pill">SYSTEM</span>
           </div>
           <span className="brand-sub">
-            Multimodal Phishing Detection & Network-Layer Infrastructure Correlation
+            A System for Detecting Phishing & Network Routing Using Machine Learning
           </span>
         </div>
       </a>

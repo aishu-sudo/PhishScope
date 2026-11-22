@@ -1,6 +1,6 @@
-# 🛡️ PhishScope: A Multimodal Phishing Detection and Network-Layer Infrastructure Correlation System
+# 🛡️ PhishScope: A System for Detecting Phishing and Network Routing Using Machine Learning
 
-**PhishScope** is an advanced, multimodal cybersecurity intelligence platform engineered to detect phishing threats, brand impersonation attacks, and deceptive social engineering lures in real time. It correlates network-layer infrastructure signals (DNS records, WHOIS registrant footprints, SSL certificate transparency, autonomous system IP hosting) with supervised machine learning, unsupervised anomaly detection, and transformer-based NLP.
+**PhishScope** is an advanced, multimodal cybersecurity intelligence platform engineered to detect phishing threats, brand impersonation attacks, and deceptive social engineering lures in real time. It correlates network routing and infrastructure signals (DNS records, WHOIS registrant footprints, SSL certificate transparency, autonomous system IP routing) with supervised machine learning, unsupervised anomaly detection, and transformer-based NLP.
 
 ---
 
@@ -22,9 +22,9 @@
                |                                  |                                  |                                  |
                v                                  v                                  v                                  v
     +--------------------+             +--------------------+             +--------------------+             +--------------------+
-    |  XGBoost Classifier|             |  Isolation Forest  |             |  Transformer NLP   |             |  OSINT Correlation|
-    |  Lexical & Domain  |             |  Unsupervised      |             |  Deceptive Intent  |             |  DNS • WHOIS • SSL |
-    |  Supervised Risk   |             |  Anomaly Scoring   |             |  Semantic Analysis |             |  IP • ASN Routing  |
+    |  XGBoost Classifier|             |  Isolation Forest  |             |  Transformer NLP   |             |  Network Routing   |
+    |  Lexical & Domain  |             |  Unsupervised      |             |  Deceptive Intent  |             |  Correlation       |
+    |  Supervised Risk   |             |  Anomaly Scoring   |             |  Semantic Analysis |             |  DNS • WHOIS • IP  |
     +--------------------+             +--------------------+             +--------------------+             +--------------------+
 ```
 
@@ -32,15 +32,15 @@
 
 ## 🚀 Key Capabilities & Modules
 
-1. **Multimodal Analysis Engine**:
-   - **Network-Layer Infrastructure Correlation**: Real-time cross-validation of target domain WHOIS data, creation age, SSL certificate validity/issuers, DNS resolving records, IP addresses, and Autonomous System Numbers (ASN).
+1. **Multimodal Analysis & Network Routing Engine**:
+   - **Network Routing & Infrastructure Correlation**: Real-time cross-validation of target domain WHOIS data, creation age, SSL certificate validity/issuers, DNS resolving records, IP addresses, and Autonomous System Numbers (ASN).
    - **Lexical & Structural URL Feature Extraction**: Evaluates 30+ lexical indicators including Shannon entropy, brand token distance, masked URL shorteners, subdomains, and suspicious Top-Level Domains (TLDs).
    - **Semantic & Social Engineering Text Classifier**: Evaluates email lures, SMS alerts, and spear-phishing content using transformer NLP attention mechanisms.
    - **Unsupervised Anomaly Detection**: Isolation Forest identifies novel, zero-day phishing patterns that diverge from baseline legitimate web traffic distributions.
 
 2. **Official "Midnight & Silver" Executive UI**:
    - Built with modern React and Tailwind-grade custom CSS following the executive Midnight Navy (`#101B2D`), Deep Navy (`#17263D`), Steel Blue (`#34465F`), and Platinum Silver (`#BFC7D5`) design language.
-   - Real-time score gauges, OSINT footprint tables, and 1-click test scenarios (Phishing Lure, Safe Facebook, Suspicious IP).
+   - Real-time score gauges, network routing tables, and 1-click test scenarios (Phishing Lure, Safe Facebook, Suspicious IP).
 
 3. **Chrome Extension (Manifest V3)**:
    - High-speed pre-navigation inspection and background heuristic scoring.
@@ -107,5 +107,9 @@ Open **`http://localhost:5173`** in your browser.
 ---
 
 ## 👥 Authors & Research Team
-* **Md. Maruf Ahmed Anik** ([@marufahmedanik](https://github.com/marufahmedanik))
-* Capstone Research Project: *PhishScope - A Multimodal Phishing Detection and Network-Layer Infrastructure Correlation System*
+* **Md. Maruf Ahmed Anik** — [@marufahmedanik](https://github.com/marufahmedanik)
+* **Aishoo Zaman** — [@aishu-sudo](https://github.com/aishu-sudo)
+* **British Meghla** — [@britishmeghla](https://github.com/britishmeghla)
+* **Akib** — [@its-akib](https://github.com/its-akib)
+
+*Capstone Research Project: PhishScope: A System for Detecting Phishing and Network Routing Using Machine Learning*
