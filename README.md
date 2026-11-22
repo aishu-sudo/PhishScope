@@ -108,8 +108,9 @@ Open **`http://localhost:5173`** in your browser.
 
 ## 👥 Authors & Research Team
 * **Md. Maruf Ahmed Anik** — [@marufahmedanik](https://github.com/marufahmedanik)
-* **Aishoo Zaman** — [@aishu-sudo](https://github.com/aishu-sudo)
-* **British Meghla** — [@britishmeghla](https://github.com/britishmeghla)
-* **Akib** — [@its-akib](https://github.com/its-akib)
+* **MD Arham Jawad Akib** — [@its-akib](https://github.com/its-akib)
+* **Jannatul Ferdaus Oishi** — [@aishu-sudo](https://github.com/aishu-sudo)
+* **Mahin Ahmed Meghla** — [@britishmeghla](https://github.com/britishmeghla)
+
 
 *Capstone Research Project: PhishScope: A System for Detecting Phishing and Network Routing Using Machine Learning*
