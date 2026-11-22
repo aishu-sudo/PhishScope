@@ -63,7 +63,6 @@ export default function App() {
 
       <main className="main-wrapper">
         <div className="hero-banner">
-          <div className="hero-tag">ENGINEERED FOR EXCELLENCE • MIDNIGHT & SILVER</div>
           <h1 className="hero-title">PhishScope</h1>
           <p className="hero-tagline">
             A System for Detecting Phishing and Network Routing Using Machine Learning
@@ -80,10 +79,10 @@ export default function App() {
         )}
 
         <footer className="footer-container">
-          <p style={{ fontWeight: 700, color: 'var(--pure-white)', fontSize: '0.95rem' }}>
+          <p style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.95rem' }}>
             PhishScope: A System for Detecting Phishing and Network Routing Using Machine Learning
           </p>
-          <p style={{ marginTop: '0.4rem', fontSize: '0.85rem', color: 'var(--platinum-silver)' }}>
+          <p style={{ marginTop: '0.4rem', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
             Md. Maruf Ahmed Anik • MD Arham Jawad Akib • Jannatul Ferdaus Oishi • Mahin Ahmed Meghla
           </p>
           <p style={{ marginTop: '0.25rem', fontSize: '0.8rem', color: 'var(--text-dim)' }}>

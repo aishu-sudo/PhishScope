@@ -5,9 +5,9 @@ export default function ScanHistory({ history, onClearHistory }) {
   if (!history || history.length === 0) {
     return (
       <div className="glass-panel" style={{ padding: '3.5rem', textAlign: 'center' }}>
-        <History size={48} style={{ color: 'var(--platinum-silver)', marginBottom: '1rem', opacity: 0.7 }} />
-        <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--pure-white)', marginBottom: '0.5rem' }}>No Scan History Yet</h3>
-        <p style={{ color: 'var(--cloud-grey)', fontSize: '0.9rem' }}>
+        <History size={48} style={{ color: 'var(--color-accent)', marginBottom: '1rem', opacity: 0.7 }} />
+        <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--color-primary)', marginBottom: '0.5rem' }}>No Scan History Yet</h3>
+        <p style={{ color: 'var(--color-accent)', fontSize: '0.9rem' }}>
           Analyze a URL or email snippet using the scanner tabs above. Your history will be recorded locally.
         </p>
       </div>
@@ -18,11 +18,11 @@ export default function ScanHistory({ history, onClearHistory }) {
     <div className="glass-panel" style={{ padding: '2rem' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
         <div>
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--pure-white)' }}>Recent Multimodal Analysis History</h2>
-          <p style={{ color: 'var(--platinum-silver)', fontSize: '0.85rem' }}>Stored locally in browser session ({history.length} scans)</p>
+          <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--color-primary)' }}>Recent Analysis History</h2>
+          <p style={{ color: 'var(--color-accent)', fontSize: '0.85rem' }}>Stored locally in browser session ({history.length} scans)</p>
         </div>
 
-        <button className="btn-secondary" onClick={onClearHistory} style={{ color: '#fca5a5', borderColor: 'rgba(239, 68, 68, 0.4)' }}>
+        <button className="btn-secondary" onClick={onClearHistory} style={{ color: '#DC2626', borderColor: '#FECACA' }}>
           <Trash2 size={16} /> Clear History
         </button>
       </div>
@@ -41,7 +41,7 @@ export default function ScanHistory({ history, onClearHistory }) {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                background: 'var(--midnight-navy)',
+                background: 'var(--color-surface)',
                 borderLeft: `4px solid ${
                   alertClass === 'RED' ? 'var(--color-danger)' : alertClass === 'YELLOW' ? 'var(--color-warn)' : 'var(--color-safe)'
                 }`,
@@ -53,23 +53,23 @@ export default function ScanHistory({ history, onClearHistory }) {
                     width: 38,
                     height: 38,
                     borderRadius: 8,
-                    background: 'var(--deep-navy)',
-                    border: '1px solid var(--steel-blue)',
+                    background: 'var(--color-background)',
+                    border: '1px solid var(--color-border)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: 'var(--platinum-silver)',
+                    color: 'var(--color-primary)',
                   }}
                 >
                   {isUrl ? <Globe size={18} /> : <MessageSquare size={18} />}
                 </div>
 
                 <div>
-                  <div style={{ fontFamily: isUrl ? 'var(--font-mono)' : 'var(--font-sans)', fontWeight: 600, fontSize: '0.9rem', color: 'var(--pure-white)' }}>
+                  <div style={{ fontFamily: isUrl ? 'var(--font-mono)' : 'var(--font-sans)', fontWeight: 600, fontSize: '0.9rem', color: 'var(--color-text)' }}>
                     {isUrl ? item.url : `"${item.textPreview}..."`}
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--platinum-silver)', marginTop: '0.25rem' }}>
-                    {new Date(item.timestamp).toLocaleString()} • {isUrl ? 'Network-Layer URL Scan' : 'Multimodal Text NLP Scan'}
+                  <div style={{ fontSize: '0.75rem', color: 'var(--color-accent)', marginTop: '0.25rem' }}>
+                    {new Date(item.timestamp).toLocaleString()} • {isUrl ? 'Network Routing URL Scan' : 'Multimodal Text NLP Scan'}
                   </div>
                 </div>
               </div>
@@ -83,7 +83,7 @@ export default function ScanHistory({ history, onClearHistory }) {
                     href={item.url}
                     target="_blank"
                     rel="noreferrer"
-                    style={{ color: 'var(--platinum-silver)', textDecoration: 'none' }}
+                    style={{ color: 'var(--color-accent)', textDecoration: 'none' }}
                   >
                     <ExternalLink size={16} />
                   </a>

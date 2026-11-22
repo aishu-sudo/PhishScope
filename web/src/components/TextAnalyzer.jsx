@@ -70,28 +70,7 @@ export default function TextAnalyzer({ onScanComplete }) {
           onChange={(e) => setTextInput(e.target.value)}
         />
 
-        {/* 1-Click Quick Samples */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>Quick Samples:</span>
-            <button
-              type="button"
-              className="btn-secondary"
-              style={{ fontSize: '0.75rem', padding: '0.3rem 0.65rem', borderRadius: '6px', borderColor: 'rgba(239, 68, 68, 0.4)', color: '#fca5a5', background: 'rgba(23, 38, 61, 0.7)' }}
-              onClick={() => runSample('URGENT: Your account has been suspended! Click here immediately to verify your identity and enter your credentials or your account will be deleted within 24 hours.')}
-            >
-              🚨 Urgent Phishing Lure
-            </button>
-            <button
-              type="button"
-              className="btn-secondary"
-              style={{ fontSize: '0.75rem', padding: '0.3rem 0.65rem', borderRadius: '6px', borderColor: 'rgba(34, 197, 94, 0.4)', color: '#86efac', background: 'rgba(23, 38, 61, 0.7)' }}
-              onClick={() => runSample('Hi Alex, please find the finalized slides for tomorrow morning’s team sync attached. Let me know if you have any questions.')}
-            >
-              ✅ Legitimate Business Email
-            </button>
-          </div>
-
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '1rem' }}>
           <button
             className="btn-primary"
             disabled={loading || !textInput.trim()}
