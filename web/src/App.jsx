@@ -84,7 +84,7 @@ export default function App() {
             PhishScope: A System for Detecting Phishing and Network Routing Using Machine Learning
           </p>
           <p style={{ marginTop: '0.4rem', fontSize: '0.85rem', color: 'var(--platinum-silver)' }}>
-            Md. Maruf Ahmed Anik • Aishoo Zaman • British Meghla • Akib
+            Md. Maruf Ahmed Anik • MD Arham Jawad Akib • Jannatul Ferdaus Oishi • Mahin Ahmed Meghla
           </p>
           <p style={{ marginTop: '0.25rem', fontSize: '0.8rem', color: 'var(--text-dim)' }}>
             Powered by FastAPI Backend • Multi-Model XGBoost & Isolation Forest • HuggingFace Transformers • Network Routing Correlation
