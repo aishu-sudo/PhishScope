@@ -2,11 +2,12 @@ import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import UrlScanner from './components/UrlScanner';
 import TextAnalyzer from './components/TextAnalyzer';
+import NetworkTrace from './components/NetworkTrace';
 import ScanHistory from './components/ScanHistory';
 import { API_BASE_URL } from './config';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('url'); // 'url', 'text', 'history'
+  const [activeTab, setActiveTab] = useState('url'); // 'url', 'text', 'network', 'history'
   const [apiStatus, setApiStatus] = useState('connected');
   const [history, setHistory] = useState([]);
 
@@ -74,6 +75,7 @@ export default function App() {
 
         {activeTab === 'url' && <UrlScanner onScanComplete={handleScanComplete} />}
         {activeTab === 'text' && <TextAnalyzer onScanComplete={handleScanComplete} />}
+        {activeTab === 'network' && <NetworkTrace onScanComplete={handleScanComplete} />}
         {activeTab === 'history' && (
           <ScanHistory history={history} onClearHistory={handleClearHistory} />
         )}

@@ -1,13 +1,12 @@
 import React from 'react';
-import { Shield, Globe, MessageSquare, History } from 'lucide-react';
+import { Globe, MessageSquare, History, Network } from 'lucide-react';
+import logoSvg from '../assets/logo.svg';
 
 export default function Navbar({ activeTab, setActiveTab, apiStatus }) {
   return (
     <header className="header-container">
       <a href="#" className="brand-logo">
-        <div className="brand-icon">
-          <Shield size={22} />
-        </div>
+        <img src={logoSvg} alt="PhishScope Logo" className="brand-icon-img" />
         <div className="brand-text-block">
           <div className="brand-title">
             PhishScope
@@ -33,6 +32,13 @@ export default function Navbar({ activeTab, setActiveTab, apiStatus }) {
         >
           <MessageSquare size={18} />
           Email / Text Scanner
+        </button>
+        <button
+          className={`tab-btn ${activeTab === 'network' ? 'active' : ''}`}
+          onClick={() => setActiveTab('network')}
+        >
+          <Network size={18} />
+          Network Trace
         </button>
         <button
           className={`tab-btn ${activeTab === 'history' ? 'active' : ''}`}
