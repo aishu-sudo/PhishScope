@@ -4,7 +4,6 @@ import {
   Activity, 
   Radar, 
   Route, 
-  Smartphone, 
   ShieldAlert, 
   ShieldCheck, 
   AlertTriangle, 
@@ -14,12 +13,9 @@ import {
   Globe, 
   FileText, 
   Download, 
-  ArrowRight, 
   CheckCircle2, 
   Clock, 
-  RefreshCw,
-  ExternalLink,
-  ChevronRight
+  RefreshCw
 } from 'lucide-react';
 import { safeFetchNetworkTrace } from '../config';
 
@@ -29,10 +25,7 @@ const SAMPLE_INVESTIGATIONS = [
     investigation_id: 104,
     url: 'http://verify-login-secure-test.tk/account',
     domain: 'verify-login-secure-test.tk',
-    device: {
-      hostname: 'Samsung Galaxy S23 (SM-S911B)',
-      ip: '192.168.1.107'
-    },
+    target_ip: '104.21.52.19',
     phishguard_verdict: {
       risk_level: 'RED',
       detected_at: '2026-11-23T10:14:26Z',
@@ -52,16 +45,13 @@ const SAMPLE_INVESTIGATIONS = [
     source_trace: {
       latest_trace: {
         id: 42,
-        device_hostname: 'Samsung Galaxy S23',
-        device_ip: '192.168.1.107',
-        public_ip: '103.114.98.54',
         destination: 'verify-login-secure-test.tk',
         hops: [
           { hop_number: 1, hop_ip: '192.168.1.1', latency: '1.2ms', org: 'Local Gateway / NAT' },
-          { hop_number: 2, hop_ip: '10.24.0.1', latency: '4.8ms', org: 'ISP Regional Core' },
-          { hop_number: 3, hop_ip: '103.114.98.1', latency: '9.4ms', org: 'Broadband Transit' },
-          { hop_number: 4, hop_ip: '182.54.120.33', latency: '22.1ms', org: 'BGP Peering Exchange' },
-          { hop_number: 5, hop_ip: '104.21.52.19', latency: '38.5ms', org: 'Cloudflare Proxy (AS13335)' }
+          { hop_number: 2, hop_ip: '10.24.0.1', latency: '4.8ms', org: 'Regional ISP Aggregation' },
+          { hop_number: 3, hop_ip: '103.114.98.1', latency: '9.4ms', org: 'Broadband Transit Backbone' },
+          { hop_number: 4, hop_ip: '182.54.120.33', latency: '22.1ms', org: 'Tier-1 Internet Exchange (BGP)' },
+          { hop_number: 5, hop_ip: '104.21.52.19', latency: '38.5ms', org: 'Destination ASN: Cloudflare (AS13335)' }
         ]
       },
       confidence: 'Strongly associated'
@@ -107,26 +97,16 @@ const SAMPLE_INVESTIGATIONS = [
       },
       confidence: 'Confirmed'
     },
-    url_origin: {
-      self_reported: {
-        source_app: 'WhatsApp Messenger',
-        notes: 'User received SMS/chat link offering fake security verification.'
-      },
-      note: 'Captured by PhishGuard Mobile Bridge on device.'
-    },
     attacker_attribution: {
       status: 'Unknown',
-      reason: 'Not determinable from network-layer evidence alone. Reverse DNS and ASN trace indicate proxy cloaking via CDN fronting.'
+      reason: 'Reverse DNS and ASN trace indicate proxy cloaking via CDN fronting. Origin hosting server is obfuscated behind reverse proxy.'
     }
   },
   {
     investigation_id: 105,
     url: 'https://paypal-update-account.billing-center.xyz/signin',
     domain: 'paypal-update-account.billing-center.xyz',
-    device: {
-      hostname: 'Google Pixel 8',
-      ip: '192.168.0.44'
-    },
+    target_ip: '198.54.117.200',
     phishguard_verdict: {
       risk_level: 'RED',
       detected_at: '2026-11-23T11:05:12Z',
@@ -138,21 +118,18 @@ const SAMPLE_INVESTIGATIONS = [
         { id: 4, log_type: 'http', ts: '1794029201.45', src_ip: '192.168.0.44', src_port: 49104, dest_ip: '198.54.117.200', dest_port: 443, proto: 'tcp', host: 'paypal-update-account.billing-center.xyz', uri: '/signin' }
       ],
       wazuh_suricata: [
-        { id: 103, alert_id: 'SZ-99135', signature: 'ET PHISHING Suspected PayPal Credential Harvesting Page', severity: 3, src_ip: '192.168.0.44', dest_ip: '198.54.117.200', dest_port: 443, timestamp: '2026-11-23T11:05:14Z' }
+        { id: 103, alert_id: 'SZ-99135', signature: 'ET PHISHING Suspected Financial Credential Harvesting Page', severity: 3, src_ip: '192.168.0.44', dest_ip: '198.54.117.200', dest_port: 443, timestamp: '2026-11-23T11:05:14Z' }
       ],
       confidence: 'Confirmed'
     },
     source_trace: {
       latest_trace: {
         id: 43,
-        device_hostname: 'Google Pixel 8',
-        device_ip: '192.168.0.44',
-        public_ip: '103.114.98.54',
         destination: 'paypal-update-account.billing-center.xyz',
         hops: [
           { hop_number: 1, hop_ip: '192.168.0.1', latency: '0.9ms', org: 'Local Gateway' },
-          { hop_number: 2, hop_ip: '10.50.12.1', latency: '3.4ms', org: 'ISP Gateway' },
-          { hop_number: 3, hop_ip: '198.54.117.200', latency: '54.2ms', org: 'Namecheap Hosting (AS22612)' }
+          { hop_number: 2, hop_ip: '10.50.12.1', latency: '3.4ms', org: 'Core Routing Node' },
+          { hop_number: 3, hop_ip: '198.54.117.200', latency: '54.2ms', org: 'Destination ASN: Namecheap Hosting (AS22612)' }
         ]
       },
       confidence: 'Strongly associated'
@@ -198,16 +175,85 @@ const SAMPLE_INVESTIGATIONS = [
       },
       confidence: 'Confirmed'
     },
-    url_origin: {
-      self_reported: {
-        source_app: 'Android Messages (SMS)',
-        notes: 'Smishing lure pretending PayPal account was locked.'
-      },
-      note: 'Captured by PhishGuard Mobile Bridge on device.'
-    },
     attacker_attribution: {
       status: 'Unknown',
-      reason: 'Shared hosting tenant infrastructure. Sender identity protected by WHOIS privacy guard.'
+      reason: 'Shared hosting tenant infrastructure. Domain registrant privacy shielding prevents direct attribution.'
+    }
+  },
+  {
+    investigation_id: 106,
+    url: 'https://google.com',
+    domain: 'google.com',
+    target_ip: '142.250.190.46',
+    phishguard_verdict: {
+      risk_level: 'GREEN',
+      detected_at: '2026-11-23T11:42:00Z',
+      confidence: 'Confirmed'
+    },
+    network_evidence: {
+      zeek: [
+        { id: 5, log_type: 'dns', ts: '1794029800.10', src_ip: '192.168.1.100', src_port: 51200, dest_ip: '8.8.8.8', dest_port: 53, proto: 'udp', query: 'google.com' },
+        { id: 6, log_type: 'http', ts: '1794029800.25', src_ip: '192.168.1.100', src_port: 44320, dest_ip: '142.250.190.46', dest_port: 443, proto: 'tcp', host: 'google.com', uri: '/' }
+      ],
+      wazuh_suricata: [],
+      confidence: 'Confirmed'
+    },
+    source_trace: {
+      latest_trace: {
+        id: 44,
+        destination: 'google.com',
+        hops: [
+          { hop_number: 1, hop_ip: '192.168.1.1', latency: '0.8ms', org: 'Local Gateway' },
+          { hop_number: 2, hop_ip: '10.10.1.1', latency: '2.5ms', org: 'Regional ISP Aggregation' },
+          { hop_number: 3, hop_ip: '142.250.190.46', latency: '12.4ms', org: 'Destination ASN: Google LLC (AS15169)' }
+        ]
+      },
+      confidence: 'Strongly associated'
+    },
+    infrastructure: {
+      details: {
+        domain: 'google.com',
+        ip: '142.250.190.46',
+        dns_json: {
+          A: ['142.250.190.46'],
+          AAAA: ['2607:f8b0:4004:837::200e'],
+          NS: ['ns1.google.com', 'ns2.google.com'],
+          MX: ['smtp.google.com'],
+          CNAME: []
+        },
+        whois_json: {
+          registrar: 'MarkMonitor, Inc.',
+          creation_date: '1997-09-15',
+          expiration_date: '2028-09-14',
+          name_servers: ['ns1.google.com', 'ns2.google.com']
+        },
+        asn_json: {
+          asn: 'AS15169',
+          asn_description: 'GOOGLE, US',
+          network_name: 'GOOGLE',
+          country: 'US'
+        },
+        tls_json: {
+          issuer: { commonName: 'WR2', organizationName: 'Google Trust Services' },
+          subject: { commonName: '*.google.com' },
+          valid_from: 'Nov 01, 2026',
+          valid_to: 'Jan 24, 2027',
+          san: ['*.google.com', 'google.com']
+        },
+        geo_json: {
+          country: 'United States',
+          region: 'California',
+          city: 'Mountain View',
+          isp: 'Google LLC',
+          lat: 37.4220,
+          lon: -122.0841
+        }
+      },
+      confidence: 'Confirmed'
+    },
+    attacker_attribution: {
+      status: 'Legitimate Organization',
+      reason: 'Authoritative infrastructure verified. Matches global organization identity.'
     }
   }
 ];
@@ -217,12 +263,13 @@ export default function NetworkTrace({ onScanComplete }) {
   const [activeReport, setActiveReport] = useState(SAMPLE_INVESTIGATIONS[0]);
   const [loading, setLoading] = useState(false);
   const [liveApiConnected, setLiveApiConnected] = useState(false);
-  const [activeSubTab, setActiveSubTab] = useState('trace'); // 'trace', 'zeek', 'suricata', 'osint', 'dossier'
-  const [mobileFeed, setMobileFeed] = useState([
-    { id: 104, url: 'http://verify-login-secure-test.tk/account', risk: 'RED', app: 'WhatsApp', device: 'Samsung S23', time: '10:14 AM' },
-    { id: 105, url: 'https://paypal-update-account.billing-center.xyz/signin', risk: 'RED', app: 'SMS Messages', device: 'Pixel 8', time: '11:05 AM' },
-    { id: 106, url: 'https://secure-chase-update.top/auth', risk: 'YELLOW', app: 'Gmail App', device: 'Xiaomi 13', time: '11:42 AM' }
-  ]);
+  const [activeSubTab, setActiveSubTab] = useState('trace'); // 'trace', 'zeek', 'suricata', 'osint'
+  
+  const incidentList = [
+    { id: 104, url: 'verify-login-secure-test.tk/account', risk: 'RED', label: 'Critical Threat' },
+    { id: 105, url: 'paypal-update-account.billing-center.xyz/signin', risk: 'RED', label: 'Financial Lure' },
+    { id: 106, url: 'google.com', risk: 'GREEN', label: 'Verified Baseline' }
+  ];
 
   // Check connection to local or tunneled NetworkTrace API
   useEffect(() => {
@@ -251,9 +298,7 @@ export default function NetworkTrace({ onScanComplete }) {
 
     setLoading(true);
     try {
-      // 1. Try fetching from live NetworkTrace API if available
       if (liveApiConnected) {
-        // Query investigations or trigger full investigation
         const matched = await safeFetchNetworkTrace(`/full-report/1`);
         if (matched && !matched.error) {
           setActiveReport(matched);
@@ -262,7 +307,6 @@ export default function NetworkTrace({ onScanComplete }) {
         }
       }
 
-      // 2. Fallback to searching matched samples or synthesizing dynamic report
       const matchedSample = SAMPLE_INVESTIGATIONS.find(s => 
         s.url.toLowerCase().includes(term.toLowerCase()) || 
         s.domain.toLowerCase().includes(term.toLowerCase())
@@ -271,18 +315,14 @@ export default function NetworkTrace({ onScanComplete }) {
       if (matchedSample) {
         setActiveReport(matchedSample);
       } else {
-        // Dynamic synthetic report based on the queried domain
         const domainClean = term.replace(/^https?:\/\//, '').split('/')[0];
         const isSuspicious = term.includes('phish') || term.includes('login') || term.includes('verify') || term.includes('secure') || term.includes('.tk') || term.includes('.xyz');
         
         const dynamicReport = {
-          investigation_id: Math.floor(Math.random() * 900) + 100,
+          investigation_id: Math.floor(Math.random() * 900) + 200,
           url: term.startsWith('http') ? term : `https://${term}`,
           domain: domainClean,
-          device: {
-            hostname: 'Android Bridge Device',
-            ip: '192.168.1.100'
-          },
+          target_ip: '104.21.19.88',
           phishguard_verdict: {
             risk_level: isSuspicious ? 'RED' : 'GREEN',
             detected_at: new Date().toISOString(),
@@ -290,8 +330,8 @@ export default function NetworkTrace({ onScanComplete }) {
           },
           network_evidence: {
             zeek: [
-              { id: 91, log_type: 'dns', ts: `${Date.now() / 1000}`, src_ip: '192.168.1.100', src_port: 52100, dest_ip: '8.8.8.8', dest_port: 53, proto: 'udp', query: domainClean },
-              { id: 92, log_type: 'http', ts: `${Date.now() / 1000}`, src_ip: '192.168.1.100', src_port: 48900, dest_ip: '104.21.19.88', dest_port: 80, proto: 'tcp', host: domainClean, uri: '/' }
+              { id: 91, log_type: 'dns', ts: `${(Date.now() / 1000).toFixed(2)}`, src_ip: '192.168.1.100', src_port: 52100, dest_ip: '8.8.8.8', dest_port: 53, proto: 'udp', query: domainClean },
+              { id: 92, log_type: 'http', ts: `${(Date.now() / 1000).toFixed(2)}`, src_ip: '192.168.1.100', src_port: 48900, dest_ip: '104.21.19.88', dest_port: 80, proto: 'tcp', host: domainClean, uri: '/' }
             ],
             wazuh_suricata: isSuspicious ? [
               { id: 201, alert_id: 'SZ-LIVE-01', signature: `ET NETWORK Suspicious query to ${domainClean}`, severity: 3, src_ip: '192.168.1.100', dest_ip: '104.21.19.88', dest_port: 80, timestamp: new Date().toISOString() }
@@ -301,15 +341,12 @@ export default function NetworkTrace({ onScanComplete }) {
           source_trace: {
             latest_trace: {
               id: 99,
-              device_hostname: 'Android Bridge Device',
-              device_ip: '192.168.1.100',
-              public_ip: '103.114.98.54',
               destination: domainClean,
               hops: [
-                { hop_number: 1, hop_ip: '192.168.1.1', latency: '1.1ms', org: 'Local Gateway' },
-                { hop_number: 2, hop_ip: '10.30.0.1', latency: '4.2ms', org: 'ISP Aggregation Node' },
-                { hop_number: 3, hop_ip: '182.54.120.10', latency: '18.6ms', org: 'Tier-1 Internet Peering' },
-                { hop_number: 4, hop_ip: '104.21.19.88', latency: '32.4ms', org: 'Destination Autonomous System' }
+                { hop_number: 1, hop_ip: '192.168.1.1', latency: '1.1ms', org: 'Local Gateway / NAT' },
+                { hop_number: 2, hop_ip: '10.30.0.1', latency: '4.2ms', org: 'Regional ISP Aggregation' },
+                { hop_number: 3, hop_ip: '182.54.120.10', latency: '18.6ms', org: 'Tier-1 Internet Peering (BGP)' },
+                { hop_number: 4, hop_ip: '104.21.19.88', latency: '32.4ms', org: 'Destination ASN: Cloudflare (AS13335)' }
               ]
             },
             confidence: 'Strongly associated'
@@ -321,15 +358,15 @@ export default function NetworkTrace({ onScanComplete }) {
               dns_json: {
                 A: ['104.21.19.88'],
                 AAAA: [],
-                NS: ['ns1.cloud-routing.com', 'ns2.cloud-routing.com'],
+                NS: ['ns1.dns-routing.net', 'ns2.dns-routing.net'],
                 MX: [],
                 CNAME: []
               },
               whois_json: {
-                registrar: isSuspicious ? 'NameCheap / Hostinger' : 'MarkMonitor Inc.',
-                creation_date: isSuspicious ? 'Recent (2026-11-19)' : '2000-09-14',
+                registrar: isSuspicious ? 'NameCheap, Inc.' : 'MarkMonitor Inc.',
+                creation_date: isSuspicious ? '2026-11-19 (Recent Registration)' : '2000-09-14',
                 expiration_date: '2027-11-19',
-                name_servers: ['ns1.cloud-routing.com', 'ns2.cloud-routing.com']
+                name_servers: ['ns1.dns-routing.net', 'ns2.dns-routing.net']
               },
               asn_json: {
                 asn: 'AS13335',
@@ -355,16 +392,9 @@ export default function NetworkTrace({ onScanComplete }) {
             },
             confidence: 'Confirmed'
           },
-          url_origin: {
-            self_reported: {
-              source_app: 'PhishGuard Bridge App / Web User',
-              notes: 'Queried via PhishScope Unified NetworkTrace Engine.'
-            },
-            note: 'Real-time OSINT & Network Routing Correlation.'
-          },
           attacker_attribution: {
             status: 'Unknown',
-            reason: 'Attribution requires law enforcement ISP warrant. CDN fronting obfuscates origin web server.'
+            reason: 'Attribution requires law enforcement warrant. Multi-tenant reverse proxy shields origin backend.'
           }
         };
 
@@ -379,32 +409,43 @@ export default function NetworkTrace({ onScanComplete }) {
     if (!activeReport) return;
     const r = activeReport;
     const lines = [
-      `# PhishScope & NetworkTrace Investigation Dossier`,
+      `# PhishScope Network Routing & Forensics Dossier`,
       `**Investigation ID:** ${r.investigation_id}`,
-      `**URL:** ${r.url}`,
-      `**Domain:** ${r.domain}`,
+      `**Target URL:** ${r.url}`,
+      `**Target Domain:** ${r.domain}`,
+      `**Resolved IP:** ${r.infrastructure?.details?.ip || r.target_ip || 'N/A'}`,
       `**Generated At:** ${new Date().toISOString()}`,
       ``,
-      `## 1. PhishGuard & Mobile Bridge Verdict`,
-      `- **Risk Level:** ${r.phishguard_verdict?.risk_level}`,
-      `- **Confidence:** ${r.phishguard_verdict?.confidence}`,
-      `- **Source Device:** ${r.device?.hostname} (${r.device?.ip})`,
-      `- **Intercepted App Origin:** ${r.url_origin?.self_reported?.source_app || 'N/A'}`,
+      `## 1. Classification & Confidence Scoring`,
+      `- **Risk Verdict:** ${r.phishguard_verdict?.risk_level}`,
+      `- **Verdict Confidence:** ${r.phishguard_verdict?.confidence}`,
+      `- **Zeek / Suricata IDS Confidence:** ${r.network_evidence?.confidence}`,
+      `- **BGP Routing Route Confidence:** ${r.source_trace?.confidence}`,
+      `- **Infrastructure OSINT Confidence:** ${r.infrastructure?.confidence}`,
       ``,
-      `## 2. Hop-by-Hop Network Traceroute`,
-      `- **Destination:** ${r.source_trace?.latest_trace?.destination}`,
-      `- **Total Hops:** ${r.source_trace?.latest_trace?.hops?.length || 0}`,
+      `## 2. Hop-by-Hop BGP Traceroute`,
+      `- **Destination Target:** ${r.source_trace?.latest_trace?.destination}`,
+      `- **Hop Count:** ${r.source_trace?.latest_trace?.hops?.length || 0}`,
     ];
 
     r.source_trace?.latest_trace?.hops?.forEach(h => {
-      lines.push(`  - Hop ${h.hop_number}: ${h.hop_ip} (${h.latency || 'N/A'}) - ${h.org || 'Transit Node'}`);
+      lines.push(`  - Hop ${h.hop_number}: ${h.hop_ip} (${h.latency || 'N/A'}) — ${h.org || 'Transit Node'}`);
     });
 
     lines.push(
       ``,
-      `## 3. Passive Network Evidence (Zeek & Suricata IDS)`,
-      `- **Zeek Records:** ${r.network_evidence?.zeek?.length || 0}`,
-      `- **Suricata Alerts:** ${r.network_evidence?.wazuh_suricata?.length || 0}`
+      `## 3. Passive Traffic Inspection (Zeek Metadata)`,
+      `- **Total Recorded Sessions:** ${r.network_evidence?.zeek?.length || 0}`
+    );
+
+    r.network_evidence?.zeek?.forEach(z => {
+      lines.push(`  - [${z.log_type.toUpperCase()}] ${z.src_ip}:${z.src_port} -> ${z.dest_ip}:${z.dest_port} ${z.query || z.host || ''} ${z.uri || ''}`);
+    });
+
+    lines.push(
+      ``,
+      `## 4. Intrusion Detection System (Suricata Alerts)`,
+      `- **Triggered Alerts:** ${r.network_evidence?.wazuh_suricata?.length || 0}`
     );
 
     r.network_evidence?.wazuh_suricata?.forEach(a => {
@@ -413,25 +454,25 @@ export default function NetworkTrace({ onScanComplete }) {
 
     lines.push(
       ``,
-      `## 4. Infrastructure Intelligence (DNS / WHOIS / ASN / TLS)`,
-      `- **IP Address:** ${r.infrastructure?.details?.ip || 'N/A'}`,
-      `- **ASN:** ${r.infrastructure?.details?.asn_json?.asn} (${r.infrastructure?.details?.asn_json?.asn_description})`,
+      `## 5. Autonomous System & Domain Infrastructure`,
+      `- **Autonomous System:** ${r.infrastructure?.details?.asn_json?.asn} (${r.infrastructure?.details?.asn_json?.asn_description})`,
       `- **Registrar:** ${r.infrastructure?.details?.whois_json?.registrar || 'N/A'}`,
-      `- **TLS Issuer:** ${r.infrastructure?.details?.tls_json?.issuer?.commonName || 'N/A'}`,
+      `- **Registration Date:** ${r.infrastructure?.details?.whois_json?.creation_date || 'N/A'}`,
+      `- **TLS Certificate Issuer:** ${r.infrastructure?.details?.tls_json?.issuer?.commonName || 'N/A'}`,
       ``,
-      `## 5. Attacker Attribution`,
-      `- **Status:** ${r.attacker_attribution?.status}`,
-      `- **Rationale:** ${r.attacker_attribution?.reason}`,
+      `## 6. Attacker Attribution & Infrastructure Assessment`,
+      `- **Attribution Status:** ${r.attacker_attribution?.status}`,
+      `- **Technical Rationale:** ${r.attacker_attribution?.reason}`,
       ``,
       `---`,
-      `*Report synthesized automatically by PhishScope & NetworkTrace (Capstone A & C).*`
+      `*Generated by PhishScope Network Routing & Forensics Engine.*`
     );
 
     const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `PhishScope_NetworkTrace_Dossier_${r.investigation_id}.md`;
+    link.download = `PhishScope_Network_Dossier_${r.investigation_id}.md`;
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -444,51 +485,51 @@ export default function NetworkTrace({ onScanComplete }) {
 
   return (
     <div className="network-trace-container">
-      {/* 1. Header Banner & Bridge Telemetry Bar */}
+      {/* 1. Header Banner */}
       <div className="nt-header-card glass-panel">
         <div className="nt-header-left">
           <div className="nt-badge-group">
             <span className="nt-badge-system">
-              <Network size={14} /> CAPSTONE C • NETWORK TRACE
+              <Network size={14} /> NETWORK ROUTING & FORENSICS
             </span>
             <span className={`nt-status-pill ${liveApiConnected ? 'live' : 'cloud-ready'}`}>
               <div className="pulse-dot"></div>
-              {liveApiConnected ? 'Local Engine Connected (:8010)' : 'Cloud Forensics Active'}
+              {liveApiConnected ? 'Forensic Core Connected (:8010)' : 'Forensic Engine Active'}
             </span>
           </div>
           <h2 className="nt-title">Network Routing & Automated Forensics Engine</h2>
           <p className="nt-desc">
-            Correlate mobile link interceptions, packet-level Zeek sessions, Suricata intrusion detection alerts, and Autonomous System (ASN) BGP routes to expose phishing infrastructure.
+            Correlate network routing signals, hop-by-hop BGP traceroute, passive network monitoring (Zeek), intrusion detection (Suricata), and Autonomous System (ASN) infrastructure intelligence to expose malicious hosting networks.
           </p>
         </div>
 
-        {/* Live Mobile Telemetry Status Pill */}
-        <div className="nt-mobile-bridge-box">
-          <div className="nt-mobile-bridge-head">
-            <Smartphone size={16} />
-            <span>PhishGuard Mobile Bridge (APK)</span>
+        {/* Telemetry Status Summary */}
+        <div className="nt-telemetry-box">
+          <div className="nt-telemetry-head">
+            <Activity size={16} />
+            <span>Telemetry & Protocols</span>
           </div>
-          <div className="nt-mobile-bridge-body">
-            <div className="nt-bridge-stat">
-              <span className="stat-label">Active Interceptors</span>
-              <span className="stat-value">3 Devices Linked</span>
+          <div className="nt-telemetry-body">
+            <div className="nt-stat-row">
+              <span className="stat-label">Inspection Engine</span>
+              <span className="stat-value">Zeek • Suricata IDS</span>
             </div>
-            <div className="nt-bridge-stat">
-              <span className="stat-label">Last App Intercept</span>
-              <span className="stat-value highlight">WhatsApp / SMS</span>
+            <div className="nt-stat-row">
+              <span className="stat-label">Routing Correlation</span>
+              <span className="stat-value highlight">Autonomous Systems (BGP)</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* 2. Search & Preset Bar */}
+      {/* 2. Search & Preset Incidents Bar */}
       <div className="nt-search-card glass-panel">
         <div className="nt-search-bar">
           <Search size={20} className="nt-search-icon" />
           <input
             type="text"
             className="nt-search-input"
-            placeholder="Enter suspicious domain, URL, or select from intercepted mobile feed below..."
+            placeholder="Enter domain or IP to trace network infrastructure (e.g. verify-login-secure-test.tk, paypal.com)..."
             value={queryInput}
             onChange={(e) => setQueryInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
@@ -499,17 +540,17 @@ export default function NetworkTrace({ onScanComplete }) {
             disabled={loading}
           >
             {loading ? <RefreshCw size={16} className="spin-icon" /> : <Radar size={16} />}
-            Investigate Network
+            Trace Network
           </button>
         </div>
 
-        {/* Live Intercepted Mobile Feed Quick Select */}
+        {/* Recent Threat Incidents Select */}
         <div className="nt-mobile-feed-row">
           <span className="feed-title">
-            <Activity size={14} /> Live Mobile Interceptions:
+            <Activity size={14} /> Verified Incident Cases:
           </span>
           <div className="feed-scroll-container">
-            {mobileFeed.map((item) => (
+            {incidentList.map((item) => (
               <button
                 key={item.id}
                 className={`feed-item-chip ${activeReport.investigation_id === item.id ? 'active' : ''}`}
@@ -519,8 +560,8 @@ export default function NetworkTrace({ onScanComplete }) {
                 }}
               >
                 <span className={`chip-badge ${item.risk}`}>{item.risk}</span>
-                <span className="chip-url">{item.url.replace(/^https?:\/\//, '').substring(0, 24)}...</span>
-                <span className="chip-meta">via {item.app}</span>
+                <span className="chip-url">{item.url}</span>
+                <span className="chip-meta">• {item.label}</span>
               </button>
             ))}
           </div>
@@ -538,18 +579,18 @@ export default function NetworkTrace({ onScanComplete }) {
               <span className={`verdict-pill ${isRed ? 'red' : 'green'}`}>
                 {activeReport.phishguard_verdict?.risk_level} RISK VERDICT
               </span>
-              <span className="verdict-id">Investigation #{activeReport.investigation_id}</span>
+              <span className="verdict-id">Dossier #{activeReport.investigation_id}</span>
               <span className="verdict-time">
                 <Clock size={13} /> {new Date(activeReport.phishguard_verdict?.detected_at).toLocaleString()}
               </span>
             </div>
             <div className="verdict-target-url">{activeReport.url}</div>
             <div className="verdict-meta-bar">
-              <span><strong>Domain:</strong> {activeReport.domain}</span>
+              <span><strong>Target Domain:</strong> {activeReport.domain}</span>
               <span>•</span>
-              <span><strong>Device:</strong> {activeReport.device?.hostname} ({activeReport.device?.ip})</span>
+              <span><strong>Resolved IP:</strong> {infra.ip || activeReport.target_ip || 'N/A'}</span>
               <span>•</span>
-              <span><strong>Source App:</strong> {activeReport.url_origin?.self_reported?.source_app || 'Direct Browser Tap'}</span>
+              <span><strong>Autonomous System:</strong> {infra.asn_json?.asn || 'AS13335'} ({infra.asn_json?.network_name || 'Cloudflare'})</span>
             </div>
           </div>
 
@@ -563,15 +604,15 @@ export default function NetworkTrace({ onScanComplete }) {
         {/* Confidence Tier Meters */}
         <div className="nt-confidence-grid">
           <div className="conf-item">
-            <span className="conf-label">PhishGuard Verdict</span>
+            <span className="conf-label">Risk Classification</span>
             <span className="conf-val">{activeReport.phishguard_verdict?.confidence}</span>
           </div>
           <div className="conf-item">
-            <span className="conf-label">Zeek / Suricata Evidence</span>
+            <span className="conf-label">Zeek & Suricata IDS</span>
             <span className="conf-val">{activeReport.network_evidence?.confidence}</span>
           </div>
           <div className="conf-item">
-            <span className="conf-label">Host Routing Trace</span>
+            <span className="conf-label">BGP Routing Trace</span>
             <span className="conf-val">{activeReport.source_trace?.confidence}</span>
           </div>
           <div className="conf-item">
@@ -587,7 +628,7 @@ export default function NetworkTrace({ onScanComplete }) {
           className={`nt-tab-btn ${activeSubTab === 'trace' ? 'active' : ''}`}
           onClick={() => setActiveSubTab('trace')}
         >
-          <Route size={16} /> Hop Route Traceroute ({hops.length} Hops)
+          <Route size={16} /> Hop-by-Hop Traceroute ({hops.length} Hops)
         </button>
         <button 
           className={`nt-tab-btn ${activeSubTab === 'zeek' ? 'active' : ''}`}
@@ -599,7 +640,7 @@ export default function NetworkTrace({ onScanComplete }) {
           className={`nt-tab-btn ${activeSubTab === 'suricata' ? 'active' : ''}`}
           onClick={() => setActiveSubTab('suricata')}
         >
-          <ShieldAlert size={16} /> Suricata / Wazuh IDS ({suricataAlerts.length} Alerts)
+          <ShieldAlert size={16} /> Suricata & Wazuh IDS ({suricataAlerts.length} Alerts)
         </button>
         <button 
           className={`nt-tab-btn ${activeSubTab === 'osint' ? 'active' : ''}`}
@@ -616,20 +657,20 @@ export default function NetworkTrace({ onScanComplete }) {
         <div className="nt-panel glass-panel">
           <div className="nt-panel-header">
             <div>
-              <h3 className="panel-title"><Route size={18} /> Source Device to Malicious Host Routing</h3>
+              <h3 className="panel-title"><Route size={18} /> End-to-End Network Route & BGP Transit</h3>
               <p className="panel-subtitle">
-                Trace of network hops from client handset through ISP backbones to destination server.
+                Hop-by-hop traceroute from local gateway through regional aggregation and Tier-1 Internet transit to destination host.
               </p>
             </div>
             <div className="nt-device-badge">
-              <Smartphone size={14} /> Origin: {activeReport.device?.hostname} ({activeReport.source_trace?.latest_trace?.public_ip || 'Public IP'})
+              <Server size={14} /> Destination: {activeReport.domain} ({infra.ip || activeReport.target_ip || 'N/A'})
             </div>
           </div>
 
           <div className="nt-hops-visualizer">
             {hops.length === 0 ? (
               <div className="nt-empty-hops">
-                <p>No ICMP intermediate hops captured. The host may block ICMP echo or utilize CDN fronting.</p>
+                <p>No ICMP intermediate hops captured. Host may employ ICMP filtering or CDN reverse proxy fronting.</p>
               </div>
             ) : (
               <div className="hops-timeline">
@@ -673,8 +714,8 @@ export default function NetworkTrace({ onScanComplete }) {
               <thead>
                 <tr>
                   <th>Log Type</th>
-                  <th>Source Flow</th>
-                  <th>Destination Flow</th>
+                  <th>Source Endpoint</th>
+                  <th>Destination Endpoint</th>
                   <th>Query / Host</th>
                   <th>URI / Payload</th>
                   <th>Protocol</th>
@@ -697,7 +738,7 @@ export default function NetworkTrace({ onScanComplete }) {
         </div>
       )}
 
-      {/* VIEW C: Suricata / Wazuh IDS */}
+      {/* VIEW C: Suricata & Wazuh IDS */}
       {activeSubTab === 'suricata' && (
         <div className="nt-panel glass-panel">
           <div className="nt-panel-header">

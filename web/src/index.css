@@ -1156,15 +1156,15 @@ body {
   max-width: 720px;
 }
 
-.nt-mobile-bridge-box {
+.nt-telemetry-box {
   background: #F8FAFC;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: 1rem 1.2rem;
-  min-width: 260px;
+  padding: 1rem 1.25rem;
+  min-width: 270px;
 }
 
-.nt-mobile-bridge-head {
+.nt-telemetry-head {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -1176,15 +1176,16 @@ body {
   padding-bottom: 0.4rem;
 }
 
-.nt-mobile-bridge-body {
+.nt-telemetry-body {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
 }
 
-.nt-bridge-stat {
+.nt-stat-row {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   font-size: 0.8rem;
 }
 
