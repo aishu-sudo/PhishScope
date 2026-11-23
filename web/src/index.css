@@ -251,25 +251,90 @@ body {
   box-shadow: 0 2px 6px rgba(16, 27, 45, 0.15);
 }
 
-/* Layout */
+/* Layout & Antigravity Motion Container */
+.app-root-container {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+}
+
 .main-wrapper {
   max-width: 1280px;
   margin: 0 auto;
   padding: 2.25rem 1.5rem;
+  position: relative;
+  z-index: 1;
 }
 
 .hero-banner {
   text-align: center;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.75rem;
+  position: relative;
+  padding-top: 0.5rem;
+}
+
+/* Antigravity-style Floating Badge */
+.hero-badge-wrap {
+  display: inline-flex;
+  margin-bottom: 1.25rem;
+  animation: floatSubtle 4s ease-in-out infinite;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 1.1rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  box-shadow: 0 4px 16px rgba(16, 27, 45, 0.06), 0 0 12px rgba(37, 99, 235, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  cursor: default;
+}
+
+.hero-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.18);
+  border-color: rgba(37, 99, 235, 0.45);
+}
+
+.badge-glow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2563EB;
+  box-shadow: 0 0 8px #2563EB, 0 0 16px rgba(37, 99, 235, 0.6);
+  animation: badgePulse 2s ease-in-out infinite;
+}
+
+.badge-text {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #1E3A8A;
 }
 
 .hero-title {
-  font-size: 3rem;
+  font-size: 3.15rem;
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   color: var(--color-primary);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.65rem;
   line-height: 1.15;
+}
+
+/* Antigravity Text Gradient Sheen */
+.title-gradient {
+  background: linear-gradient(135deg, #101B2D 0%, #1E40AF 40%, #0284C7 70%, #101B2D 100%);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textShimmer 8s ease infinite;
 }
 
 .hero-tagline {
@@ -282,12 +347,91 @@ body {
 }
 
 .hero-subtitle {
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   color: var(--color-accent);
-  max-width: 760px;
+  max-width: 780px;
   margin: 0 auto;
   line-height: 1.6;
   font-weight: 500;
+}
+
+/* Hero Metrics Floating Strip */
+.hero-metrics-strip {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.metric-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  box-shadow: 0 2px 8px rgba(16, 27, 45, 0.03);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: default;
+}
+
+.metric-pill:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 6px 16px rgba(16, 27, 45, 0.08);
+  color: var(--color-primary);
+}
+
+.pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
+  animation: pillPulse 2.5s ease-in-out infinite;
+}
+
+.pill-dot.blue {
+  background: #2563EB;
+  box-shadow: 0 0 6px rgba(37, 99, 235, 0.6);
+  animation-delay: 0.4s;
+}
+
+.pill-dot.purple {
+  background: #8B5CF6;
+  box-shadow: 0 0 6px rgba(139, 92, 246, 0.6);
+  animation-delay: 0.8s;
+}
+
+/* Animations */
+@keyframes floatSubtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes badgePulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.3); opacity: 1; }
+}
+
+@keyframes textShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes pillPulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.25); opacity: 1; }
 }
 
 /* Input Card */

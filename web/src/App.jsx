@@ -4,6 +4,7 @@ import UrlScanner from './components/UrlScanner';
 import TextAnalyzer from './components/TextAnalyzer';
 import NetworkTrace from './components/NetworkTrace';
 import ScanHistory from './components/ScanHistory';
+import CyberBackground from './components/CyberBackground';
 import { API_BASE_URL } from './config';
 
 export default function App() {
@@ -59,26 +60,51 @@ export default function App() {
   };
 
   return (
-    <div>
+    <div className="app-root-container">
+      <CyberBackground />
       <Navbar activeTab={activeTab} setActiveTab={setActiveTab} apiStatus={apiStatus} />
 
       <main className="main-wrapper">
         <div className="hero-banner">
-          <h1 className="hero-title">PhishScope</h1>
+          <div className="hero-badge-wrap">
+            <span className="hero-badge">
+              <span className="badge-glow-dot"></span>
+              AI Threat Detection • Autonomous System Routing Forensics
+            </span>
+          </div>
+          <h1 className="hero-title">
+            <span className="title-gradient">PhishScope</span>
+          </h1>
           <p className="hero-tagline">
             A System for Detecting Phishing and Network Routing Using Machine Learning
           </p>
           <p className="hero-subtitle">
             Correlate network routing signals (WHOIS, DNS, SSL, Autonomous System IP routing) and classify phishing vectors using XGBoost, Isolation Forest & Transformer NLP models.
           </p>
+          <div className="hero-metrics-strip">
+            <div className="metric-pill">
+              <span className="pill-dot green"></span>
+              <span>XGBoost & Isolation Forest Active</span>
+            </div>
+            <div className="metric-pill">
+              <span className="pill-dot blue"></span>
+              <span>BGP & ASN Route Correlation</span>
+            </div>
+            <div className="metric-pill">
+              <span className="pill-dot purple"></span>
+              <span>Zeek & Suricata IDS Engine</span>
+            </div>
+          </div>
         </div>
 
-        {activeTab === 'url' && <UrlScanner onScanComplete={handleScanComplete} />}
-        {activeTab === 'text' && <TextAnalyzer onScanComplete={handleScanComplete} />}
-        {activeTab === 'network' && <NetworkTrace onScanComplete={handleScanComplete} />}
-        {activeTab === 'history' && (
-          <ScanHistory history={history} onClearHistory={handleClearHistory} />
-        )}
+        <div className="tab-view-container">
+          {activeTab === 'url' && <UrlScanner onScanComplete={handleScanComplete} />}
+          {activeTab === 'text' && <TextAnalyzer onScanComplete={handleScanComplete} />}
+          {activeTab === 'network' && <NetworkTrace onScanComplete={handleScanComplete} />}
+          {activeTab === 'history' && (
+            <ScanHistory history={history} onClearHistory={handleClearHistory} />
+          )}
+        </div>
 
         <footer className="footer-container">
           <p style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.95rem' }}>
