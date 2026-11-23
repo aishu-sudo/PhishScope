@@ -1,101 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 -195 300 390" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
   <defs>
-    <!-- Cyan to Electric Blue Shield Outer Glow Border -->
-    <linearGradient id="shield-neon-border" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00F5FF" />
-      <stop offset="50%" stop-color="#00C8FF" />
-      <stop offset="100%" stop-color="#0066FF" />
+    <!-- Seamless Light Tile Container matching the Navbar background -->
+    <linearGradient id="container-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFF6FF" />
+      <stop offset="60%" stop-color="#DBEAFE" />
+      <stop offset="100%" stop-color="#BFDBFE" />
     </linearGradient>
 
-    <!-- Dark Shield Interior Fill -->
-    <linearGradient id="shield-body-fill" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#141E33" />
-      <stop offset="100%" stop-color="#0A1120" />
+    <!-- Bold, High-Contrast Electric Navy & Royal Blue Shield Border -->
+    <linearGradient id="shield-border-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D4ED8" />
+      <stop offset="50%" stop-color="#1E40AF" />
+      <stop offset="100%" stop-color="#0284C7" />
     </linearGradient>
 
-    <!-- Glowing Filters -->
-    <filter id="neon-glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="4" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
+    <!-- Crisp Shield Body: Clean White with subtle crystalline depth -->
+    <linearGradient id="shield-body-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F0F6FF" />
+    </linearGradient>
 
-    <filter id="soft-glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="8" result="blur2" />
-      <feMerge>
-        <feMergeNode in="blur2" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
+    <!-- Radar Sweep Glow Gradient -->
+    <linearGradient id="radar-sweep" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0.05" />
+    </linearGradient>
+
+    <!-- Soft Ambient Elevation Shadow -->
+    <filter id="badge-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1E3A8A" flood-opacity="0.10" />
     </filter>
   </defs>
 
-  <!-- Ambient Glow Behind Shield -->
-  <circle cx="0" cy="0" r="110" fill="#00E5FF" opacity="0.12" filter="url(#soft-glow)" />
+  <!-- 1. Integrated Squircle Tile Badge: Harmonizes with white/light headers -->
+  <rect width="512" height="512" rx="116" fill="url(#container-gradient)" />
+  <rect width="506" height="506" x="3" y="3" rx="113" fill="none" stroke="#93C5FD" stroke-width="3" opacity="0.6" />
 
-  <!-- 1. Outer Geometric Cyber Shield -->
-  <path d="M 0,-175 
-           L 135,-105 
-           L 135, 25 
-           C 135, 115  0, 172  0, 175 
-           C 0, 172 -135, 115 -135, 25 
-           L -135,-105 Z" 
-        fill="url(#shield-body-fill)" 
-        stroke="url(#shield-neon-border)" 
-        stroke-width="7" 
-        stroke-linejoin="round"
-        filter="url(#neon-glow)" />
+  <!-- Center Shield Group -->
+  <g transform="translate(256, 256)" filter="url(#badge-shadow)">
 
-  <!-- 2. Inner Shield Contour Line (Cyan Chamfer) -->
-  <path d="M 0,-152 
-           L 115,-92 
-           L 115, 20 
-           C 115, 98  0, 148  0, 150 
-           C 0, 148 -115, 98 -115, 20 
-           L -115,-92 Z" 
-        fill="none" 
-        stroke="#38BDF8" 
-        stroke-width="2.5" 
-        opacity="0.45" />
+    <!-- 1. High-Contrast Cyber Security Shield -->
+    <path d="M 0,-175 
+             L 135,-105 
+             L 135, 25 
+             C 135, 115  0, 172  0, 175 
+             C 0, 172 -135, 115 -135, 25 
+             L -135,-105 Z" 
+          fill="url(#shield-body-gradient)" 
+          stroke="url(#shield-border-gradient)" 
+          stroke-width="12" 
+          stroke-linejoin="round" />
 
-  <!-- 3. Concentric Radar Scan Rings -->
-  <!-- Outer dashed ring -->
-  <circle cx="0" cy="-6" r="95" fill="none" stroke="#00F5FF" stroke-width="2.5" stroke-dasharray="12 8" opacity="0.75" />
-  
-  <!-- Middle solid ring (Teal/Green) -->
-  <circle cx="0" cy="-6" r="62" fill="none" stroke="#00FFA3" stroke-width="3" opacity="0.9" />
-  
-  <!-- Inner ring (Cyan) -->
-  <circle cx="0" cy="-6" r="28" fill="none" stroke="#00E5FF" stroke-width="2" opacity="0.75" />
+    <!-- 2. Shield Inner Accent Line -->
+    <path d="M 0,-150 
+             L 114,-90 
+             L 114, 20 
+             C 114, 96  0, 146  0, 148 
+             C 0, 146 -114, 96 -114, 20 
+             L -114,-90 Z" 
+          fill="none" 
+          stroke="#93C5FD" 
+          stroke-width="3" 
+          opacity="0.75" />
 
-  <!-- Radar Sector Sweep Glow -->
-  <path d="M 0,-6 L 50,-56 A 72 72 0 0 1 60,30 Z" fill="#00E5FF" opacity="0.2" />
+    <!-- 3. Radar & Threat Scope Rings -->
+    <!-- Outer dashed telemetry ring -->
+    <circle cx="0" cy="-6" r="95" fill="none" stroke="#2563EB" stroke-width="3.5" stroke-dasharray="14 9" opacity="0.8" />
+    
+    <!-- Middle ring (Active Defense Green) -->
+    <circle cx="0" cy="-6" r="62" fill="none" stroke="#16A34A" stroke-width="4" opacity="0.9" />
+    
+    <!-- Inner core ring (Cyan) -->
+    <circle cx="0" cy="-6" r="28" fill="none" stroke="#0284C7" stroke-width="3" />
 
-  <!-- 4. Network Infrastructure Nodes & Edges -->
-  <line x1="-60" y1="-45" x2="0" y2="-6" stroke="#818CF8" stroke-width="3" opacity="0.85" />
-  <line x1="50" y1="-50" x2="0" y2="-6" stroke="#00F5FF" stroke-width="3" opacity="0.85" />
-  <line x1="-45" y1="45" x2="0" y2="-6" stroke="#00FFA3" stroke-width="3" opacity="0.85" />
-  <line x1="45" y1="50" x2="0" y2="-6" stroke="#38BDF8" stroke-width="3" opacity="0.85" />
+    <!-- Radar Sweep Arc -->
+    <path d="M 0,-6 L 50,-56 A 72 72 0 0 1 60,30 Z" fill="url(#radar-sweep)" />
 
-  <!-- 4 Target Nodes -->
-  <circle cx="-60" cy="-45" r="7.5" fill="#818CF8" />
-  <circle cx="50" cy="-50" r="7.5" fill="#00F5FF" />
-  <circle cx="-45" cy="45" r="7.5" fill="#00FFA3" />
-  <circle cx="45" cy="50" r="7.5" fill="#38BDF8" />
+    <!-- 4. Autonomous System & Network Correlation Hops -->
+    <line x1="-60" y1="-45" x2="0" y2="-6" stroke="#7C3AED" stroke-width="3.5" />
+    <line x1="50" y1="-50" x2="0" y2="-6" stroke="#0284C7" stroke-width="3.5" />
+    <line x1="-45" y1="45" x2="0" y2="-6" stroke="#16A34A" stroke-width="3.5" />
+    <line x1="45" y1="50" x2="0" y2="-6" stroke="#2563EB" stroke-width="3.5" />
 
-  <!-- 5. Reticle Crosshairs & Bullseye -->
-  <line x1="-30" y1="-6" x2="-10" y2="-6" stroke="#00F5FF" stroke-width="4.5" stroke-linecap="round" />
-  <line x1="10" y1="-6" x2="30" y2="-6" stroke="#00F5FF" stroke-width="4.5" stroke-linecap="round" />
-  <line x1="0" y1="-36" x2="0" y2="-16" stroke="#00F5FF" stroke-width="4.5" stroke-linecap="round" />
-  <line x1="0" y1="4" x2="0" y2="24" stroke="#00F5FF" stroke-width="4.5" stroke-linecap="round" />
-  
-  <!-- Glowing Bullseye Core -->
-  <circle cx="0" cy="-6" r="6.5" fill="#FFFFFF" filter="url(#neon-glow)" />
+    <!-- High-Contrast Network Nodes -->
+    <circle cx="-60" cy="-45" r="8" fill="#7C3AED" />
+    <circle cx="50" cy="-50" r="8" fill="#0284C7" />
+    <circle cx="-45" cy="45" r="8" fill="#16A34A" />
+    <circle cx="45" cy="50" r="8" fill="#2563EB" />
 
-  <!-- 6. Scope Precision Corner Brackets -->
-  <path d="M -80,-70 L -90,-70 L -90,-60" fill="none" stroke="#00E5FF" stroke-width="4" stroke-linecap="round" />
-  <path d="M 80,-70 L 90,-70 L 90,-60" fill="none" stroke="#00E5FF" stroke-width="4" stroke-linecap="round" />
-  <path d="M -80,60 L -90,60 L -90,50" fill="none" stroke="#00E5FF" stroke-width="4" stroke-linecap="round" />
-  <path d="M 80,60 L 90,60 L 90,50" fill="none" stroke="#00E5FF" stroke-width="4" stroke-linecap="round" />
+    <!-- 5. Scope Targeting Crosshair -->
+    <line x1="-30" y1="-6" x2="-12" y2="-6" stroke="#1E3A8A" stroke-width="5" stroke-linecap="round" />
+    <line x1="12" y1="-6" x2="30" y2="-6" stroke="#1E3A8A" stroke-width="5" stroke-linecap="round" />
+    <line x1="0" y1="-36" x2="0" y2="-18" stroke="#1E3A8A" stroke-width="5" stroke-linecap="round" />
+    <line x1="0" y1="6" x2="0" y2="24" stroke="#1E3A8A" stroke-width="5" stroke-linecap="round" />
+    
+    <!-- Central AI Core Bullseye -->
+    <circle cx="0" cy="-6" r="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3.5" />
+
+    <!-- 6. Precision Optics Scope Brackets -->
+    <path d="M -80,-70 L -90,-70 L -90,-60" fill="none" stroke="#1E40AF" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M 80,-70 L 90,-70 L 90,-60" fill="none" stroke="#1E40AF" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M -80,60 L -90,60 L -90,50" fill="none" stroke="#1E40AF" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M 80,60 L 90,60 L 90,50" fill="none" stroke="#1E40AF" stroke-width="4.5" stroke-linecap="round" />
+  </g>
 </svg>
