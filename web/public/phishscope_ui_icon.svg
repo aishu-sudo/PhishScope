@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- App & Web Theme Gradients (Tailwind / Modern SaaS Blue & Cyan) -->
+    <!-- Soft Background Gradient for App Tile (Matches #DBEAFE / #F8FAFC) -->
+    <linearGradient id="ui-tile-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="50%" stop-color="#F0F7FF" />
+      <stop offset="100%" stop-color="#E0EFFF" />
+    </linearGradient>
+
+    <!-- Shield Primary Gradient: Royal Blue (#2563EB) to Sky Cyan (#0284C7) -->
+    <linearGradient id="ui-shield-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D4ED8" />
+      <stop offset="50%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+
+    <!-- Shield Body Fill (Rich Royal Tint / Glass) -->
+    <linearGradient id="ui-shield-inner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFF6FF" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#DBEAFE" stop-opacity="0.95" />
+    </linearGradient>
+
+    <!-- Radar Sweep Glow -->
+    <linearGradient id="radar-sweep" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0.05" />
+    </linearGradient>
+
+    <!-- Soft Drop Shadow for Modern Clean UI -->
+    <filter id="ui-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#1E40AF" flood-opacity="0.18" />
+    </filter>
+
+    <filter id="icon-inner-glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#2563EB" flood-opacity="0.12" />
+    </filter>
+  </defs>
+
+  <!-- Squircle App Badge Container (Matches Light UI Cards & Android App Launcher) -->
+  <rect width="512" height="512" rx="112" fill="url(#ui-tile-bg)" />
+  <rect width="508" height="508" x="2" y="2" rx="110" fill="none" stroke="#BFDBFE" stroke-width="2.5" />
+
+  <!-- Center Emblem Group -->
+  <g transform="translate(256, 256)" filter="url(#ui-shadow)">
+    <!-- 1. Exterior Protective Cyber Shield -->
+    <path d="M 0,-175 
+             L 135,-105 
+             L 135, 25 
+             C 135, 115  0, 172  0, 175 
+             C 0, 172 -135, 115 -135, 25 
+             L -135,-105 Z" 
+          fill="url(#ui-shield-inner)" 
+          stroke="url(#ui-shield-gradient)" 
+          stroke-width="12" 
+          stroke-linejoin="round" />
+
+    <!-- Shield Inner Contour Accent -->
+    <path d="M 0,-152 
+             L 115,-92 
+             L 115, 20 
+             C 115, 98  0, 148  0, 150 
+             C 0, 148 -115, 98 -115, 20 
+             L -115,-92 Z" 
+          fill="none" 
+          stroke="#93C5FD" 
+          stroke-width="2.5" 
+          opacity="0.8" />
+
+    <!-- 2. Concentric Radar & Scope Reticle (Matches --accent-blue and --accent-cyan) -->
+    <!-- Outer dashed radar ring -->
+    <circle cx="0" cy="-6" r="95" fill="none" stroke="#3B82F6" stroke-width="3" stroke-dasharray="10 8" opacity="0.6" />
+    
+    <!-- Middle radar ring (Verified Safe Green / Emerald #16A34A) -->
+    <circle cx="0" cy="-6" r="62" fill="none" stroke="#16A34A" stroke-width="3.5" opacity="0.9" />
+
+    <!-- Inner scope ring (Sky Cyan #0284C7) -->
+    <circle cx="0" cy="-6" r="28" fill="none" stroke="#0284C7" stroke-width="2.5" opacity="0.85" />
+
+    <!-- Radar Sector Sweep (Dynamic Scanning Angle) -->
+    <path d="M 0,-6 L 48,-54 A 72 72 0 0 1 58,28 Z" fill="url(#radar-sweep)" />
+
+    <!-- 3. Network Infrastructure Correlation Nodes (Matches --accent-purple, --accent-blue, --color-safe) -->
+    <line x1="-58" y1="-44" x2="0" y2="-6" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" />
+    <line x1="48" y1="-48" x2="0" y2="-6" stroke="#0284C7" stroke-width="3" stroke-linecap="round" />
+    <line x1="-44" y1="44" x2="0" y2="-6" stroke="#16A34A" stroke-width="3" stroke-linecap="round" />
+    <line x1="44" y1="48" x2="0" y2="-6" stroke="#2563EB" stroke-width="3" stroke-linecap="round" />
+
+    <!-- Node 1: Purple (Text / NLP Analysis) -->
+    <circle cx="-58" cy="-44" r="8" fill="#7C3AED" />
+    <circle cx="-58" cy="-44" r="4" fill="#FFFFFF" />
+
+    <!-- Node 2: Cyan (DNS / Network Infrastructure) -->
+    <circle cx="48" cy="-48" r="8" fill="#0284C7" />
+    <circle cx="48" cy="-48" r="4" fill="#FFFFFF" />
+
+    <!-- Node 3: Green (Verified Trust / Anomaly Check) -->
+    <circle cx="-44" cy="44" r="8" fill="#16A34A" />
+    <circle cx="-44" cy="44" r="4" fill="#FFFFFF" />
+
+    <!-- Node 4: Blue (URL & DOM Inspector) -->
+    <circle cx="44" cy="48" r="8" fill="#2563EB" />
+    <circle cx="44" cy="48" r="4" fill="#FFFFFF" />
+
+    <!-- 4. Precision Crosshair Reticle (Cobalt Blue #1D4ED8) -->
+    <line x1="-28" y1="-6" x2="-8" y2="-6" stroke="#1D4ED8" stroke-width="4.5" stroke-linecap="round" />
+    <line x1="8" y1="-6" x2="28" y2="-6" stroke="#1D4ED8" stroke-width="4.5" stroke-linecap="round" />
+    <line x1="0" y1="-34" x2="0" y2="-14" stroke="#1D4ED8" stroke-width="4.5" stroke-linecap="round" />
+    <line x1="0" y1="2" x2="0" y2="22" stroke="#1D4ED8" stroke-width="4.5" stroke-linecap="round" />
+
+    <!-- Center Bullseye / Focus Aperture -->
+    <circle cx="0" cy="-6" r="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="3" />
+
+    <!-- Precision Scope Corner Brackets (Cyan #0284C7) -->
+    <path d="M -78,-68 L -88,-68 L -88,-58" fill="none" stroke="#0284C7" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 78,-68 L 88,-68 L 88,-58" fill="none" stroke="#0284C7" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M -78,58 L -88,58 L -88,48" fill="none" stroke="#0284C7" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 78,58 L 88,58 L 88,48" fill="none" stroke="#0284C7" stroke-width="3.5" stroke-linecap="round" />
+  </g>
+</svg>

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Dark Slate Gradients from exact user palette -->
+    <linearGradient id="tile-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#101B2D" />
+      <stop offset="60%" stop-color="#17263D" />
+      <stop offset="100%" stop-color="#101B2D" />
+    </linearGradient>
+
+    <!-- Shield Outer Stroke Gradient: Ice-Slate (#DCE2EA) to Steel Navy (#34465F) -->
+    <linearGradient id="shield-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DCE2EA" />
+      <stop offset="35%" stop-color="#64748B" />
+      <stop offset="70%" stop-color="#34465F" />
+      <stop offset="100%" stop-color="#DCE2EA" />
+    </linearGradient>
+
+    <!-- Shield Body Fill: #17263D with subtle depth -->
+    <linearGradient id="shield-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E2F4A" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#101B2D" stop-opacity="0.95" />
+    </linearGradient>
+
+    <!-- Subtle radar sweep -->
+    <linearGradient id="radar-sweep" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DCE2EA" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#34465F" stop-opacity="0.02" />
+    </linearGradient>
+
+    <!-- Refined steel glow filter -->
+    <filter id="steel-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 1. Squircle App Badge Container (#101B2D / #17263D) -->
+  <rect width="512" height="512" rx="112" fill="url(#tile-bg)" />
+  <rect width="508" height="508" x="2" y="2" rx="110" fill="none" stroke="#34465F" stroke-width="2.5" opacity="0.7" />
+
+  <!-- Center Emblem Group -->
+  <g transform="translate(256, 256)">
+    <!-- Ambient Radial Steel Glow behind shield -->
+    <circle cx="0" cy="0" r="160" fill="#34465F" opacity="0.25" filter="url(#steel-glow)" />
+
+    <!-- 1. Cyber Security Shield Contour -->
+    <path d="M 0,-175 
+             L 135,-105 
+             L 135, 25 
+             C 135, 115  0, 172  0, 175 
+             C 0, 172 -135, 115 -135, 25 
+             L -135,-105 Z" 
+          fill="url(#shield-fill)" 
+          stroke="url(#shield-border)" 
+          stroke-width="7" 
+          filter="url(#steel-glow)" />
+
+    <!-- Shield Inner Inset Line (#34465F / #64748B) -->
+    <path d="M 0,-152 
+             L 115,-92 
+             L 115, 20 
+             C 115, 98  0, 148  0, 150 
+             C 0, 148 -115, 98 -115, 20 
+             L -115,-92 Z" 
+          fill="none" 
+          stroke="#64748B" 
+          stroke-width="2.5" 
+          opacity="0.45" />
+
+    <!-- 2. Concentric Radar / Scope Rings -->
+    <!-- Outer dashed ring (#64748B) -->
+    <circle cx="0" cy="-6" r="95" fill="none" stroke="#64748B" stroke-width="2.5" stroke-dasharray="12 8" opacity="0.75" />
+    
+    <!-- Middle ring (#DCE2EA) -->
+    <circle cx="0" cy="-6" r="62" fill="none" stroke="#DCE2EA" stroke-width="3" opacity="0.85" />
+    
+    <!-- Inner ring (#34465F) -->
+    <circle cx="0" cy="-6" r="28" fill="none" stroke="#34465F" stroke-width="2" opacity="0.9" />
+
+    <!-- Radar Sector Sweep Glow -->
+    <path d="M 0,-6 L 50,-56 A 72 72 0 0 1 60,30 Z" fill="url(#radar-sweep)" />
+
+    <!-- 3. Network Infrastructure Correlation Nodes (Connected Graph) -->
+    <line x1="-60" y1="-45" x2="0" y2="-6" stroke="#64748B" stroke-width="3" opacity="0.8" />
+    <line x1="50" y1="-50" x2="0" y2="-6" stroke="#DCE2EA" stroke-width="3" opacity="0.8" />
+    <line x1="-45" y1="45" x2="0" y2="-6" stroke="#34465F" stroke-width="3" opacity="0.8" />
+    <line x1="45" y1="50" x2="0" y2="-6" stroke="#DCE2EA" stroke-width="3" opacity="0.8" />
+
+    <!-- 4 Nodes using the palette -->
+    <circle cx="-60" cy="-45" r="7" fill="#64748B" />
+    <circle cx="50" cy="-50" r="7" fill="#DCE2EA" />
+    <circle cx="-45" cy="45" r="7" fill="#34465F" />
+    <circle cx="45" cy="50" r="7" fill="#FFFFFF" />
+
+    <!-- 4. Scope Targeting Reticle & Crosshair (#DCE2EA) -->
+    <line x1="-30" y1="-6" x2="-10" y2="-6" stroke="#DCE2EA" stroke-width="4.5" stroke-linecap="round" />
+    <line x1="10" y1="-6" x2="30" y2="-6" stroke="#DCE2EA" stroke-width="4.5" stroke-linecap="round" />
+    <line x1="0" y1="-36" x2="0" y2="-16" stroke="#DCE2EA" stroke-width="4.5" stroke-linecap="round" />
+    <line x1="0" y1="4" x2="0" y2="24" stroke="#DCE2EA" stroke-width="4.5" stroke-linecap="round" />
+
+    <!-- Central Focus Core / Bullseye (#FFFFFF) -->
+    <circle cx="0" cy="-6" r="6" fill="#FFFFFF" filter="url(#steel-glow)" />
+
+    <!-- Precision Scope Corner Brackets (#DCE2EA) -->
+    <path d="M -80,-70 L -90,-70 L -90,-60" fill="none" stroke="#DCE2EA" stroke-width="4" stroke-linecap="round" />
+    <path d="M 80,-70 L 90,-70 L 90,-60" fill="none" stroke="#DCE2EA" stroke-width="4" stroke-linecap="round" />
+    <path d="M -80,60 L -90,60 L -90,50" fill="none" stroke="#DCE2EA" stroke-width="4" stroke-linecap="round" />
+    <path d="M 80,60 L 90,60 L 90,50" fill="none" stroke="#DCE2EA" stroke-width="4" stroke-linecap="round" />
+  </g>
+</svg>

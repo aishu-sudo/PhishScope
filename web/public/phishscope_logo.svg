@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 240" width="100%" height="100%">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="50%" stop-color="#0B132B" />
+      <stop offset="100%" stop-color="#070B14" />
+    </linearGradient>
+
+    <linearGradient id="cyan-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F5FF" />
+      <stop offset="50%" stop-color="#00C8FF" />
+      <stop offset="100%" stop-color="#0077FE" />
+    </linearGradient>
+
+    <linearGradient id="teal-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00FFA3" />
+      <stop offset="100%" stop-color="#00E5FF" />
+    </linearGradient>
+
+    <linearGradient id="shield-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.95" />
+    </linearGradient>
+
+    <linearGradient id="accent-purple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818CF8" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+
+    <!-- Filters -->
+    <filter id="neon-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="soft-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="880" height="240" rx="16" fill="url(#bg-grad)" />
+
+  <!-- Subtle Ambient Tech Grid in Background -->
+  <g opacity="0.06" stroke="#00F5FF" stroke-width="1">
+    <line x1="30" y1="60" x2="850" y2="60" />
+    <line x1="30" y1="120" x2="850" y2="120" />
+    <line x1="30" y1="180" x2="850" y2="180" />
+    <line x1="120" y1="20" x2="120" y2="220" />
+    <line x1="400" y1="20" x2="400" y2="220" />
+    <line x1="680" y1="20" x2="680" y2="220" />
+  </g>
+
+  <!-- ================= LOGO EMBLEM (Left: Center at x=120, y=120) ================= -->
+  <g transform="translate(120, 120)">
+    <!-- Ambient Background Glow behind emblem -->
+    <circle cx="0" cy="0" r="70" fill="#00E5FF" opacity="0.12" filter="url(#soft-glow)" />
+
+    <!-- 1. Geometric Cyber Shield -->
+    <path d="M 0,-70 
+             L 52,-42 
+             L 52, 10 
+             C 52, 45  0, 68  0, 70 
+             C 0, 68 -52, 45 -52, 10 
+             L -52,-42 Z" 
+          fill="url(#shield-grad)" 
+          stroke="url(#cyan-glow)" 
+          stroke-width="2.5" 
+          filter="url(#neon-glow)" />
+
+    <!-- Shield Inner Facet / Chamfer Line -->
+    <path d="M 0,-62 
+             L 44,-38 
+             L 44, 8 
+             C 44, 38  0, 58  0, 60 
+             C 0, 58 -44, 38 -44, 8 
+             L -44,-38 Z" 
+          fill="none" 
+          stroke="#38BDF8" 
+          stroke-width="1" 
+          opacity="0.35" />
+
+    <!-- 2. Radar / Scope Concentric Scan Rings -->
+    <circle cx="0" cy="-2" r="38" fill="none" stroke="#00F5FF" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.6" />
+    <circle cx="0" cy="-2" r="24" fill="none" stroke="#00FFA3" stroke-width="1.5" opacity="0.75" />
+    
+    <!-- Radar Sweep Arc -->
+    <path d="M 0,-2 L 20,-22 A 28 28 0 0 1 24,12 Z" fill="#00E5FF" opacity="0.15" />
+
+    <!-- 3. Network Infrastructure Correlation Nodes & Edges -->
+    <!-- Nodes -->
+    <line x1="-24" y1="-18" x2="0" y2="-2" stroke="#818CF8" stroke-width="1.5" opacity="0.7" />
+    <line x1="20" y1="-20" x2="0" y2="-2" stroke="#00F5FF" stroke-width="1.5" opacity="0.7" />
+    <line x1="-18" y1="18" x2="0" y2="-2" stroke="#00FFA3" stroke-width="1.5" opacity="0.7" />
+    <line x1="18" y1="20" x2="0" y2="-2" stroke="#38BDF8" stroke-width="1.5" opacity="0.7" />
+
+    <circle cx="-24" cy="-18" r="3" fill="#818CF8" />
+    <circle cx="20" cy="-20" r="3" fill="#00F5FF" />
+    <circle cx="-18" cy="18" r="3" fill="#00FFA3" />
+    <circle cx="18" cy="20" r="3" fill="#38BDF8" />
+
+    <!-- 4. Scope Reticle / Targeting Crosshair (Center) -->
+    <line x1="-12" y1="-2" x2="-4" y2="-2" stroke="#00F5FF" stroke-width="2" stroke-linecap="round" />
+    <line x1="4" y1="-2" x2="12" y2="-2" stroke="#00F5FF" stroke-width="2" stroke-linecap="round" />
+    <line x1="0" y1="-14" x2="0" y2="-6" stroke="#00F5FF" stroke-width="2" stroke-linecap="round" />
+    <line x1="0" y1="2" x2="0" y2="10" stroke="#00F5FF" stroke-width="2" stroke-linecap="round" />
+    
+    <!-- Target Bullseye / Core AI Node -->
+    <circle cx="0" cy="-2" r="3" fill="#FFFFFF" filter="url(#neon-glow)" />
+
+    <!-- Corner Reticle Brackets (Scope Optics) -->
+    <path d="M -32,-28 L -36,-28 L -36,-24" fill="none" stroke="#00E5FF" stroke-width="1.8" stroke-linecap="round" />
+    <path d="M 32,-28 L 36,-28 L 36,-24" fill="none" stroke="#00E5FF" stroke-width="1.8" stroke-linecap="round" />
+    <path d="M -32,24 L -36,24 L -36,20" fill="none" stroke="#00E5FF" stroke-width="1.8" stroke-linecap="round" />
+    <path d="M 32,24 L 36,24 L 36,20" fill="none" stroke="#00E5FF" stroke-width="1.8" stroke-linecap="round" />
+  </g>
+
+  <!-- ================= BRAND TYPOGRAPHY (Right) ================= -->
+  <g transform="translate(230, 0)">
+    <!-- Main Title -->
+    <text x="0" y="112" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="58" font-weight="800" letter-spacing="-1">
+      <tspan fill="#F8FAFC">Phish</tspan>
+      <tspan fill="url(#cyan-glow)" filter="url(#neon-glow)">Scope</tspan>
+    </text>
+
+    <!-- Version / Architecture Badge -->
+    <g transform="translate(355, 74)">
+      <rect width="66" height="22" rx="6" fill="#0F172A" stroke="#00F5FF" stroke-width="1" opacity="0.8" />
+      <text x="33" y="15" text-anchor="middle" font-family="'Segoe UI', monospace, sans-serif" font-size="11" font-weight="700" fill="#00F5FF" letter-spacing="1">AI-CORE</text>
+    </g>
+
+    <!-- Accent Divider Line with Pulse Node -->
+    <line x1="0" y1="134" x2="590" y2="134" stroke="#1E293B" stroke-width="2" />
+    <line x1="0" y1="134" x2="160" y2="134" stroke="url(#cyan-glow)" stroke-width="2" />
+    <circle cx="160" cy="134" r="3" fill="#00FFA3" filter="url(#neon-glow)" />
+
+    <!-- Subtitle / Academic Descriptor -->
+    <text x="0" y="166" font-family="'Segoe UI', -apple-system, sans-serif" font-size="15" font-weight="600" fill="#94A3B8" letter-spacing="1.8">
+      MULTIMODAL PHISHING &amp; NETWORK-LAYER THREAT INTELLIGENCE
+    </text>
+
+    <!-- Micro Tags (Multi-Layer Infrastructure Features) -->
+    <g transform="translate(0, 186)" opacity="0.8">
+      <!-- Tag 1 -->
+      <circle cx="4" cy="5" r="2.5" fill="#00F5FF" />
+      <text x="12" y="9" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#64748B">L1: DNS Correlator</text>
+
+      <!-- Tag 2 -->
+      <circle cx="130" cy="5" r="2.5" fill="#00FFA3" />
+      <text x="138" y="9" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#64748B">L2: Visual Agent</text>
+
+      <!-- Tag 3 -->
+      <circle cx="236" cy="5" r="2.5" fill="#818CF8" />
+      <text x="244" y="9" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#64748B">L3: Web Interceptor</text>
+
+      <!-- Tag 4 -->
+      <circle cx="370" cy="5" r="2.5" fill="#38BDF8" />
+      <text x="378" y="9" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#64748B">L4: Threat Portal</text>
+    </g>
+  </g>
+</svg>

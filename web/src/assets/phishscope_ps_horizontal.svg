@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 220" width="100%" height="100%">
+  <defs>
+    <linearGradient id="h-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060A14" />
+      <stop offset="50%" stop-color="#0B132B" />
+      <stop offset="100%" stop-color="#050811" />
+    </linearGradient>
+
+    <linearGradient id="h-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F5FF" />
+      <stop offset="50%" stop-color="#00C8FF" />
+      <stop offset="100%" stop-color="#0072FF" />
+    </linearGradient>
+
+    <linearGradient id="h-teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00FFA3" />
+      <stop offset="50%" stop-color="#00E5FF" />
+      <stop offset="100%" stop-color="#6366F1" />
+    </linearGradient>
+
+    <filter id="h-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="880" height="220" rx="16" fill="url(#h-bg)" />
+
+  <!-- Subtle grid lines -->
+  <g opacity="0.05" stroke="#00F5FF" stroke-width="1">
+    <line x1="30" y1="55" x2="850" y2="55" />
+    <line x1="30" y1="110" x2="850" y2="110" />
+    <line x1="30" y1="165" x2="850" y2="165" />
+  </g>
+
+  <!-- Left: PS Monogram Emblem (Center: x=110, y=110) -->
+  <g transform="translate(110, 110)">
+    <!-- Squircle badge container -->
+    <rect x="-70" y="-70" width="140" height="140" rx="32" fill="#0A1124" stroke="#1E293B" stroke-width="2" />
+    <rect x="-68" y="-68" width="136" height="136" rx="30" fill="none" stroke="url(#h-cyan)" stroke-width="1.5" opacity="0.4" />
+
+    <!-- Radar Target Reticle Arc -->
+    <circle cx="0" cy="0" r="52" fill="none" stroke="#00F5FF" stroke-width="1" stroke-dasharray="6 4" opacity="0.5" />
+    
+    <!-- P & S Monogram -->
+    <g transform="scale(0.48) translate(0, -10)">
+      <!-- P Stem -->
+      <path d="M -75,-95 L -45,-95 L -45,95 L -75,95 Z" fill="url(#h-cyan)" filter="url(#h-glow)" />
+
+      <!-- P Loop with Reticle inside -->
+      <path d="M -45,-95 L 20,-95 C 60,-95 85,-70 85,-30 C 85,10 60,35 20,35 L -45,35 Z
+               M -45,-68 L 15,-68 C 40,-68 55,-55 55,-30 C 55,-5 40,8 15,8 L -45,8 Z" 
+            fill="url(#h-cyan)" fill-rule="evenodd" filter="url(#h-glow)" />
+
+      <!-- Scope Reticle inside P -->
+      <circle cx="15" cy="-30" r="14" fill="none" stroke="#00FFA3" stroke-width="2" stroke-dasharray="4 3" />
+      <circle cx="15" cy="-30" r="3" fill="#FFFFFF" />
+
+      <!-- S Ribbon Interlocking -->
+      <path d="M 60,-20 C 65,-20 70,-10 70,0 C 70,25 30,35 -5,45 C -35,55 -55,70 -55,90 C -55,115 -25,130 20,130 C 50,130 75,118 85,105 L 85,135 C 70,148 45,158 15,158 C -45,158 -85,130 -85,90 C -85,55 -55,40 -20,30 C 15,20 35,15 35,-2 C 35,-12 25,-18 15,-18 C 2,-18 -8,-12 -12,-5 L -38,-18 C -25,-38 0,-48 25,-48 C 50,-48 60,-32 60,-20 Z" 
+            fill="url(#h-teal)" filter="url(#h-glow)" />
+    </g>
+
+    <!-- Corner Reticle Optical Marks -->
+    <path d="M -54,-42 L -58,-42 L -58,-38" fill="none" stroke="#00F5FF" stroke-width="1.8" />
+    <path d="M 54,-42 L 58,-42 L 58,-38" fill="none" stroke="#00F5FF" stroke-width="1.8" />
+    <path d="M -54,42 L -58,42 L -58,38" fill="none" stroke="#00F5FF" stroke-width="1.8" />
+    <path d="M 54,42 L 58,42 L 58,38" fill="none" stroke="#00F5FF" stroke-width="1.8" />
+  </g>
+
+  <!-- Right: PhishScope Typography -->
+  <g transform="translate(225, 0)">
+    <text x="0" y="104" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="54" font-weight="800" letter-spacing="-0.5">
+      <tspan fill="#F8FAFC">Phish</tspan>
+      <tspan fill="url(#h-cyan)" filter="url(#h-glow)">Scope</tspan>
+    </text>
+
+    <!-- Tech Monogram Tag -->
+    <g transform="translate(340, 68)">
+      <rect width="90" height="22" rx="5" fill="#0A1124" stroke="#00F5FF" stroke-width="1" opacity="0.8" />
+      <text x="45" y="15" text-anchor="middle" font-family="'Segoe UI', monospace" font-size="10.5" font-weight="700" fill="#00FFA3" letter-spacing="1">PS-CORRELATE</text>
+    </g>
+
+    <!-- Line Divider -->
+    <line x1="0" y1="124" x2="600" y2="124" stroke="#1E293B" stroke-width="2" />
+    <line x1="0" y1="124" x2="140" y2="124" stroke="url(#h-cyan)" stroke-width="2" />
+    <circle cx="140" cy="124" r="3" fill="#00FFA3" filter="url(#h-glow)" />
+
+    <!-- Tagline -->
+    <text x="0" y="155" font-family="'Segoe UI', sans-serif" font-size="14.5" font-weight="600" fill="#94A3B8" letter-spacing="1.5">
+      MULTIMODAL PHISHING &amp; NETWORK-LAYER INFRASTRUCTURE CORRELATION
+    </text>
+
+    <!-- Sub-bullets -->
+    <text x="0" y="180" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#475569" letter-spacing="0.5">
+      ZERO-TRUST TELEMETRY  •  ON-DEVICE ANOMALY INFERENCE  •  L1-L4 MULTI-LAYER DEFENSE
+    </text>
+  </g>
+</svg>

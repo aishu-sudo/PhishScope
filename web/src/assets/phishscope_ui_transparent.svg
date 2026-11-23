@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360" width="100%" height="100%">
+  <defs>
+    <!-- Primary Shield Gradient: Deep Royal Blue (#1D4ED8) to Tech Blue (#2563EB) to Sky Cyan (#0284C7) -->
+    <linearGradient id="trans-shield-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D4ED8" />
+      <stop offset="60%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+
+    <!-- Shield Soft Tint Body Fill -->
+    <linearGradient id="trans-shield-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFF6FF" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#DBEAFE" stop-opacity="0.75" />
+    </linearGradient>
+
+    <!-- Radar Sector Sweep Fill -->
+    <linearGradient id="trans-sweep" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0.05" />
+    </linearGradient>
+  </defs>
+
+  <!-- Group centered in viewBox 320x360 -->
+  <g transform="translate(160, 175)">
+    <!-- 1. Outer Cyber Shield -->
+    <path d="M 0,-155 
+             L 125,-92 
+             L 125, 22 
+             C 125, 102  0, 152  0, 155 
+             C 0, 152 -125, 102 -125, 22 
+             L -125,-92 Z" 
+          fill="url(#trans-shield-fill)" 
+          stroke="url(#trans-shield-stroke)" 
+          stroke-width="10" 
+          stroke-linejoin="round" />
+
+    <!-- Subtle Inner Inset Line -->
+    <path d="M 0,-135 
+             L 105,-82 
+             L 105, 18 
+             C 105, 88  0, 132  0, 134 
+             C 0, 132 -105, 88 -105, 18 
+             L -105,-82 Z" 
+          fill="none" 
+          stroke="#93C5FD" 
+          stroke-width="2" 
+          opacity="0.7" />
+
+    <!-- 2. Concentric Radar & Scope Rings -->
+    <!-- Outer dashed radar ring (Blue #3B82F6) -->
+    <circle cx="0" cy="-6" r="85" fill="none" stroke="#3B82F6" stroke-width="2.5" stroke-dasharray="8 6" opacity="0.6" />
+    
+    <!-- Middle radar ring (Verified Emerald Green #16A34A) -->
+    <circle cx="0" cy="-6" r="56" fill="none" stroke="#16A34A" stroke-width="3" opacity="0.9" />
+
+    <!-- Inner scope ring (Sky Cyan #0284C7) -->
+    <circle cx="0" cy="-6" r="26" fill="none" stroke="#0284C7" stroke-width="2" opacity="0.8" />
+
+    <!-- Sweep Sector -->
+    <path d="M 0,-6 L 44,-48 A 65 65 0 0 1 52,24 Z" fill="url(#trans-sweep)" />
+
+    <!-- 3. Network Infrastructure Correlation Nodes -->
+    <line x1="-52" y1="-40" x2="0" y2="-6" stroke="#7C3AED" stroke-width="2.8" stroke-linecap="round" />
+    <line x1="44" y1="-44" x2="0" y2="-6" stroke="#0284C7" stroke-width="2.8" stroke-linecap="round" />
+    <line x1="-40" y1="40" x2="0" y2="-6" stroke="#16A34A" stroke-width="2.8" stroke-linecap="round" />
+    <line x1="40" y1="44" x2="0" y2="-6" stroke="#2563EB" stroke-width="2.8" stroke-linecap="round" />
+
+    <!-- Node 1: Purple #7C3AED (Text NLP) -->
+    <circle cx="-52" cy="-40" r="7" fill="#7C3AED" />
+    <circle cx="-52" cy="-40" r="3.5" fill="#FFFFFF" />
+
+    <!-- Node 2: Cyan #0284C7 (DNS Correlator) -->
+    <circle cx="44" cy="-44" r="7" fill="#0284C7" />
+    <circle cx="44" cy="-44" r="3.5" fill="#FFFFFF" />
+
+    <!-- Node 3: Green #16A34A (Safe / Whitelist) -->
+    <circle cx="-40" cy="40" r="7" fill="#16A34A" />
+    <circle cx="-40" cy="40" r="3.5" fill="#FFFFFF" />
+
+    <!-- Node 4: Blue #2563EB (Web Inspector) -->
+    <circle cx="40" cy="44" r="7" fill="#2563EB" />
+    <circle cx="40" cy="44" r="3.5" fill="#FFFFFF" />
+
+    <!-- 4. Targeting Crosshairs -->
+    <line x1="-25" y1="-6" x2="-8" y2="-6" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" />
+    <line x1="8" y1="-6" x2="25" y2="-6" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" />
+    <line x1="0" y1="-31" x2="0" y2="-14" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" />
+    <line x1="0" y1="2" x2="0" y2="19" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Bullseye Aperture -->
+    <circle cx="0" cy="-6" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5" />
+
+    <!-- Scope Corner Bracket Marks -->
+    <path d="M -70,-60 L -78,-60 L -78,-52" fill="none" stroke="#0284C7" stroke-width="3" stroke-linecap="round" />
+    <path d="M 70,-60 L 78,-60 L 78,-52" fill="none" stroke="#0284C7" stroke-width="3" stroke-linecap="round" />
+    <path d="M -70,52 L -78,52 L -78,44" fill="none" stroke="#0284C7" stroke-width="3" stroke-linecap="round" />
+    <path d="M 70,52 L 78,52 L 78,44" fill="none" stroke="#0284C7" stroke-width="3" stroke-linecap="round" />
+  </g>
+</svg>
