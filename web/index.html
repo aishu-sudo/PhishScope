@@ -2,20 +2,101 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary Meta Tags -->
+    <title>PhishScope — AI Phishing Detection & Autonomous System Network Routing Forensics</title>
+    <meta name="title" content="PhishScope — AI Phishing Detection & Autonomous System Network Routing Forensics" />
+    <meta name="description" content="PhishScope is an enterprise-grade AI threat intelligence platform for detecting malicious URLs, phishing vectors, and Autonomous System (BGP) routing anomalies using XGBoost, Isolation Forest, and Transformer NLP models." />
+    <meta name="keywords" content="phishing detection, malicious url scanner, network trace, bgp routing forensics, autonomous system security, threat intelligence, cybersecurity machine learning, isolation forest, xgboost url analysis, zeek logs, suricata ids, phishscope" />
+    <meta name="author" content="Md. Maruf Ahmed Anik, MD Arham Jawad Akib, Jannatul Ferdaus Oishi, Mahin Ahmed Meghla" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="https://phishscope-web.vercel.app/" />
+
+    <!-- Favicon & PWA Icons -->
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="alternate icon" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/logo.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="PhishScope: A System for Detecting Phishing and Network Routing Using Machine Learning." />
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <meta http-equiv="Pragma" content="no-cache" />
-    <meta http-equiv="Expires" content="0" />
-    <title>PhishScope: A System for Detecting Phishing and Network Routing Using Machine Learning</title>
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#101B2D" />
+
+    <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://phishscope-web.vercel.app/" />
+    <meta property="og:title" content="PhishScope — AI Phishing Detection & Network Routing Forensics" />
+    <meta property="og:description" content="Detect malicious URLs, inspect BGP prefixes, correlate Autonomous System routing hops, and analyze phishing lures in real time with machine learning." />
+    <meta property="og:image" content="https://phishscope-web.vercel.app/logo.svg" />
+    <meta property="og:site_name" content="PhishScope" />
+
+    <!-- Twitter / X -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://phishscope-web.vercel.app/" />
+    <meta property="twitter:title" content="PhishScope — AI Phishing Detection & Network Forensics" />
+    <meta property="twitter:description" content="Enterprise-grade AI platform for detecting malicious URLs, BGP routing anomalies, and phishing lures." />
+    <meta property="twitter:image" content="https://phishscope-web.vercel.app/logo.svg" />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Schema.org JSON-LD Structured Data for Google Rich Snippets -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://phishscope-web.vercel.app/#software",
+          "name": "PhishScope",
+          "url": "https://phishscope-web.vercel.app/",
+          "applicationCategory": "SecurityApplication",
+          "operatingSystem": "Web, Android, Linux, Windows, macOS",
+          "description": "A System for Detecting Phishing and Network Routing Using Machine Learning (XGBoost, Isolation Forest, and Transformer NLP).",
+          "softwareVersion": "2.0.0",
+          "license": "https://github.com/marufahmedanik/phishscope/blob/main/LICENSE",
+          "codeRepository": "https://github.com/marufahmedanik/phishscope",
+          "author": [
+            {
+              "@type": "Person",
+              "name": "Md. Maruf Ahmed Anik",
+              "url": "https://github.com/marufahmedanik"
+            },
+            {
+              "@type": "Person",
+              "name": "MD Arham Jawad Akib"
+            },
+            {
+              "@type": "Person",
+              "name": "Jannatul Ferdaus Oishi"
+            },
+            {
+              "@type": "Person",
+              "name": "Mahin Ahmed Meghla"
+            }
+          ],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://phishscope-web.vercel.app/#website",
+          "url": "https://phishscope-web.vercel.app/",
+          "name": "PhishScope Web Portal",
+          "description": "Real-time AI URL Phishing Detection, OSINT Analysis, and BGP Autonomous System Route Traceroute Forensics.",
+          "inLanguage": "en-US",
+          "publisher": {
+            "@type": "Organization",
+            "name": "PhishScope Security Research Group",
+            "url": "https://github.com/marufahmedanik/phishscope"
+          }
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>

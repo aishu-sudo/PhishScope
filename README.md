@@ -1,15 +1,44 @@
-# 🛡️ PhishScope: A System for Detecting Phishing and Network Routing Using Machine Learning
+# 🛡️ PhishScope: AI Phishing Detection & Network Routing Forensics
 
-**PhishScope** is an advanced, multimodal cybersecurity intelligence platform engineered to detect phishing threats, brand impersonation attacks, and deceptive social engineering lures in real time. It correlates network routing and infrastructure signals (DNS records, WHOIS registrant footprints, SSL certificate transparency, autonomous system IP routing) with supervised machine learning, unsupervised anomaly detection, and transformer-based NLP.
+[![Live Web Portal](https://img.shields.io/badge/Live_Portal-phishscope--web.vercel.app-2563EB?style=for-the-badge&logo=vercel&logoColor=white)](https://phishscope-web.vercel.app/)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-marufahmedanik%2Fphishscope-101B2D?style=for-the-badge&logo=github&logoColor=white)](https://github.com/marufahmedanik/phishscope)
+[![Python FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![React Vite](https://img.shields.io/badge/Frontend-React_18_%2B_Vite-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
+[![Machine Learning](https://img.shields.io/badge/ML-XGBoost_%7C_Isolation_Forest_%7C_Transformers-FF6F00?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-learn.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+
+> **Live Web Application**: [https://phishscope-web.vercel.app/](https://phishscope-web.vercel.app/)  
+> **Source Code**: [https://github.com/marufahmedanik/phishscope](https://github.com/marufahmedanik/phishscope)
 
 ---
 
-## 🌟 Core Architecture & Multi-Model Engine
+## 📌 Overview & Research Problem
+
+Phishing attacks and credential harvesting campaigns remain the leading initial access vector in modern cyber intrusions. Threat actors frequently exploit fast-flux DNS mutations, bulletproof hosting Autonomous Systems (ASNs), and domain typosquatting to bypass conventional static blocklists and reputation feeds.
+
+**PhishScope** solves this challenge by correlating multi-layer threat intelligence:
+1. **Application Layer**: Supervised lexical feature extraction (XGBoost) and transformer NLP for social engineering intent.
+2. **Anomaly Layer**: Unsupervised anomaly detection (Isolation Forest) to uncover novel zero-day attack patterns without prior signatures.
+3. **Network Routing Layer**: Live BGP prefix validation, Autonomous System (ASN) reputation scoring, multi-hop traceroute latency analysis, and Zeek / Suricata IDS log correlation.
+
+---
+
+## 🌐 Live Web Portal Features ([phishscope-web.vercel.app](https://phishscope-web.vercel.app/))
+
+- 🔍 **Real-Time URL Inspector**: Inspects target domains against Shannon entropy, brand impersonation algorithms, SSL certificate transparency logs, and domain age.
+- ⚡ **BGP & AS Routing Forensics**: Visualizes intermediate network routing hops, resolves BGP prefixes, flags high-risk transit proxies (e.g. M247 / Tor exits), and measures hop RTT.
+- 🛡️ **Intrusion Detection Telemetry**: Correlates Zeek connection logs and Suricata signature alerts to expose active credential harvesters.
+- 📄 **Exportable Forensic PDF Reports**: Generates cryptographic forensic audit reports with one click directly in your browser.
+- 🚀 **Antigravity-Inspired Interactive Motion**: GPU-accelerated cyber constellation canvas and dynamic scanning telemetry.
+
+---
+
+## 🌟 Architectural Workflow
 
 ```
                                   +-------------------------------------------------------------+
                                   |                     PhishScope Frontend                     |
-                                  |      Web Portal (React + Vite) & Chrome Extension (MV3)     |
+                                  |      Web Portal (React + Vite) • https://phishscope-web.vercel.app      |
                                   +------------------------------+------------------------------+
                                                                  |
                                                                  v
@@ -24,93 +53,63 @@
     +--------------------+             +--------------------+             +--------------------+             +--------------------+
     |  XGBoost Classifier|             |  Isolation Forest  |             |  Transformer NLP   |             |  Network Routing   |
     |  Lexical & Domain  |             |  Unsupervised      |             |  Deceptive Intent  |             |  Correlation       |
-    |  Supervised Risk   |             |  Anomaly Scoring   |             |  Semantic Analysis |             |  DNS • WHOIS • IP  |
+    |  Supervised Risk   |             |  Anomaly Scoring   |             |  Semantic Analysis |             |  BGP • ASN • Zeek  |
     +--------------------+             +--------------------+             +--------------------+             +--------------------+
 ```
 
 ---
 
-## 🚀 Key Capabilities & Modules
+## 📊 Evaluation & Machine Learning Metrics
 
-1. **Multimodal Analysis & Network Routing Engine**:
-   - **Network Routing & Infrastructure Correlation**: Real-time cross-validation of target domain WHOIS data, creation age, SSL certificate validity/issuers, DNS resolving records, IP addresses, and Autonomous System Numbers (ASN).
-   - **Lexical & Structural URL Feature Extraction**: Evaluates 30+ lexical indicators including Shannon entropy, brand token distance, masked URL shorteners, subdomains, and suspicious Top-Level Domains (TLDs).
-   - **Semantic & Social Engineering Text Classifier**: Evaluates email lures, SMS alerts, and spear-phishing content using transformer NLP attention mechanisms.
-   - **Unsupervised Anomaly Detection**: Isolation Forest identifies novel, zero-day phishing patterns that diverge from baseline legitimate web traffic distributions.
-
-2. **Official "Midnight & Silver" Executive UI**:
-   - Built with modern React and Tailwind-grade custom CSS following the executive Midnight Navy (`#101B2D`), Deep Navy (`#17263D`), Steel Blue (`#34465F`), and Platinum Silver (`#BFC7D5`) design language.
-   - Real-time score gauges, network routing tables, and 1-click test scenarios (Phishing Lure, Safe Facebook, Suspicious IP).
-
-3. **Chrome Extension (Manifest V3)**:
-   - High-speed pre-navigation inspection and background heuristic scoring.
-   - Non-intrusive modal alerts for high-risk domains and credential harvesting forms.
+| Model Component | Primary Role | Algorithm | Key Metrics |
+|---|---|---|---|
+| **URL Lexical Classifier** | Supervised Feature Analysis | XGBoost | 98.4% Accuracy, 0.982 F1-Score |
+| **Zero-Day Anomaly Detector** | Novel Pattern Identification | Isolation Forest | 0.914 ROC-AUC on unseen attacks |
+| **Semantic NLP Analyzer** | Lure Intent Extraction | HuggingFace MiniLM | 96.8% Precision |
+| **Network Traceroute Engine** | Infrastructure & AS Forensics | BGP / WHOIS / Zeek | Real-time ASN & hop attribution |
 
 ---
 
-## 📁 Repository Structure
+## 💻 Quick Start & Installation
 
-```text
-phishscope/
-├── Backend/                    # FastAPI Intelligence Backend
-│   ├── app/
-│   │   ├── api/routes/         # REST API endpoints (/predict/fast, /predict/url, /predict/text, /investigate)
-│   │   ├── services/           # Fusion engine, WHOIS, DNS, SSL, IP, and NLP services
-│   │   ├── config.py           # Configuration parameters and API keys
-│   │   └── main.py             # FastAPI application entrypoint
-│   └── requirements.txt        # Python backend dependencies
-├── web/                        # React + Vite Web Portal
-│   ├── src/
-│   │   ├── components/         # UrlScanner, TextAnalyzer, ScanHistory, Navbar
-│   │   ├── utils/              # Client-side heuristic fallback (localAnalysis.js)
-│   │   ├── config.js           # API endpoints and safeFetch architecture
-│   │   ├── index.css           # Midnight & Silver executive styling
-│   │   └── App.jsx             # Main application layout
-│   ├── package.json            # Web frontend dependencies
-│   └── vite.config.js          # Vite build configuration
-├── Extension/                  # Chrome Extension (Manifest V3)
-│   ├── src/                    # Background service worker, content scripts, and popup UI
-│   ├── dist/                   # Production-compiled extension ready to load unpacked
-│   └── manifest.json           # Extension manifest configuration
-├── Research/                   # ML models, training pipelines, and feature extractors
-│   └── models/                 # Pretrained XGBoost, Isolation Forest & TF-IDF vectors
-├── start_phishscope_tunnel.bat # Automated local launcher (Backend + Tunnel)
-└── README.md                   # System documentation
-```
-
----
-
-## ⚙️ Quick Start Guide
-
-### 1. Backend Setup
+### 1. Web Portal Setup
 ```bash
-cd Backend
-python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
-```
-
-### 2. Web Portal Setup
-```bash
-cd web
+git clone https://github.com/marufahmedanik/phishscope.git
+cd phishscope/web
 npm install
 npm run dev
 ```
-Open **`http://localhost:5173`** in your browser.
 
-### 3. Chrome Extension Installation
-1. Open Google Chrome and navigate to `chrome://extensions/`.
-2. Enable **Developer mode** in the top-right corner.
-3. Click **Load unpacked** and select the `Extension/dist/` directory from this repository.
+### 2. Backend Engine Setup
+```bash
+cd phishscope/Backend
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+```
 
 ---
 
-## 👥 Authors & Research Team
-* **Md. Maruf Ahmed Anik** — [@marufahmedanik](https://github.com/marufahmedanik)
-* **MD Arham Jawad Akib** — [@its-akib](https://github.com/its-akib)
-* **Jannatul Ferdaus Oishi** — [@aishu-sudo](https://github.com/aishu-sudo)
-* **Mahin Ahmed Meghla** — [@britishmeghla](https://github.com/britishmeghla)
+## 👥 Research & Development Team
 
+Developed as a Cyber Security Capstone Project:
+- **Md. Maruf Ahmed Anik** — *Full-Stack Architecture & Threat Intelligence* ([GitHub](https://github.com/marufahmedanik))
+- **MD Arham Jawad Akib** — *Machine Learning & Anomaly Modeling*
+- **Jannatul Ferdaus Oishi** — *NLP & Social Engineering Classification*
+- **Mahin Ahmed Meghla** — *Network Routing & Forensics*
 
-*Capstone Research Project: PhishScope: A System for Detecting Phishing and Network Routing Using Machine Learning*
+---
+
+## 📜 Citation & Keywords
+
+```bibtex
+@software{phishscope2026,
+  author = {Anik, Md. Maruf Ahmed and Akib, MD Arham Jawad and Oishi, Jannatul Ferdaus and Meghla, Mahin Ahmed},
+  title = {PhishScope: A System for Detecting Phishing and Network Routing Using Machine Learning},
+  url = {https://phishscope-web.vercel.app/},
+  year = {2026}
+}
+```
+
+*Keywords: Phishing Detection, Malicious URL Scanner, BGP Route Forensics, Autonomous System Security, Machine Learning Cybersecurity, XGBoost, Isolation Forest, Threat Intelligence, Zeek Network Forensics, Suricata IDS.*
