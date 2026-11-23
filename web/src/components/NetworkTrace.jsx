@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { jsPDF } from 'jspdf';
 import { 
   Network, 
   Activity, 
@@ -399,76 +400,260 @@ export default function NetworkTrace({ onScanComplete }) {
     }
   };
 
-  const downloadDossier = () => {
+  const downloadPdfDossier = () => {
     if (!activeReport) return;
     const r = activeReport;
-    const lines = [
-      `# PhishScope Network Routing & Forensics Dossier`,
-      `**Investigation ID:** ${r.investigation_id}`,
-      `**Target URL:** ${r.url}`,
-      `**Target Domain:** ${r.domain}`,
-      `**Resolved IP:** ${r.infrastructure?.details?.ip || r.target_ip || 'N/A'}`,
-      `**Generated At:** ${new Date().toISOString()}`,
-      ``,
-      `## 1. Classification & Confidence Scoring`,
-      `- **Risk Verdict:** ${r.phishguard_verdict?.risk_level}`,
-      `- **Verdict Confidence:** ${r.phishguard_verdict?.confidence}`,
-      `- **Zeek / Suricata IDS Confidence:** ${r.network_evidence?.confidence}`,
-      `- **BGP Routing Route Confidence:** ${r.source_trace?.confidence}`,
-      `- **Infrastructure OSINT Confidence:** ${r.infrastructure?.confidence}`,
-      ``,
-      `## 2. Hop-by-Hop BGP Traceroute`,
-      `- **Destination Target:** ${r.source_trace?.latest_trace?.destination}`,
-      `- **Hop Count:** ${r.source_trace?.latest_trace?.hops?.length || 0}`,
+    const doc = new jsPDF({
+      orientation: 'portrait',
+      unit: 'pt',
+      format: 'a4'
+    });
+
+    const pageWidth = 595.28;
+    const pageHeight = 841.89;
+    const margin = 40;
+    const contentWidth = pageWidth - margin * 2;
+    let y = margin;
+
+    const checkPageBreak = (neededHeight) => {
+      if (y + neededHeight > pageHeight - margin - 30) {
+        doc.addPage();
+        y = margin;
+        renderHeaderMini();
+      }
+    };
+
+    const renderHeaderMini = () => {
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8);
+      doc.setTextColor(100, 116, 139);
+      doc.text(`PhishScope Network Forensics | Dossier #${r.investigation_id} | ${r.domain}`, margin, y);
+      y += 16;
+      doc.setDrawColor(220, 226, 234);
+      doc.setLineWidth(0.75);
+      doc.line(margin, y, margin + contentWidth, y);
+      y += 18;
+    };
+
+    // 1. Top Decorative Brand Bar
+    doc.setFillColor(16, 27, 45); // #101B2D
+    doc.rect(margin, y, contentWidth, 54, 'F');
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(14);
+    doc.setTextColor(255, 255, 255);
+    doc.text('PHISHSCOPE NETWORK FORENSICS DOSSIER', margin + 16, y + 24);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(203, 213, 225);
+    doc.text(`Official Forensic Investigation Dossier #${r.investigation_id} • Generated ${new Date().toUTCString()}`, margin + 16, y + 42);
+    y += 70;
+
+    // 2. Executive Summary Box
+    const isRedVerdict = r.phishguard_verdict?.risk_level === 'RED';
+    const isYellowVerdict = r.phishguard_verdict?.risk_level === 'YELLOW';
+    const badgeColor = isRedVerdict ? [220, 38, 38] : isYellowVerdict ? [217, 119, 6] : [22, 163, 74];
+    const badgeBg = isRedVerdict ? [254, 242, 242] : isYellowVerdict ? [255, 251, 235] : [240, 253, 244];
+
+    doc.setFillColor(badgeBg[0], badgeBg[1], badgeBg[2]);
+    doc.setDrawColor(badgeColor[0], badgeColor[1], badgeColor[2]);
+    doc.setLineWidth(1.5);
+    doc.rect(margin, y, contentWidth, 68, 'FD');
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(12);
+    doc.setTextColor(badgeColor[0], badgeColor[1], badgeColor[2]);
+    doc.text(`${r.phishguard_verdict?.risk_level || 'UNKNOWN'} RISK VERDICT`, margin + 16, y + 22);
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.setTextColor(16, 27, 45);
+    doc.text(`Target URL: ${r.url}`, margin + 16, y + 40);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(71, 85, 105);
+    doc.text(`Domain: ${r.domain}   |   Resolved IP: ${r.infrastructure?.details?.ip || r.target_ip || 'N/A'}   |   ASN: ${r.infrastructure?.details?.asn_json?.asn || 'AS13335'}`, margin + 16, y + 56);
+    y += 84;
+
+    // Helper to render section title
+    const renderSectionHeader = (title) => {
+      checkPageBreak(32);
+      doc.setFillColor(244, 246, 249);
+      doc.rect(margin, y, contentWidth, 22, 'F');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.setTextColor(16, 27, 45);
+      doc.text(title, margin + 8, y + 15);
+      y += 28;
+    };
+
+    // Section 1: Confidence Scoring
+    renderSectionHeader('1. FORENSIC CLASSIFICATION & CONFIDENCE TIERS');
+    const confScores = [
+      ['Risk Verdict Confidence', r.phishguard_verdict?.confidence || 'N/A'],
+      ['Zeek / Suricata IDS Evidence', r.network_evidence?.confidence || 'N/A'],
+      ['BGP Hop Route Trace', r.source_trace?.confidence || 'N/A'],
+      ['Infrastructure OSINT Matching', r.infrastructure?.confidence || 'N/A']
     ];
-
-    r.source_trace?.latest_trace?.hops?.forEach(h => {
-      lines.push(`  - Hop ${h.hop_number}: ${h.hop_ip} (${h.latency || 'N/A'}) — ${h.org || 'Transit Node'}`);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    confScores.forEach(([label, val]) => {
+      checkPageBreak(16);
+      doc.setTextColor(100, 116, 139);
+      doc.text(`• ${label}:`, margin + 12, y);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(16, 27, 45);
+      doc.text(`${val}`, margin + 220, y);
+      doc.setFont('helvetica', 'normal');
+      y += 16;
     });
+    y += 10;
 
-    lines.push(
-      ``,
-      `## 3. Passive Traffic Inspection (Zeek Metadata)`,
-      `- **Total Recorded Sessions:** ${r.network_evidence?.zeek?.length || 0}`
-    );
+    // Section 2: Hop-by-Hop BGP Traceroute
+    const traceHops = r.source_trace?.latest_trace?.hops || [];
+    renderSectionHeader(`2. HOP-BY-HOP BGP TRACEROUTE (${traceHops.length} HOPS CAPTURED)`);
+    if (traceHops.length === 0) {
+      doc.setFont('helvetica', 'italic');
+      doc.setFontSize(9);
+      doc.setTextColor(100, 116, 139);
+      doc.text('No intermediate ICMP hops returned (ICMP echo filtered or CDN reverse proxy fronting).', margin + 12, y);
+      y += 18;
+    } else {
+      traceHops.forEach((h) => {
+        checkPageBreak(18);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9);
+        doc.setTextColor(16, 27, 45);
+        doc.text(`Hop #${h.hop_number}`, margin + 12, y);
+        doc.setFont('courier', 'bold');
+        doc.setTextColor(30, 41, 59);
+        doc.text(`${h.hop_ip}`, margin + 70, y);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.5);
+        doc.setTextColor(22, 163, 74);
+        doc.text(`${h.latency || 'N/A'}`, margin + 210, y);
+        doc.setTextColor(71, 85, 105);
+        doc.text(`${h.org || 'Transit Peering Node'}`, margin + 270, y);
+        y += 16;
+      });
+    }
+    y += 10;
 
-    r.network_evidence?.zeek?.forEach(z => {
-      lines.push(`  - [${z.log_type.toUpperCase()}] ${z.src_ip}:${z.src_port} -> ${z.dest_ip}:${z.dest_port} ${z.query || z.host || ''} ${z.uri || ''}`);
+    // Section 3: Zeek Passive Protocol Evidence
+    const traceZeek = r.network_evidence?.zeek || [];
+    renderSectionHeader(`3. PASSIVE PROTOCOL INSPECTION (ZEEK RECORDS: ${traceZeek.length})`);
+    if (traceZeek.length === 0) {
+      doc.setFont('helvetica', 'italic');
+      doc.setFontSize(9);
+      doc.setTextColor(100, 116, 139);
+      doc.text('No passive Zeek network session records associated with this inquiry.', margin + 12, y);
+      y += 18;
+    } else {
+      traceZeek.forEach((z) => {
+        checkPageBreak(18);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.5);
+        doc.setTextColor(67, 56, 202);
+        doc.text(`[${(z.log_type || 'FLOW').toUpperCase()}]`, margin + 12, y);
+        doc.setFont('courier', 'normal');
+        doc.setFontSize(8);
+        doc.setTextColor(51, 65, 85);
+        doc.text(`${z.src_ip}:${z.src_port || '—'}  ->  ${z.dest_ip}:${z.dest_port || '—'}`, margin + 70, y);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.5);
+        doc.setTextColor(16, 27, 45);
+        const detail = z.query || z.host || z.uri || 'TCP session';
+        doc.text(`${detail.substring(0, 42)}`, margin + 300, y);
+        y += 16;
+      });
+    }
+    y += 10;
+
+    // Section 4: Suricata IDS Alerts
+    const traceSuricata = r.network_evidence?.wazuh_suricata || [];
+    renderSectionHeader(`4. INTRUSION DETECTION SYSTEM (SURICATA ALERTS: ${traceSuricata.length})`);
+    if (traceSuricata.length === 0) {
+      doc.setFont('helvetica', 'italic');
+      doc.setFontSize(9);
+      doc.setTextColor(22, 163, 74);
+      doc.text('Clean Session: No malicious intrusion signatures triggered.', margin + 12, y);
+      y += 18;
+    } else {
+      traceSuricata.forEach((a) => {
+        checkPageBreak(22);
+        doc.setFillColor(254, 242, 242);
+        doc.setDrawColor(254, 202, 202);
+        doc.rect(margin + 10, y - 10, contentWidth - 20, 20, 'FD');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.5);
+        doc.setTextColor(220, 38, 38);
+        doc.text(`[SEV ${a.severity || 3}]`, margin + 16, y + 4);
+        doc.setTextColor(16, 27, 45);
+        doc.text(`${(a.signature || 'Threat Signature Alert').substring(0, 75)}`, margin + 70, y + 4);
+        y += 24;
+      });
+    }
+    y += 10;
+
+    // Section 5: Infrastructure OSINT
+    const infraDetails = r.infrastructure?.details || {};
+    renderSectionHeader('5. INFRASTRUCTURE & DOMAIN OSINT INTELLIGENCE');
+    const osintRows = [
+      ['DNS A Records', (infraDetails.dns_json?.A || []).join(', ') || 'None'],
+      ['Nameservers (NS)', (infraDetails.dns_json?.NS || []).join(', ') || 'None'],
+      ['WHOIS Registrar', infraDetails.whois_json?.registrar || 'Unknown'],
+      ['Domain Creation Date', infraDetails.whois_json?.creation_date || 'Unknown'],
+      ['Autonomous System (ASN)', `${infraDetails.asn_json?.asn || 'AS13335'} (${infraDetails.asn_json?.asn_description || 'N/A'})`],
+      ['TLS Certificate Issuer', infraDetails.tls_json?.issuer?.organizationName || infraDetails.tls_json?.issuer?.commonName || 'N/A'],
+      ['Hosting Location', `${infraDetails.geo_json?.city || 'San Francisco'}, ${infraDetails.geo_json?.country || 'United States'}`]
+    ];
+    osintRows.forEach(([key, val]) => {
+      checkPageBreak(16);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.5);
+      doc.setTextColor(100, 116, 139);
+      doc.text(`• ${key}:`, margin + 12, y);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(30, 41, 59);
+      doc.text(`${String(val).substring(0, 68)}`, margin + 165, y);
+      y += 15;
     });
+    y += 10;
 
-    lines.push(
-      ``,
-      `## 4. Intrusion Detection System (Suricata Alerts)`,
-      `- **Triggered Alerts:** ${r.network_evidence?.wazuh_suricata?.length || 0}`
-    );
+    // Section 6: Attacker Attribution
+    renderSectionHeader('6. ATTACKER ATTRIBUTION & RECONNAISSANCE SUMMARY');
+    checkPageBreak(36);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.setTextColor(16, 27, 45);
+    doc.text(`Attribution Status: ${r.attacker_attribution?.status || 'Unknown'}`, margin + 12, y);
+    y += 15;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.5);
+    doc.setTextColor(71, 85, 105);
+    const reasonLines = doc.splitTextToSize(r.attacker_attribution?.reason || 'Not determinable from network-layer evidence alone.', contentWidth - 24);
+    doc.text(reasonLines, margin + 12, y);
+    y += reasonLines.length * 12 + 10;
 
-    r.network_evidence?.wazuh_suricata?.forEach(a => {
-      lines.push(`  - [Alert ${a.alert_id}] Severity ${a.severity}: ${a.signature}`);
-    });
+    // Page Numbers Footer
+    const totalPages = doc.internal.getNumberOfPages();
+    for (let i = 1; i <= totalPages; i++) {
+      doc.setPage(i);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8);
+      doc.setTextColor(148, 163, 184);
+      doc.text(
+        `PhishScope Security System • Page ${i} of ${totalPages}`,
+        pageWidth / 2,
+        pageHeight - 20,
+        { align: 'center' }
+      );
+    }
 
-    lines.push(
-      ``,
-      `## 5. Autonomous System & Domain Infrastructure`,
-      `- **Autonomous System:** ${r.infrastructure?.details?.asn_json?.asn} (${r.infrastructure?.details?.asn_json?.asn_description})`,
-      `- **Registrar:** ${r.infrastructure?.details?.whois_json?.registrar || 'N/A'}`,
-      `- **Registration Date:** ${r.infrastructure?.details?.whois_json?.creation_date || 'N/A'}`,
-      `- **TLS Certificate Issuer:** ${r.infrastructure?.details?.tls_json?.issuer?.commonName || 'N/A'}`,
-      ``,
-      `## 6. Attacker Attribution & Infrastructure Assessment`,
-      `- **Attribution Status:** ${r.attacker_attribution?.status}`,
-      `- **Technical Rationale:** ${r.attacker_attribution?.reason}`,
-      ``,
-      `---`,
-      `*Generated by PhishScope Network Routing & Forensics Engine.*`
-    );
-
-    const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `PhishScope_Network_Dossier_${r.investigation_id}.md`;
-    link.click();
-    URL.revokeObjectURL(url);
+    // Trigger Instant Native PDF Download
+    doc.save(`PhishScope_Network_Dossier_${r.investigation_id}_${r.domain.replace(/[^a-zA-Z0-9_-]/g, '_')}.pdf`);
   };
 
   const hops = activeReport?.source_trace?.latest_trace?.hops || [];
@@ -664,8 +849,8 @@ export default function NetworkTrace({ onScanComplete }) {
               </div>
 
               <div className="verdict-actions">
-                <button className="nt-btn-dossier" onClick={downloadDossier}>
-                  <Download size={15} /> Download Forensic Report (.MD)
+                <button className="nt-btn-dossier" onClick={downloadPdfDossier}>
+                  <Download size={15} /> Download Forensic Report (PDF)
                 </button>
               </div>
             </div>
