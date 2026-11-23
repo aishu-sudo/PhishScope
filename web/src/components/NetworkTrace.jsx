@@ -264,12 +264,6 @@ export default function NetworkTrace({ onScanComplete }) {
   const [loading, setLoading] = useState(false);
   const [liveApiConnected, setLiveApiConnected] = useState(false);
   const [activeSubTab, setActiveSubTab] = useState('trace'); // 'trace', 'zeek', 'suricata', 'osint'
-  
-  const incidentList = [
-    { id: 104, url: 'verify-login-secure-test.tk/account', risk: 'RED', label: 'Critical Threat' },
-    { id: 105, url: 'paypal-update-account.billing-center.xyz/signin', risk: 'RED', label: 'Financial Lure' },
-    { id: 106, url: 'google.com', risk: 'GREEN', label: 'Verified Baseline' }
-  ];
 
   // Check connection to local or tunneled NetworkTrace API
   useEffect(() => {
@@ -542,29 +536,6 @@ export default function NetworkTrace({ onScanComplete }) {
             {loading ? <RefreshCw size={16} className="spin-icon" /> : <Radar size={16} />}
             Trace Network
           </button>
-        </div>
-
-        {/* Recent Threat Incidents Select */}
-        <div className="nt-mobile-feed-row">
-          <span className="feed-title">
-            <Activity size={14} /> Verified Incident Cases:
-          </span>
-          <div className="feed-scroll-container">
-            {incidentList.map((item) => (
-              <button
-                key={item.id}
-                className={`feed-item-chip ${activeReport.investigation_id === item.id ? 'active' : ''}`}
-                onClick={() => {
-                  setQueryInput(item.url);
-                  handleSearch(item.url);
-                }}
-              >
-                <span className={`chip-badge ${item.risk}`}>{item.risk}</span>
-                <span className="chip-url">{item.url}</span>
-                <span className="chip-meta">• {item.label}</span>
-              </button>
-            ))}
-          </div>
         </div>
       </div>
 
