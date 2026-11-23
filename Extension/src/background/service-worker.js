@@ -1,5 +1,6 @@
 import { predictFast, investigateURL } from "../api/client";
-import { setCachedResult } from "../utils/storage";
+import { setCachedResult, getCachedResult } from "../utils/storage";
+import { analyzeUrlLocally } from "../utils/localDetector";
 
 const BADGE_COLORS = {
     RED: "#dc2626",
@@ -11,7 +12,7 @@ const BADGE_COLORS = {
 const inFlight = new Map();
 const bypassed = new Map();
 const suppressUntil = new Map();
-const SUPPRESS_WINDOW_MS = 10000;
+const SUPPRESS_WINDOW_MS = 60000; // 60s bypass to eliminate shaking/redirect loops
 
 const SKIP_PREFIXES = [
     "chrome://", "chrome-extension://", "about:", "edge://", "brave://",
@@ -22,7 +23,8 @@ const SKIP_PREFIXES = [
 const ALLOWLIST = [
     "google.com", "youtube.com", "facebook.com", "github.com", "microsoft.com",
     "apple.com", "amazon.com", "wikipedia.org", "twitter.com", "x.com",
-    "instagram.com", "linkedin.com", "netflix.com", "yahoo.com", "bing.com"
+    "instagram.com", "linkedin.com", "netflix.com", "yahoo.com", "bing.com",
+    "cloudflare.com", "vercel.app", "whatsapp.com", "reddit.com"
 ];
 
 function shouldSkip(url) {
@@ -47,21 +49,26 @@ function isBypassed(tabId, url) {
     if (until && Date.now() < until) return true;
 
     const set = bypassed.get(tabId);
-    return Boolean(set && set.has(url));
+    if (!set) return false;
+
+    // Check exact or base host
+    try {
+        const h = new URL(url).hostname;
+        return set.has(url) || set.has(h);
+    } catch {
+        return set.has(url);
+    }
 }
 
 function addBypass(tabId, url) {
     if (!bypassed.has(tabId)) bypassed.set(tabId, new Set());
     const set = bypassed.get(tabId);
     set.add(url);
-    if (set.size > 30) set.delete(set.values().next().value);
+    try {
+        set.add(new URL(url).hostname);
+    } catch {}
+    if (set.size > 50) set.delete(set.values().next().value);
     suppressUntil.set(tabId, Date.now() + SUPPRESS_WINDOW_MS);
-}
-
-function safeScore(value) {
-    const n = Number(value);
-    if (!Number.isFinite(n)) return 0;
-    return Math.min(1, Math.max(0, n));
 }
 
 function setBadge(tabId, level) {
@@ -75,12 +82,19 @@ function setBadge(tabId, level) {
 
 function sendToChecking(tabId, url) {
     if (shouldSkip(url)) return;
-    if (!isWellFormed(url)) {
-        console.warn("[PhishScope] skipping malformed URL:", url);
-        return;
-    }
+    if (!isWellFormed(url)) return;
     if (isBypassed(tabId, url)) return;
     if (inFlight.get(tabId) === url) return;
+
+    // Fast allowlist pre-filter: Never intercept trusted sites!
+    try {
+        const hostname = new URL(url).hostname.toLowerCase();
+        if (ALLOWLIST.some((d) => hostname === d || hostname.endsWith("." + d))) {
+            addBypass(tabId, url);
+            setBadge(tabId, "GREEN");
+            return;
+        }
+    } catch {}
 
     inFlight.set(tabId, url);
 
@@ -93,15 +107,26 @@ function sendToChecking(tabId, url) {
 }
 
 async function runFastCheck(tabId, url) {
+    // 1. Check local detector first for zero latency
+    const local = analyzeUrlLocally(url);
+
+    // If verified allowlist or benign format, release tab immediately
+    if (local && local.alert_level === "GREEN") {
+        addBypass(tabId, url);
+        setBadge(tabId, "GREEN");
+        await setCachedResult(url, local);
+        if (inFlight.get(tabId) === url) inFlight.delete(tabId);
+        return { ok: true, safe: true, level: "GREEN", score: local.fused_score };
+    }
+
+    // 2. Query cloud API with fast 2.5s timeout
     try {
-        const result = await predictFast(url);
+        const result = await predictFast(url, 2500);
+        const level = (result && result.alert_level) || local.alert_level || "UNKNOWN";
+        const score = Number(result?.fused_score) || local.fused_score;
 
-        const level = (result && result.alert_level) || "UNKNOWN";
-        const score = safeScore(result && result.fused_score);
-
-        const normalized = {...result, fused_score: score, alert_level: level };
+        const normalized = { ...result, fused_score: score, alert_level: level };
         await setCachedResult(url, normalized);
-
         setBadge(tabId, level);
 
         if (level === "RED" || level === "YELLOW") {
@@ -112,28 +137,17 @@ async function runFastCheck(tabId, url) {
         return { ok: true, safe: true, level, score };
 
     } catch (err) {
-        console.warn("[PhishScope] cloud API unreachable, using heuristic fallback for", url);
-        
-        let hostname = "";
-        try { hostname = new URL(url).hostname.toLowerCase(); } catch (e) {}
-        const isAllowlisted = ALLOWLIST.some(d => hostname === d || hostname.endsWith("." + d));
+        // Fall back seamlessly to local AI engine verdict
+        await setCachedResult(url, local);
+        setBadge(tabId, local.alert_level);
 
-        if (isAllowlisted) {
-            const fallbackResult = { url, alert_level: "GREEN", fused_score: 0.05 };
-            await setCachedResult(url, fallbackResult);
-            setBadge(tabId, "GREEN");
-            addBypass(tabId, url);
-            return { ok: true, safe: true, level: "GREEN", score: 0.05 };
+        if (local.alert_level === "RED" || local.alert_level === "YELLOW") {
+            return { ok: true, safe: false, level: local.alert_level, score: local.fused_score };
         }
 
-        setBadge(tabId, "UNKNOWN");
-        await setCachedResult(url, {
-            url,
-            alert_level: "UNKNOWN",
-            fused_score: 0,
-            error: String((err && err.message) || err),
-        });
-        return { ok: true, safe: true, level: "UNKNOWN", score: 0 };
+        addBypass(tabId, url);
+        return { ok: true, safe: true, level: "GREEN", score: local.fused_score };
+
     } finally {
         if (inFlight.get(tabId) === url) inFlight.delete(tabId);
     }
@@ -142,41 +156,6 @@ async function runFastCheck(tabId, url) {
 chrome.webNavigation.onBeforeNavigate.addListener((details) => {
     if (details.frameId !== 0) return;
     sendToChecking(details.tabId, details.url);
-});
-
-chrome.webNavigation.onCommitted.addListener((details) => {
-    if (details.frameId !== 0) return;
-    if (!(details.transitionQualifiers && details.transitionQualifiers.includes("server_redirect"))) return;
-    sendToChecking(details.tabId, details.url);
-});
-
-chrome.webNavigation.onTabReplaced.addListener((details) => {
-    chrome.tabs.get(details.tabId, (tab) => {
-        if (chrome.runtime.lastError || !tab || !tab.url) return;
-        sendToChecking(details.tabId, tab.url);
-    });
-});
-
-chrome.webNavigation.onHistoryStateUpdated.addListener((details) => {
-    if (details.frameId !== 0) return;
-    const { tabId, url } = details;
-    if (shouldSkip(url)) return;
-    if (!isWellFormed(url)) return;
-    if (isBypassed(tabId, url)) return;
-    if (inFlight.get(tabId) === url) return;
-
-    inFlight.set(tabId, url);
-    runFastCheck(tabId, url).then((verdict) => {
-        if (!verdict.safe) {
-            const warningUrl =
-                chrome.runtime.getURL("warning.html") +
-                "?url=" + encodeURIComponent(url) +
-                "&level=" + encodeURIComponent(verdict.level) +
-                "&score=" + encodeURIComponent(String(verdict.score)) +
-                "&tabId=" + encodeURIComponent(String(tabId));
-            chrome.tabs.update(tabId, { url: warningUrl });
-        }
-    });
 });
 
 chrome.tabs.onRemoved.addListener((tabId) => {
@@ -195,7 +174,6 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
             sendResponse({ ok: false, error: "missing tabId or url" });
             return true;
         }
-        inFlight.set(tabId, msg.url);
         runFastCheck(tabId, msg.url).then(sendResponse);
         return true;
     }

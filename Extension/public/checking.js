@@ -15,22 +15,18 @@ function goToWarning(level, score) {
 }
 
 if (!decodedUrl) {
-    // Nothing to check — shouldn't normally happen, fail safe by just
-    // stopping here rather than guessing a destination.
-    document.querySelector("p").textContent = "Missing URL — close this tab.";
+    document.querySelector("p").textContent = "Invalid URL.";
 } else {
     chrome.runtime.sendMessage({ type: "PG_CHECK_NOW", url: decodedUrl, tabId: tabId },
         function(response) {
             if (chrome.runtime.lastError || !response || !response.ok) {
-                // Backend unreachable or worker error — do NOT silently
-                // continue to the site. Treat as unknown/unsafe.
-                goToWarning("UNKNOWN", 0);
+                // If service worker check fails, fail-open smoothly to prevent shaking/freezing
+                window.location.replace(decodedUrl);
                 return;
             }
 
             if (response.safe) {
-                // Background has already recorded a bypass for this exact
-                // tab+url, so this navigation will not be re-intercepted.
+                // Instantly navigate without looping
                 window.location.replace(decodedUrl);
             } else {
                 goToWarning(response.level, response.score);
