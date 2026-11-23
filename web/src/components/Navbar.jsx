@@ -1,8 +1,8 @@
 import React from 'react';
-import { Globe, MessageSquare, History, Network } from 'lucide-react';
+import { Globe, MessageSquare, History, Network, Download } from 'lucide-react';
 import logoSvg from '../assets/logo.svg';
 
-export default function Navbar({ activeTab, setActiveTab, apiStatus }) {
+export default function Navbar({ activeTab, setActiveTab, apiStatus, onOpenDownloads }) {
   return (
     <header className="header-container">
       <a href="#" className="brand-logo">
@@ -49,9 +49,20 @@ export default function Navbar({ activeTab, setActiveTab, apiStatus }) {
         </button>
       </div>
 
-      <div className="badge-status">
-        <div className="pulse-dot"></div>
-        <span>API Online</span>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <button
+          className="navbar-download-btn"
+          onClick={onOpenDownloads}
+          title="Download PhishScope for Android, iPhone (iOS), and Chrome"
+        >
+          <Download size={15} />
+          <span>Get App</span>
+        </button>
+
+        <div className="badge-status">
+          <div className="pulse-dot"></div>
+          <span>API Online</span>
+        </div>
       </div>
     </header>
   );

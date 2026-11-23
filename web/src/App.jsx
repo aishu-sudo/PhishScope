@@ -5,12 +5,14 @@ import TextAnalyzer from './components/TextAnalyzer';
 import NetworkTrace from './components/NetworkTrace';
 import ScanHistory from './components/ScanHistory';
 import CyberBackground from './components/CyberBackground';
+import DownloadModal from './components/DownloadModal';
 import { API_BASE_URL } from './config';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('url'); // 'url', 'text', 'network', 'history'
   const [apiStatus, setApiStatus] = useState('connected');
   const [history, setHistory] = useState([]);
+  const [isDownloadModalOpen, setIsDownloadModalOpen] = useState(false);
 
   // Typewriter effect for hero tagline: once only, crisp/not slow (~28ms per char)
   const fullTagline = "A System for Detecting Phishing and Network Routing Using Machine Learning";
@@ -81,7 +83,17 @@ export default function App() {
   return (
     <div className="app-root-container">
       <CyberBackground />
-      <Navbar activeTab={activeTab} setActiveTab={setActiveTab} apiStatus={apiStatus} />
+      <Navbar
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        apiStatus={apiStatus}
+        onOpenDownloads={() => setIsDownloadModalOpen(true)}
+      />
+
+      <DownloadModal
+        isOpen={isDownloadModalOpen}
+        onClose={() => setIsDownloadModalOpen(false)}
+      />
 
       <main className="main-wrapper">
         <div className="hero-banner">
@@ -113,6 +125,15 @@ export default function App() {
             <div className="metric-pill">
               <span className="pill-dot purple"></span>
               <span>Zeek & Suricata IDS Engine</span>
+            </div>
+            <div
+              className="metric-pill active-glow"
+              onClick={() => setIsDownloadModalOpen(true)}
+              style={{ cursor: 'pointer', background: 'rgba(37, 99, 235, 0.08)', borderColor: 'rgba(37, 99, 235, 0.3)' }}
+              title="Download Android APK, iOS Profile, or Chrome Extension"
+            >
+              <span className="pill-dot blue"></span>
+              <span style={{ color: '#1D4ED8', fontWeight: 700 }}>📱 Ecosystem Downloads &amp; Guides ↗</span>
             </div>
           </div>
         </div>
