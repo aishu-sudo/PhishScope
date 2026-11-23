@@ -96,8 +96,8 @@ uvicorn app.main:app --reload --port 8000
 Developed as a Cyber Security Capstone Project:
 - **Md. Maruf Ahmed Anik** — *Full-Stack Architecture & Threat Intelligence* ([GitHub](https://github.com/marufahmedanik))
 - **MD Arham Jawad Akib** — *Machine Learning & Anomaly Modeling*
-- **Jannatul Ferdaus Oishi** — *NLP & Social Engineering Classification*
-- **Mahin Ahmed Meghla** — *Network Routing & Forensics*
+- **Jannatul Ferdaus Oishi** — *Network Routing & Forensics*
+- **Mahin Ahmed Meghla** — *NLP & Social Engineering Classification*
 
 ---
 
