@@ -29,7 +29,7 @@ Phishing attacks and credential harvesting campaigns remain the leading initial 
 - ⚡ **BGP & AS Routing Forensics**: Visualizes intermediate network routing hops, resolves BGP prefixes, flags high-risk transit proxies (e.g. M247 / Tor exits), and measures hop RTT.
 - 🛡️ **Intrusion Detection Telemetry**: Correlates Zeek connection logs and Suricata signature alerts to expose active credential harvesters.
 - 📄 **Exportable Forensic PDF Reports**: Generates cryptographic forensic audit reports with one click directly in your browser.
-- 🚀 **Antigravity-Inspired Interactive Motion**: GPU-accelerated cyber constellation canvas and dynamic scanning telemetry.
+- 🚀 **Interactive Motion**: GPU-accelerated cyber constellation canvas and dynamic scanning telemetry.
 
 ---
 
