@@ -344,6 +344,24 @@ body {
   max-width: 900px;
   margin: 0 auto 0.85rem;
   line-height: 1.4;
+  min-height: 1.75em;
+}
+
+.typewriter-tagline {
+  display: inline-block;
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  font-weight: 300;
+  color: #2563EB;
+  animation: typewriterBlink 0.6s infinite;
+}
+
+@keyframes typewriterBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
 }
 
 .hero-subtitle {

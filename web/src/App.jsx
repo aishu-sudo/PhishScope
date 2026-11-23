@@ -12,6 +12,25 @@ export default function App() {
   const [apiStatus, setApiStatus] = useState('connected');
   const [history, setHistory] = useState([]);
 
+  // Typewriter effect for hero tagline: once only, crisp/not slow (~28ms per char)
+  const fullTagline = "A System for Detecting Phishing and Network Routing Using Machine Learning";
+  const [displayedTagline, setDisplayedTagline] = useState('');
+  const [isTypingDone, setIsTypingDone] = useState(false);
+
+  useEffect(() => {
+    let currentIndex = 0;
+    const interval = setInterval(() => {
+      currentIndex += 1;
+      setDisplayedTagline(fullTagline.slice(0, currentIndex));
+      if (currentIndex >= fullTagline.length) {
+        clearInterval(interval);
+        setIsTypingDone(true);
+      }
+    }, 28);
+
+    return () => clearInterval(interval);
+  }, []);
+
   // Check Backend Server Health
   useEffect(() => {
     const checkHealth = async () => {
@@ -75,8 +94,9 @@ export default function App() {
           <h1 className="hero-title">
             <span className="title-gradient">PhishScope</span>
           </h1>
-          <p className="hero-tagline">
-            A System for Detecting Phishing and Network Routing Using Machine Learning
+          <p className="hero-tagline typewriter-tagline">
+            <span>{displayedTagline}</span>
+            {!isTypingDone && <span className="typewriter-cursor">|</span>}
           </p>
           <p className="hero-subtitle">
             Correlate network routing signals (WHOIS, DNS, SSL, Autonomous System IP routing) and classify phishing vectors using XGBoost, Isolation Forest & Transformer NLP models.
