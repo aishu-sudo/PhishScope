@@ -1,38 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360" width="100%" height="100%">
   <defs>
-    <!-- Exact user palette gradients -->
-    <linearGradient id="trans-exact-shield-border" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#DCE2EA" />
-      <stop offset="35%" stop-color="#64748B" />
-      <stop offset="70%" stop-color="#34465F" />
-      <stop offset="100%" stop-color="#DCE2EA" />
+    <!-- Crisp Dark Navy & Slate Shield Border -->
+    <linearGradient id="white-shield-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#101B2D" />
+      <stop offset="50%" stop-color="#34465F" />
+      <stop offset="100%" stop-color="#17263D" />
     </linearGradient>
 
-    <linearGradient id="trans-exact-shield-fill" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1E2F4A" stop-opacity="0.9" />
-      <stop offset="100%" stop-color="#101B2D" stop-opacity="0.95" />
-    </linearGradient>
-
-    <linearGradient id="trans-exact-sweep" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#DCE2EA" stop-opacity="0.25" />
-      <stop offset="100%" stop-color="#34465F" stop-opacity="0.02" />
+    <!-- Pure White Shield Body Fill -->
+    <linearGradient id="white-shield-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFFFFF" />
     </linearGradient>
   </defs>
 
   <g transform="translate(160, 175)">
-    <!-- 1. Cyber Security Shield Contour -->
+    <!-- 1. Cyber Security Shield with Pure White Fill -->
     <path d="M 0,-155 
              L 125,-92 
              L 125, 22 
              C 125, 102  0, 152  0, 155 
              C 0, 152 -125, 102 -125, 22 
              L -125,-92 Z" 
-          fill="url(#trans-exact-shield-fill)" 
-          stroke="url(#trans-exact-shield-border)" 
-          stroke-width="7" 
+          fill="url(#white-shield-fill)" 
+          stroke="url(#white-shield-border)" 
+          stroke-width="8" 
           stroke-linejoin="round" />
 
-    <!-- Shield Inner Inset Line -->
+    <!-- Shield Inner Accent Line -->
     <path d="M 0,-135 
              L 105,-82 
              L 105, 18 
@@ -40,41 +35,41 @@
              C 0, 132 -105, 88 -105, 18 
              L -105,-82 Z" 
           fill="none" 
-          stroke="#64748B" 
-          stroke-width="2" 
-          opacity="0.45" />
+          stroke="#DCE2EA" 
+          stroke-width="2.5" />
 
     <!-- 2. Concentric Radar / Scope Rings -->
-    <circle cx="0" cy="-6" r="85" fill="none" stroke="#64748B" stroke-width="2.5" stroke-dasharray="10 7" opacity="0.75" />
-    <circle cx="0" cy="-6" r="56" fill="none" stroke="#DCE2EA" stroke-width="3" opacity="0.85" />
-    <circle cx="0" cy="-6" r="26" fill="none" stroke="#34465F" stroke-width="2" opacity="0.9" />
+    <circle cx="0" cy="-6" r="85" fill="none" stroke="#64748B" stroke-width="2.5" stroke-dasharray="10 7" opacity="0.65" />
+    <circle cx="0" cy="-6" r="56" fill="none" stroke="#34465F" stroke-width="3" opacity="0.9" />
+    <circle cx="0" cy="-6" r="26" fill="none" stroke="#DCE2EA" stroke-width="2" />
 
-    <!-- Radar Sector Sweep -->
-    <path d="M 0,-6 L 44,-48 A 65 65 0 0 1 52,24 Z" fill="url(#trans-exact-sweep)" />
+    <!-- Radar Sector Sweep Glow -->
+    <path d="M 0,-6 L 44,-48 A 65 65 0 0 1 52,24 Z" fill="#DCE2EA" opacity="0.45" />
 
     <!-- 3. Network Infrastructure Correlation Nodes -->
-    <line x1="-52" y1="-40" x2="0" y2="-6" stroke="#64748B" stroke-width="2.8" opacity="0.8" />
-    <line x1="44" y1="-44" x2="0" y2="-6" stroke="#DCE2EA" stroke-width="2.8" opacity="0.8" />
-    <line x1="-40" y1="40" x2="0" y2="-6" stroke="#34465F" stroke-width="2.8" opacity="0.8" />
-    <line x1="40" y1="44" x2="0" y2="-6" stroke="#DCE2EA" stroke-width="2.8" opacity="0.8" />
+    <line x1="-52" y1="-40" x2="0" y2="-6" stroke="#64748B" stroke-width="2.8" />
+    <line x1="44" y1="-44" x2="0" y2="-6" stroke="#34465F" stroke-width="2.8" />
+    <line x1="-40" y1="40" x2="0" y2="-6" stroke="#101B2D" stroke-width="2.8" />
+    <line x1="40" y1="44" x2="0" y2="-6" stroke="#34465F" stroke-width="2.8" />
 
     <circle cx="-52" cy="-40" r="6.5" fill="#64748B" />
-    <circle cx="44" cy="-44" r="6.5" fill="#DCE2EA" />
-    <circle cx="-40" cy="40" r="6.5" fill="#34465F" />
-    <circle cx="40" cy="44" r="6.5" fill="#FFFFFF" />
+    <circle cx="44" cy="-44" r="6.5" fill="#34465F" />
+    <circle cx="-40" cy="40" r="6.5" fill="#101B2D" />
+    <circle cx="40" cy="44" r="6.5" fill="#34465F" />
 
     <!-- 4. Scope Targeting Reticle & Crosshair -->
-    <line x1="-25" y1="-6" x2="-8" y2="-6" stroke="#DCE2EA" stroke-width="4" stroke-linecap="round" />
-    <line x1="8" y1="-6" x2="25" y2="-6" stroke="#DCE2EA" stroke-width="4" stroke-linecap="round" />
-    <line x1="0" y1="-31" x2="0" y2="-14" stroke="#DCE2EA" stroke-width="4" stroke-linecap="round" />
-    <line x1="0" y1="2" x2="0" y2="19" stroke="#DCE2EA" stroke-width="4" stroke-linecap="round" />
+    <line x1="-25" y1="-6" x2="-8" y2="-6" stroke="#101B2D" stroke-width="4" stroke-linecap="round" />
+    <line x1="8" y1="-6" x2="25" y2="-6" stroke="#101B2D" stroke-width="4" stroke-linecap="round" />
+    <line x1="0" y1="-31" x2="0" y2="-14" stroke="#101B2D" stroke-width="4" stroke-linecap="round" />
+    <line x1="0" y1="2" x2="0" y2="19" stroke="#101B2D" stroke-width="4" stroke-linecap="round" />
 
-    <circle cx="0" cy="-6" r="5" fill="#FFFFFF" />
+    <!-- Center Bullseye -->
+    <circle cx="0" cy="-6" r="5" fill="#FFFFFF" stroke="#101B2D" stroke-width="2" />
 
     <!-- Precision Scope Corner Brackets -->
-    <path d="M -70,-60 L -78,-60 L -78,-52" fill="none" stroke="#DCE2EA" stroke-width="3.5" stroke-linecap="round" />
-    <path d="M 70,-60 L 78,-60 L 78,-52" fill="none" stroke="#DCE2EA" stroke-width="3.5" stroke-linecap="round" />
-    <path d="M -70,52 L -78,52 L -78,44" fill="none" stroke="#DCE2EA" stroke-width="3.5" stroke-linecap="round" />
-    <path d="M 70,52 L 78,52 L 78,44" fill="none" stroke="#DCE2EA" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M -70,-60 L -78,-60 L -78,-52" fill="none" stroke="#34465F" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 70,-60 L 78,-60 L 78,-52" fill="none" stroke="#34465F" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M -70,52 L -78,52 L -78,44" fill="none" stroke="#34465F" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 70,52 L 78,52 L 78,44" fill="none" stroke="#34465F" stroke-width="3.5" stroke-linecap="round" />
   </g>
 </svg>
