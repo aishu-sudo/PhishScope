@@ -260,7 +260,7 @@ const SAMPLE_INVESTIGATIONS = [
 
 export default function NetworkTrace({ onScanComplete }) {
   const [queryInput, setQueryInput] = useState('');
-  const [activeReport, setActiveReport] = useState(SAMPLE_INVESTIGATIONS[0]);
+  const [activeReport, setActiveReport] = useState(null);
   const [loading, setLoading] = useState(false);
   const [liveApiConnected, setLiveApiConnected] = useState(false);
   const [activeSubTab, setActiveSubTab] = useState('trace'); // 'trace', 'zeek', 'suricata', 'osint'
@@ -471,11 +471,11 @@ export default function NetworkTrace({ onScanComplete }) {
     URL.revokeObjectURL(url);
   };
 
-  const hops = activeReport.source_trace?.latest_trace?.hops || [];
-  const zeekLogs = activeReport.network_evidence?.zeek || [];
-  const suricataAlerts = activeReport.network_evidence?.wazuh_suricata || [];
-  const infra = activeReport.infrastructure?.details || {};
-  const isRed = activeReport.phishguard_verdict?.risk_level === 'RED';
+  const hops = activeReport?.source_trace?.latest_trace?.hops || [];
+  const zeekLogs = activeReport?.network_evidence?.zeek || [];
+  const suricataAlerts = activeReport?.network_evidence?.wazuh_suricata || [];
+  const infra = activeReport?.infrastructure?.details || {};
+  const isRed = activeReport?.phishguard_verdict?.risk_level === 'RED';
 
   return (
     <div className="network-trace-container">
@@ -516,7 +516,7 @@ export default function NetworkTrace({ onScanComplete }) {
         </div>
       </div>
 
-      {/* 2. Search & Preset Incidents Bar */}
+      {/* 2. Search Bar */}
       <div className="nt-search-card glass-panel">
         <div className="nt-search-bar">
           <Search size={20} className="nt-search-icon" />
@@ -539,300 +539,400 @@ export default function NetworkTrace({ onScanComplete }) {
         </div>
       </div>
 
-      {/* 3. Investigation Dossier Overview Card */}
-      <div className={`nt-verdict-card glass-panel ${isRed ? 'threat-red' : 'threat-green'}`}>
-        <div className="nt-verdict-top">
-          <div className="verdict-icon-wrap">
-            {isRed ? <ShieldAlert size={36} color="#dc2626" /> : <ShieldCheck size={36} color="#16a34a" />}
+      {/* Loading Indicator */}
+      {loading && (
+        <div className="glass-panel" style={{ textAlign: 'center', padding: '3.5rem 2rem' }}>
+          <div className="pulse-dot" style={{ width: '16px', height: '16px', margin: '0 auto 1.25rem' }}></div>
+          <h3 style={{ fontWeight: 700, fontSize: '1.2rem', color: 'var(--color-primary)' }}>
+            Tracing Network Infrastructure...
+          </h3>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: '0.5rem', maxWidth: '540px', margin: '0.5rem auto 0' }}>
+            Tracing BGP hop routing, resolving DNS records, querying WHOIS registration, inspecting Zeek protocol sessions, and evaluating Suricata IDS alerts.
+          </p>
+        </div>
+      )}
+
+      {/* Fresh / Empty State on Page Load */}
+      {!activeReport && !loading && (
+        <div className="glass-panel" style={{ textAlign: 'center', padding: '3.5rem 2rem' }}>
+          <div style={{ 
+            width: '56px', 
+            height: '56px', 
+            borderRadius: '50%', 
+            background: 'rgba(16, 27, 45, 0.05)', 
+            display: 'flex', 
+            alignItems: 'center', 
+            justifyContent: 'center', 
+            margin: '0 auto 1.25rem' 
+          }}>
+            <Network size={28} color="var(--color-primary)" />
           </div>
-          <div className="verdict-details">
-            <div className="verdict-title-row">
-              <span className={`verdict-pill ${isRed ? 'red' : 'green'}`}>
-                {activeReport.phishguard_verdict?.risk_level} RISK VERDICT
-              </span>
-              <span className="verdict-id">Dossier #{activeReport.investigation_id}</span>
-              <span className="verdict-time">
-                <Clock size={13} /> {new Date(activeReport.phishguard_verdict?.detected_at).toLocaleString()}
-              </span>
+          <h3 style={{ fontWeight: 700, fontSize: '1.25rem', color: 'var(--color-primary)', marginBottom: '0.5rem' }}>
+            Ready for Network Investigation
+          </h3>
+          <p style={{ color: 'var(--color-secondary)', fontSize: '0.92rem', maxWidth: '580px', margin: '0 auto 1.75rem', lineHeight: 1.6 }}>
+            Enter any target domain or IP address in the search field above and click <strong>Trace Network</strong> to map hop-by-hop BGP routing, inspect passive Zeek protocol flows, check Suricata intrusion signatures, and evaluate Autonomous System (ASN) intelligence.
+          </p>
+          <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <span style={{ 
+              display: 'inline-flex', 
+              alignItems: 'center', 
+              gap: '0.4rem', 
+              background: '#F8FAFC', 
+              border: '1px solid var(--color-border)', 
+              padding: '0.4rem 0.85rem', 
+              borderRadius: 'var(--radius-full)', 
+              fontSize: '0.8rem', 
+              fontWeight: 600, 
+              color: 'var(--color-secondary)' 
+            }}>
+              <Route size={14} /> BGP Hop Traceroute
+            </span>
+            <span style={{ 
+              display: 'inline-flex', 
+              alignItems: 'center', 
+              gap: '0.4rem', 
+              background: '#F8FAFC', 
+              border: '1px solid var(--color-border)', 
+              padding: '0.4rem 0.85rem', 
+              borderRadius: 'var(--radius-full)', 
+              fontSize: '0.8rem', 
+              fontWeight: 600, 
+              color: 'var(--color-secondary)' 
+            }}>
+              <Activity size={14} /> Zeek Protocol Inspection
+            </span>
+            <span style={{ 
+              display: 'inline-flex', 
+              alignItems: 'center', 
+              gap: '0.4rem', 
+              background: '#F8FAFC', 
+              border: '1px solid var(--color-border)', 
+              padding: '0.4rem 0.85rem', 
+              borderRadius: 'var(--radius-full)', 
+              fontSize: '0.8rem', 
+              fontWeight: 600, 
+              color: 'var(--color-secondary)' 
+            }}>
+              <ShieldAlert size={14} /> Suricata Intrusion Signatures
+            </span>
+            <span style={{ 
+              display: 'inline-flex', 
+              alignItems: 'center', 
+              gap: '0.4rem', 
+              background: '#F8FAFC', 
+              border: '1px solid var(--color-border)', 
+              padding: '0.4rem 0.85rem', 
+              borderRadius: 'var(--radius-full)', 
+              fontSize: '0.8rem', 
+              fontWeight: 600, 
+              color: 'var(--color-secondary)' 
+            }}>
+              <Globe size={14} /> WHOIS & DNS OSINT
+            </span>
+          </div>
+        </div>
+      )}
+
+      {/* 3. Results Section (Only displayed after user searches) */}
+      {activeReport && !loading && (
+        <>
+          {/* Investigation Dossier Overview Card */}
+          <div className={`nt-verdict-card glass-panel ${isRed ? 'threat-red' : 'threat-green'}`}>
+            <div className="nt-verdict-top">
+              <div className="verdict-icon-wrap">
+                {isRed ? <ShieldAlert size={36} color="#dc2626" /> : <ShieldCheck size={36} color="#16a34a" />}
+              </div>
+              <div className="verdict-details">
+                <div className="verdict-title-row">
+                  <span className={`verdict-pill ${isRed ? 'red' : 'green'}`}>
+                    {activeReport.phishguard_verdict?.risk_level} RISK VERDICT
+                  </span>
+                  <span className="verdict-id">Dossier #{activeReport.investigation_id}</span>
+                  <span className="verdict-time">
+                    <Clock size={13} /> {new Date(activeReport.phishguard_verdict?.detected_at).toLocaleString()}
+                  </span>
+                </div>
+                <div className="verdict-target-url">{activeReport.url}</div>
+                <div className="verdict-meta-bar">
+                  <span><strong>Target Domain:</strong> {activeReport.domain}</span>
+                  <span>•</span>
+                  <span><strong>Resolved IP:</strong> {infra.ip || activeReport.target_ip || 'N/A'}</span>
+                  <span>•</span>
+                  <span><strong>Autonomous System:</strong> {infra.asn_json?.asn || 'AS13335'} ({infra.asn_json?.network_name || 'Cloudflare'})</span>
+                </div>
+              </div>
+
+              <div className="verdict-actions">
+                <button className="nt-btn-dossier" onClick={downloadDossier}>
+                  <Download size={15} /> Download Forensic Report (.MD)
+                </button>
+              </div>
             </div>
-            <div className="verdict-target-url">{activeReport.url}</div>
-            <div className="verdict-meta-bar">
-              <span><strong>Target Domain:</strong> {activeReport.domain}</span>
-              <span>•</span>
-              <span><strong>Resolved IP:</strong> {infra.ip || activeReport.target_ip || 'N/A'}</span>
-              <span>•</span>
-              <span><strong>Autonomous System:</strong> {infra.asn_json?.asn || 'AS13335'} ({infra.asn_json?.network_name || 'Cloudflare'})</span>
+
+            {/* Confidence Tier Meters */}
+            <div className="nt-confidence-grid">
+              <div className="conf-item">
+                <span className="conf-label">Risk Classification</span>
+                <span className="conf-val">{activeReport.phishguard_verdict?.confidence}</span>
+              </div>
+              <div className="conf-item">
+                <span className="conf-label">Zeek & Suricata IDS</span>
+                <span className="conf-val">{activeReport.network_evidence?.confidence}</span>
+              </div>
+              <div className="conf-item">
+                <span className="conf-label">BGP Routing Trace</span>
+                <span className="conf-val">{activeReport.source_trace?.confidence}</span>
+              </div>
+              <div className="conf-item">
+                <span className="conf-label">Infrastructure OSINT</span>
+                <span className="conf-val">{activeReport.infrastructure?.confidence}</span>
+              </div>
             </div>
           </div>
 
-          <div className="verdict-actions">
-            <button className="nt-btn-dossier" onClick={downloadDossier}>
-              <Download size={15} /> Download Forensic Report (.MD)
+          {/* 4. Tab Navigation for Deep Forensics */}
+          <div className="nt-nav-tabs">
+            <button 
+              className={`nt-tab-btn ${activeSubTab === 'trace' ? 'active' : ''}`}
+              onClick={() => setActiveSubTab('trace')}
+            >
+              <Route size={16} /> Hop-by-Hop Traceroute ({hops.length} Hops)
+            </button>
+            <button 
+              className={`nt-tab-btn ${activeSubTab === 'zeek' ? 'active' : ''}`}
+              onClick={() => setActiveSubTab('zeek')}
+            >
+              <Activity size={16} /> Zeek Network Evidence ({zeekLogs.length} Records)
+            </button>
+            <button 
+              className={`nt-tab-btn ${activeSubTab === 'suricata' ? 'active' : ''}`}
+              onClick={() => setActiveSubTab('suricata')}
+            >
+              <ShieldAlert size={16} /> Suricata & Wazuh IDS ({suricataAlerts.length} Alerts)
+            </button>
+            <button 
+              className={`nt-tab-btn ${activeSubTab === 'osint' ? 'active' : ''}`}
+              onClick={() => setActiveSubTab('osint')}
+            >
+              <Globe size={16} /> Infrastructure OSINT (DNS, WHOIS, ASN, TLS)
             </button>
           </div>
-        </div>
 
-        {/* Confidence Tier Meters */}
-        <div className="nt-confidence-grid">
-          <div className="conf-item">
-            <span className="conf-label">Risk Classification</span>
-            <span className="conf-val">{activeReport.phishguard_verdict?.confidence}</span>
-          </div>
-          <div className="conf-item">
-            <span className="conf-label">Zeek & Suricata IDS</span>
-            <span className="conf-val">{activeReport.network_evidence?.confidence}</span>
-          </div>
-          <div className="conf-item">
-            <span className="conf-label">BGP Routing Trace</span>
-            <span className="conf-val">{activeReport.source_trace?.confidence}</span>
-          </div>
-          <div className="conf-item">
-            <span className="conf-label">Infrastructure OSINT</span>
-            <span className="conf-val">{activeReport.infrastructure?.confidence}</span>
-          </div>
-        </div>
-      </div>
+          {/* 5. Sub-Tab Content Views */}
 
-      {/* 4. Tab Navigation for Deep Forensics */}
-      <div className="nt-nav-tabs">
-        <button 
-          className={`nt-tab-btn ${activeSubTab === 'trace' ? 'active' : ''}`}
-          onClick={() => setActiveSubTab('trace')}
-        >
-          <Route size={16} /> Hop-by-Hop Traceroute ({hops.length} Hops)
-        </button>
-        <button 
-          className={`nt-tab-btn ${activeSubTab === 'zeek' ? 'active' : ''}`}
-          onClick={() => setActiveSubTab('zeek')}
-        >
-          <Activity size={16} /> Zeek Network Evidence ({zeekLogs.length} Records)
-        </button>
-        <button 
-          className={`nt-tab-btn ${activeSubTab === 'suricata' ? 'active' : ''}`}
-          onClick={() => setActiveSubTab('suricata')}
-        >
-          <ShieldAlert size={16} /> Suricata & Wazuh IDS ({suricataAlerts.length} Alerts)
-        </button>
-        <button 
-          className={`nt-tab-btn ${activeSubTab === 'osint' ? 'active' : ''}`}
-          onClick={() => setActiveSubTab('osint')}
-        >
-          <Globe size={16} /> Infrastructure OSINT (DNS, WHOIS, ASN, TLS)
-        </button>
-      </div>
-
-      {/* 5. Sub-Tab Content Views */}
-
-      {/* VIEW A: Hop-by-Hop Trace Visualizer */}
-      {activeSubTab === 'trace' && (
-        <div className="nt-panel glass-panel">
-          <div className="nt-panel-header">
-            <div>
-              <h3 className="panel-title"><Route size={18} /> End-to-End Network Route & BGP Transit</h3>
-              <p className="panel-subtitle">
-                Hop-by-hop traceroute from local gateway through regional aggregation and Tier-1 Internet transit to destination host.
-              </p>
-            </div>
-            <div className="nt-device-badge">
-              <Server size={14} /> Destination: {activeReport.domain} ({infra.ip || activeReport.target_ip || 'N/A'})
-            </div>
-          </div>
-
-          <div className="nt-hops-visualizer">
-            {hops.length === 0 ? (
-              <div className="nt-empty-hops">
-                <p>No ICMP intermediate hops captured. Host may employ ICMP filtering or CDN reverse proxy fronting.</p>
-              </div>
-            ) : (
-              <div className="hops-timeline">
-                {hops.map((hop, idx) => (
-                  <div key={hop.hop_number} className="hop-node-item">
-                    <div className="hop-index-col">
-                      <div className="hop-number-badge">#{hop.hop_number}</div>
-                      {idx < hops.length - 1 && <div className="hop-line-connector"></div>}
-                    </div>
-                    <div className="hop-card">
-                      <div className="hop-card-top">
-                        <span className="hop-ip">{hop.hop_ip}</span>
-                        {hop.latency && <span className="hop-latency">{hop.latency}</span>}
-                      </div>
-                      <div className="hop-org-text">
-                        {hop.org || (idx === hops.length - 1 ? `Target ASN: ${infra.asn_json?.asn_description || 'Target Host'}` : 'Transit Router')}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* VIEW B: Zeek Network Evidence */}
-      {activeSubTab === 'zeek' && (
-        <div className="nt-panel glass-panel">
-          <div className="nt-panel-header">
-            <div>
-              <h3 className="panel-title"><Activity size={18} /> Zeek Passive Protocol Inspection</h3>
-              <p className="panel-subtitle">
-                Extracted metadata from raw network packet stream (DNS lookups, HTTP headers, TCP flows).
-              </p>
-            </div>
-          </div>
-
-          <div className="nt-table-wrapper">
-            <table className="nt-data-table">
-              <thead>
-                <tr>
-                  <th>Log Type</th>
-                  <th>Source Endpoint</th>
-                  <th>Destination Endpoint</th>
-                  <th>Query / Host</th>
-                  <th>URI / Payload</th>
-                  <th>Protocol</th>
-                </tr>
-              </thead>
-              <tbody>
-                {zeekLogs.map((z, idx) => (
-                  <tr key={idx}>
-                    <td><span className={`proto-badge ${z.log_type}`}>{z.log_type?.toUpperCase()}</span></td>
-                    <td className="mono">{z.src_ip}:{z.src_port || '—'}</td>
-                    <td className="mono">{z.dest_ip}:{z.dest_port || '—'}</td>
-                    <td className="highlight-cell">{z.query || z.host || '—'}</td>
-                    <td className="mono">{z.uri || '—'}</td>
-                    <td>{z.proto || 'TCP'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {/* VIEW C: Suricata & Wazuh IDS */}
-      {activeSubTab === 'suricata' && (
-        <div className="nt-panel glass-panel">
-          <div className="nt-panel-header">
-            <div>
-              <h3 className="panel-title"><ShieldAlert size={18} /> Suricata & Wazuh IDS Alerts</h3>
-              <p className="panel-subtitle">
-                Intrusion Detection System signatures triggered against network payloads and DNS queries.
-              </p>
-            </div>
-          </div>
-
-          {suricataAlerts.length === 0 ? (
-            <div className="nt-empty-state">
-              <CheckCircle2 size={32} color="#16a34a" />
-              <p>No Suricata intrusion detection alerts triggered for this session.</p>
-            </div>
-          ) : (
-            <div className="nt-alerts-list">
-              {suricataAlerts.map((alert, idx) => (
-                <div key={idx} className={`nt-alert-item sev-${alert.severity || 2}`}>
-                  <div className="alert-sev-tag">
-                    SEVERITY {alert.severity || 2}
-                  </div>
-                  <div className="alert-content">
-                    <div className="alert-signature">{alert.signature}</div>
-                    <div className="alert-subinfo">
-                      <span><strong>Alert ID:</strong> {alert.alert_id}</span>
-                      <span>•</span>
-                      <span><strong>Flow:</strong> {alert.src_ip} ➔ {alert.dest_ip}:{alert.dest_port}</span>
-                      <span>•</span>
-                      <span><strong>Timestamp:</strong> {alert.timestamp}</span>
-                    </div>
-                  </div>
+          {/* VIEW A: Hop-by-Hop Trace Visualizer */}
+          {activeSubTab === 'trace' && (
+            <div className="nt-panel glass-panel">
+              <div className="nt-panel-header">
+                <div>
+                  <h3 className="panel-title"><Route size={18} /> End-to-End Network Route & BGP Transit</h3>
+                  <p className="panel-subtitle">
+                    Hop-by-hop traceroute from local gateway through regional aggregation and Tier-1 Internet transit to destination host.
+                  </p>
                 </div>
-              ))}
+                <div className="nt-device-badge">
+                  <Server size={14} /> Destination: {activeReport.domain} ({infra.ip || activeReport.target_ip || 'N/A'})
+                </div>
+              </div>
+
+              <div className="nt-hops-visualizer">
+                {hops.length === 0 ? (
+                  <div className="nt-empty-hops">
+                    <p>No ICMP intermediate hops captured. Host may employ ICMP filtering or CDN reverse proxy fronting.</p>
+                  </div>
+                ) : (
+                  <div className="hops-timeline">
+                    {hops.map((hop, idx) => (
+                      <div key={hop.hop_number} className="hop-node-item">
+                        <div className="hop-index-col">
+                          <div className="hop-number-badge">#{hop.hop_number}</div>
+                          {idx < hops.length - 1 && <div className="hop-line-connector"></div>}
+                        </div>
+                        <div className="hop-card">
+                          <div className="hop-card-top">
+                            <span className="hop-ip">{hop.hop_ip}</span>
+                            {hop.latency && <span className="hop-latency">{hop.latency}</span>}
+                          </div>
+                          <div className="hop-org-text">
+                            {hop.org || (idx === hops.length - 1 ? `Target ASN: ${infra.asn_json?.asn_description || 'Target Host'}` : 'Transit Router')}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           )}
-        </div>
-      )}
 
-      {/* VIEW D: Infrastructure OSINT (DNS / WHOIS / ASN / TLS / Geo) */}
-      {activeSubTab === 'osint' && (
-        <div className="nt-osint-grid">
-          {/* Card 1: DNS Records */}
-          <div className="nt-osint-card glass-panel">
-            <h4 className="card-heading"><Globe size={16} /> DNS Records</h4>
-            <div className="osint-body">
-              <div className="osint-row">
-                <span className="osint-key">A Records</span>
-                <span className="osint-val mono">{(infra.dns_json?.A || []).join(', ') || 'No A record'}</span>
+          {/* VIEW B: Zeek Network Evidence */}
+          {activeSubTab === 'zeek' && (
+            <div className="nt-panel glass-panel">
+              <div className="nt-panel-header">
+                <div>
+                  <h3 className="panel-title"><Activity size={18} /> Zeek Passive Protocol Inspection</h3>
+                  <p className="panel-subtitle">
+                    Extracted metadata from raw network packet stream (DNS lookups, HTTP headers, TCP flows).
+                  </p>
+                </div>
               </div>
-              <div className="osint-row">
-                <span className="osint-key">AAAA (IPv6)</span>
-                <span className="osint-val mono">{(infra.dns_json?.AAAA || []).join(', ') || 'None'}</span>
-              </div>
-              <div className="osint-row">
-                <span className="osint-key">Name Servers</span>
-                <span className="osint-val mono">{(infra.dns_json?.NS || []).join(', ') || 'None'}</span>
-              </div>
-              <div className="osint-row">
-                <span className="osint-key">MX (Mail)</span>
-                <span className="osint-val mono">{(infra.dns_json?.MX || []).join(', ') || 'No mail server configured'}</span>
+
+              <div className="nt-table-wrapper">
+                <table className="nt-data-table">
+                  <thead>
+                    <tr>
+                      <th>Log Type</th>
+                      <th>Source Endpoint</th>
+                      <th>Destination Endpoint</th>
+                      <th>Query / Host</th>
+                      <th>URI / Payload</th>
+                      <th>Protocol</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {zeekLogs.map((z, idx) => (
+                      <tr key={idx}>
+                        <td><span className={`proto-badge ${z.log_type}`}>{z.log_type?.toUpperCase()}</span></td>
+                        <td className="mono">{z.src_ip}:{z.src_port || '—'}</td>
+                        <td className="mono">{z.dest_ip}:{z.dest_port || '—'}</td>
+                        <td className="highlight-cell">{z.query || z.host || '—'}</td>
+                        <td className="mono">{z.uri || '—'}</td>
+                        <td>{z.proto || 'TCP'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </div>
-          </div>
+          )}
 
-          {/* Card 2: WHOIS Domain Intelligence */}
-          <div className="nt-osint-card glass-panel">
-            <h4 className="card-heading"><FileText size={16} /> WHOIS Registration</h4>
-            <div className="osint-body">
-              <div className="osint-row">
-                <span className="osint-key">Registrar</span>
-                <span className="osint-val">{infra.whois_json?.registrar || 'Unknown'}</span>
+          {/* VIEW C: Suricata & Wazuh IDS */}
+          {activeSubTab === 'suricata' && (
+            <div className="nt-panel glass-panel">
+              <div className="nt-panel-header">
+                <div>
+                  <h3 className="panel-title"><ShieldAlert size={18} /> Suricata & Wazuh IDS Alerts</h3>
+                  <p className="panel-subtitle">
+                    Intrusion Detection System signatures triggered against network payloads and DNS queries.
+                  </p>
+                </div>
               </div>
-              <div className="osint-row">
-                <span className="osint-key">Creation Date</span>
-                <span className="osint-val highlight">{infra.whois_json?.creation_date || 'Unknown'}</span>
+
+              {suricataAlerts.length === 0 ? (
+                <div className="nt-empty-state">
+                  <CheckCircle2 size={32} color="#16a34a" />
+                  <p>No Suricata intrusion detection alerts triggered for this session.</p>
+                </div>
+              ) : (
+                <div className="nt-alerts-list">
+                  {suricataAlerts.map((alert, idx) => (
+                    <div key={idx} className={`nt-alert-item sev-${alert.severity || 2}`}>
+                      <div className="alert-sev-tag">
+                        SEVERITY {alert.severity || 2}
+                      </div>
+                      <div className="alert-content">
+                        <div className="alert-signature">{alert.signature}</div>
+                        <div className="alert-subinfo">
+                          <span><strong>Alert ID:</strong> {alert.alert_id}</span>
+                          <span>•</span>
+                          <span><strong>Flow:</strong> {alert.src_ip} ➔ {alert.dest_ip}:{alert.dest_port}</span>
+                          <span>•</span>
+                          <span><strong>Timestamp:</strong> {alert.timestamp}</span>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* VIEW D: Infrastructure OSINT (DNS / WHOIS / ASN / TLS / Geo) */}
+          {activeSubTab === 'osint' && (
+            <div className="nt-osint-grid">
+              {/* Card 1: DNS Records */}
+              <div className="nt-osint-card glass-panel">
+                <h4 className="card-heading"><Globe size={16} /> DNS Records</h4>
+                <div className="osint-body">
+                  <div className="osint-row">
+                    <span className="osint-key">A Records</span>
+                    <span className="osint-val mono">{(infra.dns_json?.A || []).join(', ') || 'No A record'}</span>
+                  </div>
+                  <div className="osint-row">
+                    <span className="osint-key">AAAA (IPv6)</span>
+                    <span className="osint-val mono">{(infra.dns_json?.AAAA || []).join(', ') || 'None'}</span>
+                  </div>
+                  <div className="osint-row">
+                    <span className="osint-key">Name Servers</span>
+                    <span className="osint-val mono">{(infra.dns_json?.NS || []).join(', ') || 'None'}</span>
+                  </div>
+                  <div className="osint-row">
+                    <span className="osint-key">MX (Mail)</span>
+                    <span className="osint-val mono">{(infra.dns_json?.MX || []).join(', ') || 'No mail server configured'}</span>
+                  </div>
+                </div>
               </div>
-              <div className="osint-row">
-                <span className="osint-key">Expiration Date</span>
-                <span className="osint-val">{infra.whois_json?.expiration_date || 'Unknown'}</span>
+
+              {/* Card 2: WHOIS Domain Intelligence */}
+              <div className="nt-osint-card glass-panel">
+                <h4 className="card-heading"><FileText size={16} /> WHOIS Registration</h4>
+                <div className="osint-body">
+                  <div className="osint-row">
+                    <span className="osint-key">Registrar</span>
+                    <span className="osint-val">{infra.whois_json?.registrar || 'Unknown'}</span>
+                  </div>
+                  <div className="osint-row">
+                    <span className="osint-key">Creation Date</span>
+                    <span className="osint-val highlight">{infra.whois_json?.creation_date || 'Unknown'}</span>
+                  </div>
+                  <div className="osint-row">
+                    <span className="osint-key">Expiration Date</span>
+                    <span className="osint-val">{infra.whois_json?.expiration_date || 'Unknown'}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Card 3: Autonomous System (ASN) & Hosting */}
+              <div className="nt-osint-card glass-panel">
+                <h4 className="card-heading"><Server size={16} /> Autonomous System (BGP Routing)</h4>
+                <div className="osint-body">
+                  <div className="osint-row">
+                    <span className="osint-key">ASN</span>
+                    <span className="osint-val mono highlight">{infra.asn_json?.asn || 'N/A'}</span>
+                  </div>
+                  <div className="osint-row">
+                    <span className="osint-key">AS Description</span>
+                    <span className="osint-val">{infra.asn_json?.asn_description || 'N/A'}</span>
+                  </div>
+                  <div className="osint-row">
+                    <span className="osint-key">Hosting Country</span>
+                    <span className="osint-val">{infra.asn_json?.country || 'US'}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Card 4: SSL/TLS Certificate */}
+              <div className="nt-osint-card glass-panel">
+                <h4 className="card-heading"><Lock size={16} /> SSL/TLS Certificate</h4>
+                <div className="osint-body">
+                  <div className="osint-row">
+                    <span className="osint-key">Issuer</span>
+                    <span className="osint-val">{infra.tls_json?.issuer?.organizationName || infra.tls_json?.issuer?.commonName || 'N/A'}</span>
+                  </div>
+                  <div className="osint-row">
+                    <span className="osint-key">Subject CN</span>
+                    <span className="osint-val mono">{infra.tls_json?.subject?.commonName || 'N/A'}</span>
+                  </div>
+                  <div className="osint-row">
+                    <span className="osint-key">Validity Period</span>
+                    <span className="osint-val">{infra.tls_json?.valid_from} — {infra.tls_json?.valid_to}</span>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-
-          {/* Card 3: Autonomous System (ASN) & Hosting */}
-          <div className="nt-osint-card glass-panel">
-            <h4 className="card-heading"><Server size={16} /> Autonomous System (BGP Routing)</h4>
-            <div className="osint-body">
-              <div className="osint-row">
-                <span className="osint-key">ASN</span>
-                <span className="osint-val mono highlight">{infra.asn_json?.asn || 'N/A'}</span>
-              </div>
-              <div className="osint-row">
-                <span className="osint-key">AS Description</span>
-                <span className="osint-val">{infra.asn_json?.asn_description || 'N/A'}</span>
-              </div>
-              <div className="osint-row">
-                <span className="osint-key">Hosting Country</span>
-                <span className="osint-val">{infra.asn_json?.country || 'US'}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Card 4: SSL/TLS Certificate */}
-          <div className="nt-osint-card glass-panel">
-            <h4 className="card-heading"><Lock size={16} /> SSL/TLS Certificate</h4>
-            <div className="osint-body">
-              <div className="osint-row">
-                <span className="osint-key">Issuer</span>
-                <span className="osint-val">{infra.tls_json?.issuer?.organizationName || infra.tls_json?.issuer?.commonName || 'N/A'}</span>
-              </div>
-              <div className="osint-row">
-                <span className="osint-key">Subject CN</span>
-                <span className="osint-val mono">{infra.tls_json?.subject?.commonName || 'N/A'}</span>
-              </div>
-              <div className="osint-row">
-                <span className="osint-key">Validity Period</span>
-                <span className="osint-val">{infra.tls_json?.valid_from} — {infra.tls_json?.valid_to}</span>
-              </div>
-            </div>
-          </div>
-        </div>
+          )}
+        </>
       )}
     </div>
   );
