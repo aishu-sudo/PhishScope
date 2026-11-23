@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Download, CheckCircle, X, Shield, ArrowRight } from 'lucide-react';
-import androidIcon from '../assets/android-logo.svg';
-import appleIcon from '../assets/apple-logo.svg';
-import chromeIcon from '../assets/chrome-logo.svg';
+import androidIcon from '../assets/android-logo.png';
+import appleIcon from '../assets/apple-logo.png';
+import extensionIcon from '../assets/extension-puzzle-logo.png';
 
 export default function DownloadModal({ isOpen, onClose }) {
   const [activePlatform, setActivePlatform] = useState('android'); // 'android', 'ios', 'extension'
@@ -23,7 +23,7 @@ export default function DownloadModal({ isOpen, onClose }) {
                 PhishScope Security Ecosystem
               </h2>
               <p style={{ fontSize: '0.82rem', color: 'var(--color-accent)' }}>
-                Download & setup guides for Android, iPhone (iOS), and Chrome Extension
+                Download & setup guides for Android, iPhone (iOS), and Browser Extension
               </p>
             </div>
           </div>
@@ -52,8 +52,8 @@ export default function DownloadModal({ isOpen, onClose }) {
             className={`platform-tab-btn ${activePlatform === 'extension' ? 'active' : ''}`}
             onClick={() => setActivePlatform('extension')}
           >
-            <img src={chromeIcon} alt="Chrome Extension" className="brand-tab-icon" />
-            Chrome Extension
+            <img src={extensionIcon} alt="Browser Extension" className="brand-tab-icon" />
+            Browser Extension
           </button>
         </div>
 
@@ -65,7 +65,7 @@ export default function DownloadModal({ isOpen, onClose }) {
               <div className="platform-hero-box">
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
                   <div className="platform-hero-icon-wrap">
-                    <img src={androidIcon} alt="Android" style={{ width: 28, height: 28 }} />
+                    <img src={androidIcon} alt="Android" style={{ width: 28, height: 28, objectFit: 'contain' }} />
                   </div>
                   <div>
                     <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--color-primary)' }}>
@@ -118,7 +118,7 @@ export default function DownloadModal({ isOpen, onClose }) {
               <div className="platform-hero-box">
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
                   <div className="platform-hero-icon-wrap">
-                    <img src={appleIcon} alt="Apple iOS" style={{ width: 28, height: 28 }} />
+                    <img src={appleIcon} alt="Apple iOS" style={{ width: 28, height: 28, objectFit: 'contain' }} />
                   </div>
                   <div>
                     <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--color-primary)' }}>
@@ -165,30 +165,30 @@ export default function DownloadModal({ isOpen, onClose }) {
             </div>
           )}
 
-          {/* CHROME EXTENSION TAB */}
+          {/* BROWSER EXTENSION TAB */}
           {activePlatform === 'extension' && (
             <div className="platform-content">
               <div className="platform-hero-box">
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
                   <div className="platform-hero-icon-wrap">
-                    <img src={chromeIcon} alt="Chrome" style={{ width: 28, height: 28 }} />
+                    <img src={extensionIcon} alt="Browser Extension" style={{ width: 28, height: 28, objectFit: 'contain' }} />
                   </div>
                   <div>
                     <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--color-primary)' }}>
-                      PhishScope Chrome Extension (Manifest V3)
+                      Universal Browser Extension (Manifest V3)
                     </h3>
                     <p style={{ fontSize: '0.85rem', color: 'var(--color-secondary)', marginTop: '4px' }}>
-                      Real-time desktop browser telemetry, pre-navigation inspection, and one-click SOC verification card.
+                      Real-time desktop browser telemetry, pre-navigation link inspection, and instant threat warnings across Chrome, Brave, Edge, Opera, and other Chromium browsers.
                     </p>
                   </div>
                 </div>
                 <a
-                  href="/phishscope-chrome-extension.zip"
-                  download="phishscope-chrome-extension.zip"
+                  href="/phishscope-browser-extension.zip"
+                  download="phishscope-browser-extension.zip"
                   className="download-action-btn"
                 >
                   <Download size={16} />
-                  Download ZIP
+                  Download Extension (ZIP)
                 </a>
               </div>
 
@@ -197,21 +197,21 @@ export default function DownloadModal({ isOpen, onClose }) {
                   <div className="step-num">1</div>
                   <div className="step-text">
                     <strong>Download &amp; Extract ZIP</strong>
-                    <p>Download the ZIP archive and extract it to a folder on your computer.</p>
+                    <p>Download the extension ZIP archive and extract it to a folder on your computer.</p>
                   </div>
                 </div>
                 <div className="step-item">
                   <div className="step-num">2</div>
                   <div className="step-text">
-                    <strong>Open Chrome Extensions</strong>
-                    <p>Navigate to <code>chrome://extensions/</code> in Google Chrome or Brave and enable <strong>Developer mode</strong> (top-right toggle).</p>
+                    <strong>Open Extensions Manager</strong>
+                    <p>In your browser's address bar, navigate to the extensions page (e.g. <code>chrome://extensions</code>, <code>edge://extensions</code>, or <code>brave://extensions</code>) and toggle <strong>Developer mode</strong>.</p>
                   </div>
                 </div>
                 <div className="step-item">
                   <div className="step-num">3</div>
                   <div className="step-text">
-                    <strong>Load Unpacked</strong>
-                    <p>Click <strong>"Load unpacked"</strong> and select the extracted folder. PhishScope is now actively shielding your browser!</p>
+                    <strong>Load Unpacked Extension</strong>
+                    <p>Click <strong>"Load unpacked"</strong> and select your extracted folder. PhishScope is now actively shielding your browser!</p>
                   </div>
                 </div>
               </div>

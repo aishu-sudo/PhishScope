@@ -53,7 +53,7 @@ export default function Navbar({ activeTab, setActiveTab, apiStatus, onOpenDownl
         <button
           className="navbar-download-btn"
           onClick={onOpenDownloads}
-          title="Download PhishScope for Android, iPhone (iOS), and Chrome"
+          title="Download PhishScope for Android, iPhone (iOS), and Browser Extension"
         >
           <Download size={15} />
           <span>Get App</span>

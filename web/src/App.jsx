@@ -130,7 +130,7 @@ export default function App() {
               className="metric-pill active-glow"
               onClick={() => setIsDownloadModalOpen(true)}
               style={{ cursor: 'pointer', background: 'rgba(37, 99, 235, 0.08)', borderColor: 'rgba(37, 99, 235, 0.3)' }}
-              title="Download Android APK, iOS Profile, or Chrome Extension"
+              title="Download Android APK, iOS Profile, or Browser Extension"
             >
               <span className="pill-dot blue"></span>
               <span style={{ color: '#1D4ED8', fontWeight: 700 }}>Ecosystem Downloads &amp; Guides ↗</span>
