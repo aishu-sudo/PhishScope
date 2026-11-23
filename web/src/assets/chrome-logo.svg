@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 170" width="100%" height="100%" fill="currentColor">
+  <!-- Outer Ring segments -->
+  <circle cx="85" cy="85" r="70" fill="none" stroke="currentColor" stroke-width="18" />
+  <!-- Center Blue circle and white border -->
+  <circle cx="85" cy="85" r="32" fill="currentColor" />
+  <circle cx="85" cy="85" r="36" fill="none" stroke="#FFFFFF" stroke-width="6" />
+</svg>

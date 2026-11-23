@@ -133,7 +133,7 @@ export default function App() {
               title="Download Android APK, iOS Profile, or Chrome Extension"
             >
               <span className="pill-dot blue"></span>
-              <span style={{ color: '#1D4ED8', fontWeight: 700 }}>📱 Ecosystem Downloads &amp; Guides ↗</span>
+              <span style={{ color: '#1D4ED8', fontWeight: 700 }}>Ecosystem Downloads &amp; Guides ↗</span>
             </div>
           </div>
         </div>

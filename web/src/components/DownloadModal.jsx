@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
-import { Smartphone, Download, CheckCircle, ExternalLink, X, Shield, ArrowRight, Laptop } from 'lucide-react';
+import { Download, CheckCircle, X, Shield, ArrowRight } from 'lucide-react';
+import androidIcon from '../assets/android-logo.svg';
+import appleIcon from '../assets/apple-logo.svg';
+import chromeIcon from '../assets/chrome-logo.svg';
 
 export default function DownloadModal({ isOpen, onClose }) {
   const [activePlatform, setActivePlatform] = useState('android'); // 'android', 'ios', 'extension'
@@ -35,21 +38,21 @@ export default function DownloadModal({ isOpen, onClose }) {
             className={`platform-tab-btn ${activePlatform === 'android' ? 'active' : ''}`}
             onClick={() => setActivePlatform('android')}
           >
-            <Smartphone size={16} />
+            <img src={androidIcon} alt="Android" className="brand-tab-icon" />
             Android APK
           </button>
           <button
             className={`platform-tab-btn ${activePlatform === 'ios' ? 'active' : ''}`}
             onClick={() => setActivePlatform('ios')}
           >
-            <span>🍎</span>
+            <img src={appleIcon} alt="Apple iOS" className="brand-tab-icon" />
             iPhone (iOS DNS)
           </button>
           <button
             className={`platform-tab-btn ${activePlatform === 'extension' ? 'active' : ''}`}
             onClick={() => setActivePlatform('extension')}
           >
-            <Laptop size={16} />
+            <img src={chromeIcon} alt="Chrome Extension" className="brand-tab-icon" />
             Chrome Extension
           </button>
         </div>
@@ -60,13 +63,18 @@ export default function DownloadModal({ isOpen, onClose }) {
           {activePlatform === 'android' && (
             <div className="platform-content">
               <div className="platform-hero-box">
-                <div>
-                  <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--color-primary)' }}>
-                    Android OS Link Interceptor Bridge
-                  </h3>
-                  <p style={{ fontSize: '0.85rem', color: 'var(--color-secondary)', marginTop: '4px' }}>
-                    Zero-latency gateway that inspects links clicked in WhatsApp, SMS, and Messenger before your browser opens them.
-                  </p>
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
+                  <div className="platform-hero-icon-wrap">
+                    <img src={androidIcon} alt="Android" style={{ width: 28, height: 28 }} />
+                  </div>
+                  <div>
+                    <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--color-primary)' }}>
+                      Android OS Link Interceptor Bridge
+                    </h3>
+                    <p style={{ fontSize: '0.85rem', color: 'var(--color-secondary)', marginTop: '4px' }}>
+                      Zero-latency gateway that inspects links clicked in WhatsApp, SMS, and Messenger before your browser opens them.
+                    </p>
+                  </div>
                 </div>
                 <a
                   href="/phishscope-android.apk"
@@ -108,13 +116,18 @@ export default function DownloadModal({ isOpen, onClose }) {
           {activePlatform === 'ios' && (
             <div className="platform-content">
               <div className="platform-hero-box">
-                <div>
-                  <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--color-primary)' }}>
-                    iPhone (iOS) Encrypted DNS Shim
-                  </h3>
-                  <p style={{ fontSize: '0.85rem', color: 'var(--color-secondary)', marginTop: '4px' }}>
-                    System-wide protection for iOS across WhatsApp, SMS, and Safari using Apple's Encrypted DNS over HTTPS protocol.
-                  </p>
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
+                  <div className="platform-hero-icon-wrap">
+                    <img src={appleIcon} alt="Apple iOS" style={{ width: 28, height: 28 }} />
+                  </div>
+                  <div>
+                    <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--color-primary)' }}>
+                      iPhone (iOS) Encrypted DNS Shim
+                    </h3>
+                    <p style={{ fontSize: '0.85rem', color: 'var(--color-secondary)', marginTop: '4px' }}>
+                      System-wide protection for iOS across WhatsApp, SMS, and Safari using Apple's Encrypted DNS over HTTPS protocol.
+                    </p>
+                  </div>
                 </div>
                 <a
                   href="/PhishScope-DNS-Profile.mobileconfig"
@@ -156,13 +169,18 @@ export default function DownloadModal({ isOpen, onClose }) {
           {activePlatform === 'extension' && (
             <div className="platform-content">
               <div className="platform-hero-box">
-                <div>
-                  <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--color-primary)' }}>
-                    PhishScope Chrome Extension (Manifest V3)
-                  </h3>
-                  <p style={{ fontSize: '0.85rem', color: 'var(--color-secondary)', marginTop: '4px' }}>
-                    Real-time desktop browser telemetry, pre-navigation inspection, and one-click SOC verification card.
-                  </p>
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
+                  <div className="platform-hero-icon-wrap">
+                    <img src={chromeIcon} alt="Chrome" style={{ width: 28, height: 28 }} />
+                  </div>
+                  <div>
+                    <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--color-primary)' }}>
+                      PhishScope Chrome Extension (Manifest V3)
+                    </h3>
+                    <p style={{ fontSize: '0.85rem', color: 'var(--color-secondary)', marginTop: '4px' }}>
+                      Real-time desktop browser telemetry, pre-navigation inspection, and one-click SOC verification card.
+                    </p>
+                  </div>
                 </div>
                 <a
                   href="/phishscope-chrome-extension.zip"

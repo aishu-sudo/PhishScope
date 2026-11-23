@@ -527,6 +527,30 @@ body {
   gap: 0.35rem;
 }
 
+.brand-tab-icon {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+  filter: grayscale(10%) contrast(110%);
+}
+
+.platform-tab-btn.active .brand-tab-icon {
+  filter: none;
+}
+
+.platform-hero-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(16, 27, 45, 0.04);
+}
+
 .platform-tab-btn {
   flex: 1;
   display: flex;
