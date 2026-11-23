@@ -1775,3 +1775,367 @@ body {
   text-align: center;
 }
 
+/* ==========================================================================
+   Living Motion & Interactive Telemetry Animations
+   ========================================================================== */
+
+/* 1. Live Telemetry Signals in Header */
+.live-radar-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #16A34A;
+  display: inline-block;
+  position: relative;
+  box-shadow: 0 0 0 rgba(22, 163, 74, 0.5);
+  animation: radarBeacon 1.8s infinite;
+}
+
+@keyframes radarBeacon {
+  0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+}
+
+.nt-live-status-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.telemetry-live-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #16A34A;
+  animation: liveBlink 1.4s ease-in-out infinite;
+}
+
+@keyframes liveBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+/* 2. Concentric Sonar Waves in Empty State */
+.nt-empty-panel {
+  text-align: center;
+  padding: 3.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.nt-sonar-container {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nt-sonar-wave {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(16, 27, 45, 0.2);
+  pointer-events: none;
+}
+
+.nt-sonar-wave.wave-1 {
+  animation: sonarPing 3s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+
+.nt-sonar-wave.wave-2 {
+  animation: sonarPing 3s cubic-bezier(0, 0.2, 0.8, 1) infinite 1s;
+}
+
+.nt-sonar-wave.wave-3 {
+  animation: sonarPing 3s cubic-bezier(0, 0.2, 0.8, 1) infinite 2s;
+}
+
+@keyframes sonarPing {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.nt-sonar-core {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1.5px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(16, 27, 45, 0.08);
+  position: relative;
+  z-index: 2;
+  color: var(--color-primary);
+}
+
+.nt-sonar-radar-icon {
+  animation: slowRadarTurn 8s linear infinite;
+}
+
+@keyframes slowRadarTurn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.nt-empty-title {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+.nt-empty-desc {
+  color: var(--color-secondary);
+  font-size: 0.92rem;
+  max-width: 580px;
+  margin: 0 auto 1.75rem;
+  line-height: 1.6;
+}
+
+.nt-feature-chips {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.nt-chip-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #F8FAFC;
+  border: 1px solid var(--color-border);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  transition: all 0.2s ease;
+}
+
+.nt-chip-item:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-primary);
+  background: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(16, 27, 45, 0.06);
+}
+
+/* 3. Live Radar Loading Experience */
+.nt-loading-panel {
+  text-align: center;
+  padding: 3.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nt-radar-scanner {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid rgba(16, 27, 45, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+  background: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(16, 27, 45, 0.06);
+}
+
+.nt-radar-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 70%, rgba(16, 27, 45, 0.22) 100%);
+  animation: radarSweep 1.6s linear infinite;
+}
+
+@keyframes radarSweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.nt-scan-icon {
+  position: relative;
+  z-index: 2;
+  animation: iconBreathe 2s ease-in-out infinite;
+}
+
+@keyframes iconBreathe {
+  0%, 100% { transform: scale(0.95); opacity: 0.85; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+.nt-loading-title {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--color-primary);
+  margin-bottom: 0.8rem;
+}
+
+.nt-progress-track {
+  width: 100%;
+  max-width: 380px;
+  height: 5px;
+  background: #E2E8F0;
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 0.25rem 0 0.8rem;
+}
+
+.nt-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #101B2D, #3B82F6);
+  border-radius: 99px;
+  transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nt-loading-step {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  max-width: 520px;
+  line-height: 1.5;
+  min-height: 24px;
+}
+
+.nt-step-indicators {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+}
+
+.nt-step-pip {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #CBD5E1;
+  transition: all 0.3s ease;
+}
+
+.nt-step-pip.active {
+  background: var(--color-primary);
+  transform: scale(1.2);
+  box-shadow: 0 0 0 3px rgba(16, 27, 45, 0.15);
+}
+
+/* 4. Streaming Packet Flow on Traceroute Hops */
+.hop-line-connector {
+  position: relative;
+  overflow: hidden;
+  background: #E2E8F0;
+  width: 2px;
+  flex: 1;
+  margin: 4px 0;
+}
+
+.packet-glow {
+  position: absolute;
+  top: -24px;
+  left: -2px;
+  width: 6px;
+  height: 22px;
+  background: linear-gradient(180deg, transparent, #2563EB, transparent);
+  border-radius: 4px;
+  animation: packetFlow 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes packetFlow {
+  0% { top: -24px; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+.hop-number-badge.target-node {
+  background: #DC2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+  animation: targetNodePulse 2s infinite;
+}
+
+@keyframes targetNodePulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2); }
+  50% { transform: scale(1.08); box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.35); }
+}
+
+.hop-latency {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ping-ripple-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #16A34A;
+  box-shadow: 0 0 0 rgba(22, 163, 74, 0.4);
+  animation: pingRipple 1.6s infinite;
+}
+
+@keyframes pingRipple {
+  0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.6); }
+  70% { box-shadow: 0 0 0 5px rgba(22, 163, 74, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+}
+
+/* 5. Smooth Staggered Result Entrance */
+.nt-verdict-card {
+  animation: enterFadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.conf-item {
+  animation: enterFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.conf-item:hover {
+  transform: translateY(-2px);
+  border-color: #CBD5E1;
+  box-shadow: 0 4px 12px rgba(16, 27, 45, 0.06);
+}
+
+.conf-item:nth-child(1) { animation-delay: 0.05s; }
+.conf-item:nth-child(2) { animation-delay: 0.10s; }
+.conf-item:nth-child(3) { animation-delay: 0.15s; }
+.conf-item:nth-child(4) { animation-delay: 0.20s; }
+
+.nt-panel, .nt-osint-grid {
+  animation: enterFadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hop-card, .nt-alert-item, .nt-osint-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.hop-card:hover, .nt-alert-item:hover, .nt-osint-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(16, 27, 45, 0.06);
+  border-color: #CBD5E1;
+}
+
+@keyframes enterFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+

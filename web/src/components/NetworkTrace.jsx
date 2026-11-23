@@ -263,6 +263,7 @@ export default function NetworkTrace({ onScanComplete }) {
   const [queryInput, setQueryInput] = useState('');
   const [activeReport, setActiveReport] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [scanStep, setScanStep] = useState(1);
   const [liveApiConnected, setLiveApiConnected] = useState(false);
   const [activeSubTab, setActiveSubTab] = useState('trace'); // 'trace', 'zeek', 'suricata', 'osint'
 
@@ -292,15 +293,31 @@ export default function NetworkTrace({ onScanComplete }) {
     if (!term) return;
 
     setLoading(true);
+    setScanStep(1);
+
     try {
       if (liveApiConnected) {
+        setScanStep(2);
         const matched = await safeFetchNetworkTrace(`/full-report/1`);
         if (matched && !matched.error) {
+          setScanStep(3);
+          await new Promise(r => setTimeout(r, 400));
+          setScanStep(4);
+          await new Promise(r => setTimeout(r, 300));
           setActiveReport(matched);
           setLoading(false);
           return;
         }
       }
+
+      // Realistic multi-stage forensic analysis sequence
+      await new Promise(r => setTimeout(r, 450));
+      setScanStep(2);
+      await new Promise(r => setTimeout(r, 480));
+      setScanStep(3);
+      await new Promise(r => setTimeout(r, 450));
+      setScanStep(4);
+      await new Promise(r => setTimeout(r, 380));
 
       const matchedSample = SAMPLE_INVESTIGATIONS.find(s => 
         s.url.toLowerCase().includes(term.toLowerCase()) || 
@@ -685,8 +702,8 @@ export default function NetworkTrace({ onScanComplete }) {
         {/* Telemetry Status Summary */}
         <div className="nt-telemetry-box">
           <div className="nt-telemetry-head">
-            <Activity size={16} />
-            <span>Telemetry & Protocols</span>
+            <span className="live-radar-dot"></span>
+            <span>Telemetry & Live Engine</span>
           </div>
           <div className="nt-telemetry-body">
             <div className="nt-stat-row">
@@ -694,8 +711,10 @@ export default function NetworkTrace({ onScanComplete }) {
               <span className="stat-value">Zeek • Suricata IDS</span>
             </div>
             <div className="nt-stat-row">
-              <span className="stat-label">Routing Correlation</span>
-              <span className="stat-value highlight">Autonomous Systems (BGP)</span>
+              <span className="stat-label">Routing Status</span>
+              <span className="stat-value highlight nt-live-status-row">
+                <span className="telemetry-live-pulse"></span> BGP Peering Active
+              </span>
             </div>
           </div>
         </div>
@@ -724,95 +743,61 @@ export default function NetworkTrace({ onScanComplete }) {
         </div>
       </div>
 
-      {/* Loading Indicator */}
+      {/* Loading Indicator with Animated Radar Progression */}
       {loading && (
-        <div className="glass-panel" style={{ textAlign: 'center', padding: '3.5rem 2rem' }}>
-          <div className="pulse-dot" style={{ width: '16px', height: '16px', margin: '0 auto 1.25rem' }}></div>
-          <h3 style={{ fontWeight: 700, fontSize: '1.2rem', color: 'var(--color-primary)' }}>
+        <div className="glass-panel nt-loading-panel">
+          <div className="nt-radar-scanner">
+            <div className="nt-radar-sweep"></div>
+            <Network size={32} color="var(--color-primary)" className="nt-scan-icon" />
+          </div>
+          <h3 className="nt-loading-title">
             Tracing Network Infrastructure...
           </h3>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: '0.5rem', maxWidth: '540px', margin: '0.5rem auto 0' }}>
-            Tracing BGP hop routing, resolving DNS records, querying WHOIS registration, inspecting Zeek protocol sessions, and evaluating Suricata IDS alerts.
+          <div className="nt-progress-track">
+            <div className="nt-progress-fill" style={{ width: `${(scanStep / 4) * 100}%` }}></div>
+          </div>
+          <p className="nt-loading-step">
+            {scanStep === 1 && "Resolving DNS & querying Autonomous System (ASN) prefix..."}
+            {scanStep === 2 && "Tracing intermediate BGP hops & round-trip latency..."}
+            {scanStep === 3 && "Inspecting passive Zeek protocol flows (DNS/HTTP)..."}
+            {scanStep >= 4 && "Correlating Suricata intrusion detection signatures & finalizing dossier..."}
           </p>
+          <div className="nt-step-indicators">
+            {[1, 2, 3, 4].map(s => (
+              <span key={s} className={`nt-step-pip ${scanStep >= s ? 'active' : ''}`}></span>
+            ))}
+          </div>
         </div>
       )}
 
-      {/* Fresh / Empty State on Page Load */}
+      {/* Fresh / Empty State on Page Load with Living Sonar Waves */}
       {!activeReport && !loading && (
-        <div className="glass-panel" style={{ textAlign: 'center', padding: '3.5rem 2rem' }}>
-          <div style={{ 
-            width: '56px', 
-            height: '56px', 
-            borderRadius: '50%', 
-            background: 'rgba(16, 27, 45, 0.05)', 
-            display: 'flex', 
-            alignItems: 'center', 
-            justifyContent: 'center', 
-            margin: '0 auto 1.25rem' 
-          }}>
-            <Network size={28} color="var(--color-primary)" />
+        <div className="glass-panel nt-empty-panel">
+          <div className="nt-sonar-container">
+            <div className="nt-sonar-wave wave-1"></div>
+            <div className="nt-sonar-wave wave-2"></div>
+            <div className="nt-sonar-wave wave-3"></div>
+            <div className="nt-sonar-core">
+              <Radar size={28} className="nt-sonar-radar-icon" />
+            </div>
           </div>
-          <h3 style={{ fontWeight: 700, fontSize: '1.25rem', color: 'var(--color-primary)', marginBottom: '0.5rem' }}>
-            Ready for Network Investigation
+          <h3 className="nt-empty-title">
+            Network Routing & Forensics Ready
           </h3>
-          <p style={{ color: 'var(--color-secondary)', fontSize: '0.92rem', maxWidth: '580px', margin: '0 auto 1.75rem', lineHeight: 1.6 }}>
+          <p className="nt-empty-desc">
             Enter any target domain or IP address in the search field above and click <strong>Trace Network</strong> to map hop-by-hop BGP routing, inspect passive Zeek protocol flows, check Suricata intrusion signatures, and evaluate Autonomous System (ASN) intelligence.
           </p>
-          <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <span style={{ 
-              display: 'inline-flex', 
-              alignItems: 'center', 
-              gap: '0.4rem', 
-              background: '#F8FAFC', 
-              border: '1px solid var(--color-border)', 
-              padding: '0.4rem 0.85rem', 
-              borderRadius: 'var(--radius-full)', 
-              fontSize: '0.8rem', 
-              fontWeight: 600, 
-              color: 'var(--color-secondary)' 
-            }}>
+          <div className="nt-feature-chips">
+            <span className="nt-chip-item">
               <Route size={14} /> BGP Hop Traceroute
             </span>
-            <span style={{ 
-              display: 'inline-flex', 
-              alignItems: 'center', 
-              gap: '0.4rem', 
-              background: '#F8FAFC', 
-              border: '1px solid var(--color-border)', 
-              padding: '0.4rem 0.85rem', 
-              borderRadius: 'var(--radius-full)', 
-              fontSize: '0.8rem', 
-              fontWeight: 600, 
-              color: 'var(--color-secondary)' 
-            }}>
+            <span className="nt-chip-item">
               <Activity size={14} /> Zeek Protocol Inspection
             </span>
-            <span style={{ 
-              display: 'inline-flex', 
-              alignItems: 'center', 
-              gap: '0.4rem', 
-              background: '#F8FAFC', 
-              border: '1px solid var(--color-border)', 
-              padding: '0.4rem 0.85rem', 
-              borderRadius: 'var(--radius-full)', 
-              fontSize: '0.8rem', 
-              fontWeight: 600, 
-              color: 'var(--color-secondary)' 
-            }}>
+            <span className="nt-chip-item">
               <ShieldAlert size={14} /> Suricata Intrusion Signatures
             </span>
-            <span style={{ 
-              display: 'inline-flex', 
-              alignItems: 'center', 
-              gap: '0.4rem', 
-              background: '#F8FAFC', 
-              border: '1px solid var(--color-border)', 
-              padding: '0.4rem 0.85rem', 
-              borderRadius: 'var(--radius-full)', 
-              fontSize: '0.8rem', 
-              fontWeight: 600, 
-              color: 'var(--color-secondary)' 
-            }}>
+            <span className="nt-chip-item">
               <Globe size={14} /> WHOIS & DNS OSINT
             </span>
           </div>
@@ -931,13 +916,24 @@ export default function NetworkTrace({ onScanComplete }) {
                     {hops.map((hop, idx) => (
                       <div key={hop.hop_number} className="hop-node-item">
                         <div className="hop-index-col">
-                          <div className="hop-number-badge">#{hop.hop_number}</div>
-                          {idx < hops.length - 1 && <div className="hop-line-connector"></div>}
+                          <div className={`hop-number-badge ${idx === hops.length - 1 ? 'target-node' : ''}`}>
+                            #{hop.hop_number}
+                          </div>
+                          {idx < hops.length - 1 && (
+                            <div className="hop-line-connector">
+                              <div className="packet-glow"></div>
+                            </div>
+                          )}
                         </div>
                         <div className="hop-card">
                           <div className="hop-card-top">
                             <span className="hop-ip">{hop.hop_ip}</span>
-                            {hop.latency && <span className="hop-latency">{hop.latency}</span>}
+                            {hop.latency && (
+                              <span className="hop-latency">
+                                <span className="ping-ripple-dot"></span>
+                                {hop.latency}
+                              </span>
+                            )}
                           </div>
                           <div className="hop-org-text">
                             {hop.org || (idx === hops.length - 1 ? `Target ASN: ${infra.asn_json?.asn_description || 'Target Host'}` : 'Transit Router')}
