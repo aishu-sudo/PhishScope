@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>PayloadContent</key>
+    <array>
+        <dict>
+            <key>DNSSettings</key>
+            <dict>
+                <key>DNSProtocol</key>
+                <string>HTTPS</string>
+                <key>ServerURL</key>
+                <string>https://phishscope-web.vercel.app/api/dns-query</string>
+            </dict>
+            <key>PayloadDescription</key>
+            <string>Configures PhishScope Autonomous System DNS Shim for system-wide phishing defense.</string>
+            <key>PayloadDisplayName</key>
+            <string>PhishScope Encrypted DNS Security</string>
+            <key>PayloadIdentifier</key>
+            <string>com.phishscope.dns.profile</string>
+            <key>PayloadType</key>
+            <string>com.apple.dnsSettings.managed</string>
+            <key>PayloadUUID</key>
+            <string>3A1F7B8C-9E4D-4A2B-8C1D-7E5F3A1B9C7D</string>
+            <key>PayloadVersion</key>
+            <integer>1</integer>
+            <key>ProhibitDisablement</key>
+            <false/>
+        </dict>
+    </array>
+    <key>PayloadDescription</key>
+    <string>PhishScope: A System for Detecting Phishing &amp; Network Routing Using Machine Learning</string>
+    <key>PayloadDisplayName</key>
+    <string>PhishScope iOS DNS Shim Profile</string>
+    <key>PayloadIdentifier</key>
+    <string>com.phishscope.profile</string>
+    <key>PayloadOrganization</key>
+    <string>PhishScope Security Research</string>
+    <key>PayloadRemovalDisallowed</key>
+    <false/>
+    <key>PayloadType</key>
+    <string>Configuration</string>
+    <key>PayloadUUID</key>
+    <string>8B2C4D6E-1F3A-4C5B-9A8D-2E4F6A8B0C1E</string>
+    <key>PayloadVersion</key>
+    <integer>1</integer>
+</dict>
+</plist>

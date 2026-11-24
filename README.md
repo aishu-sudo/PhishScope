@@ -70,6 +70,27 @@ Phishing attacks and credential harvesting campaigns remain the leading initial 
 
 ---
 
+## 📁 Repository Structure & Ecosystem Components
+
+```
+phishscope/
+├── Android/               # Native Android (Kotlin + Jetpack Compose) Link Interceptor App
+├── iOS/                   # Apple iOS Swift NetworkExtension & DNS Configuration Profile
+├── Extension/             # Chromium MV3 Browser Extension (Popup, Interceptor, Radar)
+├── web/                   # Web Portal (React 18 + Vite, Mobile-Optimized, PDF Dossier)
+├── Backend/               # FastAPI Cloud Backend (Inference, OSINT, Dockerfile, render.yaml)
+├── Research/              # Machine Learning Training Pipelines, Models (.pkl), & Datasets
+│   ├── PhishScope_URL_Pipeline.ipynb  # XGBoost & Isolation Forest Training Notebook
+│   ├── PhishScope_NLP_Pipeline.ipynb  # Transformer NLP Intent Training Notebook
+│   ├── PhishScope_OCR_Pipeline.ipynb  # Visual OCR Brand Verification Pipeline
+│   ├── data/                          # Pre-processed benchmark & multilingual datasets
+│   ├── models/                        # Serialized production model weights (.pkl)
+│   └── Paper/                         # 21 peer-reviewed reference research papers
+└── docs/                  # Capstone Final Report, CSE400A PDF, Proposal, & Slides
+```
+
+---
+
 ## 💻 Quick Start & Installation
 
 ### 1. Web Portal Setup

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="44dp"
+    android:height="44dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+
+    <!-- 1. Squircle App Badge Container (#F4F6F9 to #FFFFFF) -->
+    <path
+        android:pathData="M112,0 L400,0 C461.85,0 512,50.15 512,112 L512,400 C512,461.85 461.85,512 400,512 L112,512 C50.15,512 0,461.85 0,400 L0,112 C0,50.15 50.15,0 112,0 Z"
+        android:fillColor="#F4F6F9" />
+
+    <!-- Container Border (#DCE2EA) -->
+    <path
+        android:pathData="M112,2 L400,2 C460.75,2 510,51.25 510,112 L510,400 C510,460.75 460.75,510 400,510 L112,510 C51.25,510 2,460.75 2,400 L2,112 C2,51.25 51.25,2 112,2 Z"
+        android:strokeColor="#DCE2EA"
+        android:strokeWidth="3" />
+
+    <!-- Center Emblem Group -->
+    <group
+        android:translateX="256"
+        android:translateY="256">
+
+        <!-- 1. Cyber Security Shield Contour -->
+        <path
+            android:pathData="M 0,-175 L 135,-105 L 135,25 C 135,115 0,172 0,175 C 0,172 -135,115 -135,25 L -135,-105 Z"
+            android:fillColor="#FFFFFF"
+            android:strokeColor="#101B2D"
+            android:strokeWidth="8"
+            android:strokeLineJoin="round" />
+
+        <!-- Shield Inner Accent Line (#DCE2EA) -->
+        <path
+            android:pathData="M 0,-152 L 115,-92 L 115,20 C 115,98 0,148 0,150 C 0,148 -115,98 -115,20 L -115,-92 Z"
+            android:strokeColor="#DCE2EA"
+            android:strokeWidth="2.5" />
+
+        <!-- 2. Concentric Radar Rings -->
+        <!-- Outer Dashed Ring (#64748B) -->
+        <path
+            android:pathData="M -95,-6 a 95,95 0 1,0 190,0 a 95,95 0 1,0 -190,0"
+            android:strokeColor="#64748B"
+            android:strokeWidth="2.5"
+            android:strokeAlpha="0.65" />
+
+        <!-- Middle Solid Ring (#34465F) -->
+        <path
+            android:pathData="M -62,-6 a 62,62 0 1,0 124,0 a 62,62 0 1,0 -124,0"
+            android:strokeColor="#34465F"
+            android:strokeWidth="3.5"
+            android:strokeAlpha="0.9" />
+
+        <!-- Inner Focus Ring (#DCE2EA) -->
+        <path
+            android:pathData="M -28,-6 a 28,28 0 1,0 56,0 a 28,28 0 1,0 -56,0"
+            android:strokeColor="#DCE2EA"
+            android:strokeWidth="2" />
+
+        <!-- Radar Sector Sweep (#DCE2EA) -->
+        <path
+            android:pathData="M 0,-6 L 50,-56 A 72,72 0 0,1 60,30 Z"
+            android:fillColor="#DCE2EA"
+            android:fillAlpha="0.45" />
+
+        <!-- 3. Network Infrastructure Correlation Nodes & Edges -->
+        <path
+            android:pathData="M -60,-45 L 0,-6 M 50,-50 L 0,-6 M -45,45 L 0,-6 M 45,50 L 0,-6"
+            android:strokeColor="#64748B"
+            android:strokeWidth="3" />
+
+        <!-- Node 1: #64748B -->
+        <path
+            android:pathData="M -67,-45 a 7,7 0 1,0 14,0 a 7,7 0 1,0 -14,0"
+            android:fillColor="#64748B" />
+
+        <!-- Node 2: #34465F -->
+        <path
+            android:pathData="M 43,-50 a 7,7 0 1,0 14,0 a 7,7 0 1,0 -14,0"
+            android:fillColor="#34465F" />
+
+        <!-- Node 3: #101B2D -->
+        <path
+            android:pathData="M -52,45 a 7,7 0 1,0 14,0 a 7,7 0 1,0 -14,0"
+            android:fillColor="#101B2D" />
+
+        <!-- Node 4: #34465F -->
+        <path
+            android:pathData="M 38,50 a 7,7 0 1,0 14,0 a 7,7 0 1,0 -14,0"
+            android:fillColor="#34465F" />
+
+        <!-- 4. Scope Targeting Crosshairs (#101B2D) -->
+        <path
+            android:pathData="M -30,-6 L -10,-6 M 10,-6 L 30,-6 M 0,-36 L 0,-16 M 0,4 L 0,24"
+            android:strokeColor="#101B2D"
+            android:strokeWidth="4.5"
+            android:strokeLineCap="round" />
+
+        <!-- Center Focus Core / Bullseye (#FFFFFF with #101B2D border) -->
+        <path
+            android:pathData="M -6,-6 a 6,6 0 1,0 12,0 a 6,6 0 1,0 -12,0"
+            android:fillColor="#FFFFFF"
+            android:strokeColor="#101B2D"
+            android:strokeWidth="2.5" />
+
+        <!-- 5. Scope Corner Reticle Brackets (#34465F) -->
+        <path
+            android:pathData="M -80,-70 L -90,-70 L -90,-60 M 80,-70 L 90,-70 L 90,-60 M -80,60 L -90,60 L -90,50 M 80,60 L 90,60 L 90,50"
+            android:strokeColor="#34465F"
+            android:strokeWidth="4"
+            android:strokeLineCap="round" />
+    </group>
+</vector>
