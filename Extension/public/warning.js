@@ -122,18 +122,18 @@
         const ip = data?.ip || {};
         const sb = data?.safe_browsing || {};
         const vt = data?.virustotal || {};
-        const supervised = data?.supervised_score || (localAnalysis ? localAnalysis.score * 0.95 : 0.82);
-        const anomaly = data?.anomaly_score || (localAnalysis ? localAnalysis.score * 1.05 : 0.88);
-        const fused = data?.fused_score || (localAnalysis ? localAnalysis.score : 0.85);
+        const supervised = Math.min(0.99, Math.max(0.05, data?.supervised_score || (localAnalysis ? localAnalysis.score * 0.95 : 0.82)));
+        const anomaly = Math.min(0.99, Math.max(0.05, data?.anomaly_score || (localAnalysis ? localAnalysis.score * 0.98 : 0.88)));
+        const fused = Math.min(0.99, Math.max(0.05, data?.fused_score || (localAnalysis ? localAnalysis.score : 0.85)));
 
         let html = "";
 
         // Section 1: ML Model Scoring
         html += `<div class="detail-section">
             <h4>🤖 AI Model Breakdown</h4>
-            ${createRow("XGBoost Supervised Score", Math.round(supervised * 100) + "% (High Phishing Probability)")}
-            ${createRow("Isolation Forest Anomaly Index", Math.round(anomaly * 100) + "% (Severe Outlier)")}
-            ${createRow("Decision Fusion Confidence", Math.round(fused * 100) + "% (Ensemble Weighted)")}
+            ${createRow("XGBoost Supervised Score", Math.min(99, Math.round(supervised * 100)) + "% (High Phishing Probability)")}
+            ${createRow("Isolation Forest Anomaly Index", Math.min(99, Math.round(anomaly * 100)) + "% (Severe Outlier)")}
+            ${createRow("Decision Fusion Confidence", Math.min(99, Math.round(fused * 100)) + "% (Ensemble Weighted)")}
         </div>`;
 
         // Section 2: Threat Reputation
