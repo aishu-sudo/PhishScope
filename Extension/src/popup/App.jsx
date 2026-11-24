@@ -23,7 +23,20 @@ export default function App() {
   }
 
   function openTraceroute() {
-    chrome.tabs.create({ url: "https://phishscope-web.vercel.app/#network-trace" });
+    let targetDomain = "";
+    const activeUrl = (manualUrl || tabUrl || "").trim();
+    if (activeUrl) {
+      try {
+        const u = new URL(activeUrl.startsWith("http") ? activeUrl : "https://" + activeUrl);
+        targetDomain = u.hostname;
+      } catch {
+        targetDomain = activeUrl.replace(/^https?:\/\//, "").split("/")[0];
+      }
+    }
+    const finalUrl = targetDomain
+      ? `https://phishscope-web.vercel.app/?tab=network&domain=${encodeURIComponent(targetDomain)}#network-trace`
+      : `https://phishscope-web.vercel.app/?tab=network#network-trace`;
+    chrome.tabs.create({ url: finalUrl });
   }
 
   const themeColor = isDanger ? "#DC2626" : isWarn ? "#D97706" : "#16A34A";

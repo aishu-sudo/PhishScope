@@ -9,10 +9,56 @@ import DownloadModal from './components/DownloadModal';
 import { API_BASE_URL } from './config';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('url'); // 'url', 'text', 'network', 'history'
+  const getInitialTabState = () => {
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      const hash = window.location.hash.toLowerCase();
+      const tabParam = urlParams.get('tab');
+      const domainParam = urlParams.get('domain') || urlParams.get('url') || urlParams.get('q') || urlParams.get('target');
+      if (tabParam === 'network' || hash.includes('network') || domainParam) return 'network';
+      if (tabParam === 'text' || hash.includes('text')) return 'text';
+      if (tabParam === 'history' || hash.includes('history')) return 'history';
+    } catch (e) {}
+    return 'url';
+  };
+
+  const getInitialQuery = () => {
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get('domain') || urlParams.get('url') || urlParams.get('q') || urlParams.get('target') || '';
+    } catch (e) {
+      return '';
+    }
+  };
+
+  const [activeTab, setActiveTab] = useState(getInitialTabState); // 'url', 'text', 'network', 'history'
+  const [initialNetworkQuery, setInitialNetworkQuery] = useState(getInitialQuery);
   const [apiStatus, setApiStatus] = useState('connected');
   const [history, setHistory] = useState([]);
   const [isDownloadModalOpen, setIsDownloadModalOpen] = useState(false);
+
+  // Listen to popstate & hashchange
+  useEffect(() => {
+    const handleUrlChange = () => {
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const hash = window.location.hash.toLowerCase();
+        const tabParam = urlParams.get('tab');
+        const domainParam = urlParams.get('domain') || urlParams.get('url') || urlParams.get('q') || urlParams.get('target');
+        if (domainParam) setInitialNetworkQuery(domainParam);
+        if (tabParam === 'network' || hash.includes('network') || domainParam) {
+          setActiveTab('network');
+        }
+      } catch (e) {}
+    };
+
+    window.addEventListener('popstate', handleUrlChange);
+    window.addEventListener('hashchange', handleUrlChange);
+    return () => {
+      window.removeEventListener('popstate', handleUrlChange);
+      window.removeEventListener('hashchange', handleUrlChange);
+    };
+  }, []);
 
   // Typewriter effect for hero tagline: once only, crisp/not slow (~28ms per char)
   const fullTagline = "A System for Detecting Phishing and Network Routing Using Machine Learning";
@@ -141,7 +187,12 @@ export default function App() {
         <div className="tab-view-container">
           {activeTab === 'url' && <UrlScanner onScanComplete={handleScanComplete} />}
           {activeTab === 'text' && <TextAnalyzer onScanComplete={handleScanComplete} />}
-          {activeTab === 'network' && <NetworkTrace onScanComplete={handleScanComplete} />}
+          {activeTab === 'network' && (
+            <NetworkTrace 
+              onScanComplete={handleScanComplete} 
+              initialQuery={initialNetworkQuery} 
+            />
+          )}
           {activeTab === 'history' && (
             <ScanHistory history={history} onClearHistory={handleClearHistory} />
           )}

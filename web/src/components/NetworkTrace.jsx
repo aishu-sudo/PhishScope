@@ -259,13 +259,28 @@ const SAMPLE_INVESTIGATIONS = [
   }
 ];
 
-export default function NetworkTrace({ onScanComplete }) {
-  const [queryInput, setQueryInput] = useState('');
+export default function NetworkTrace({ onScanComplete, initialQuery }) {
+  const [queryInput, setQueryInput] = useState(initialQuery || '');
   const [activeReport, setActiveReport] = useState(null);
   const [loading, setLoading] = useState(false);
   const [scanStep, setScanStep] = useState(1);
   const [liveApiConnected, setLiveApiConnected] = useState(false);
   const [activeSubTab, setActiveSubTab] = useState('trace'); // 'trace', 'zeek', 'suricata', 'osint'
+
+  // Auto-search if initialQuery provided
+  useEffect(() => {
+    let term = (initialQuery || '').trim();
+    if (!term) {
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        term = (urlParams.get('domain') || urlParams.get('url') || urlParams.get('q') || urlParams.get('target') || '').trim();
+      } catch (e) {}
+    }
+    if (term) {
+      setQueryInput(term);
+      handleSearch(term);
+    }
+  }, [initialQuery]);
 
   // Check connection to local or tunneled NetworkTrace API
   useEffect(() => {

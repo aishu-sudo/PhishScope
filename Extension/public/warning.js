@@ -174,6 +174,10 @@
             ${createRow("Privacy Protection", privacyText)}
         </div>`;
 
+        const traceUrl = localAnalysis?.domain
+            ? `https://phishscope-web.vercel.app/?tab=network&domain=${encodeURIComponent(localAnalysis.domain)}#network-trace`
+            : `https://phishscope-web.vercel.app/?tab=network#network-trace`;
+
         // Section 4: Hosting & Infrastructure (Strictly real data only)
         html += `<div class="detail-section">
             <h4>🏢 Hosting & Autonomous System</h4>
@@ -181,6 +185,7 @@
             ${createRow("Hosting Provider", ip.hosting || "Unavailable")}
             ${createRow("Country / Jurisdiction", ip.country || "—")}
             ${createRow("Autonomous System (ASN)", ip.asn || "Unavailable")}
+            ${createRow("BGP Route Forensics", `<a href="${traceUrl}" target="_blank" style="color:#2563EB;text-decoration:none;font-weight:700;">Inspect on Web Portal ↗</a>`)}
         </div>`;
 
         detailsContent.innerHTML = html;
