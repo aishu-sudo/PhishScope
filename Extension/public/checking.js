@@ -4,6 +4,17 @@ const decodedUrl = targetUrl ? decodeURIComponent(targetUrl) : null;
 const tabIdParam = params.get("tabId");
 const tabId = tabIdParam !== null ? Number(tabIdParam) : null;
 
+const checkingUrlChip = document.getElementById("checkingUrlChip");
+if (checkingUrlChip && decodedUrl) {
+    try {
+        const u = new URL(decodedUrl);
+        checkingUrlChip.textContent = u.hostname + (u.pathname !== "/" ? u.pathname : "");
+        checkingUrlChip.title = decodedUrl;
+    } catch {
+        checkingUrlChip.textContent = decodedUrl;
+    }
+}
+
 function goToWarning(level, score) {
     const warningUrl =
         chrome.runtime.getURL("warning.html") +
@@ -15,7 +26,8 @@ function goToWarning(level, score) {
 }
 
 if (!decodedUrl) {
-    document.querySelector("p").textContent = "Invalid URL.";
+    const statusDesc = document.getElementById("statusDesc");
+    if (statusDesc) statusDesc.textContent = "Invalid or empty URL parameter.";
 } else {
     chrome.runtime.sendMessage({ type: "PG_CHECK_NOW", url: decodedUrl, tabId: tabId },
         function(response) {
@@ -26,7 +38,7 @@ if (!decodedUrl) {
             }
 
             if (response.safe) {
-                // Instantly navigate without looping
+                // Instantly navigate to clean site
                 window.location.replace(decodedUrl);
             } else {
                 goToWarning(response.level, response.score);
