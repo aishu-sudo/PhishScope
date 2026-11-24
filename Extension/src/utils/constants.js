@@ -1,4 +1,4 @@
-export const PRIMARY_CLOUD_API = "https://phishguard-rl19.onrender.com";
+export const PRIMARY_CLOUD_API = "https://phishscope-api.onrender.com";
 export const SECONDARY_CLOUD_API = "https://emily-romantic-baltimore-reviewing.trycloudflare.com";
 export const API_BASE = PRIMARY_CLOUD_API;
 export const RED_THRESHOLD = 0.65;

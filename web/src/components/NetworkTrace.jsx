@@ -27,7 +27,7 @@ const SAMPLE_INVESTIGATIONS = [
     url: 'http://verify-login-secure-test.tk/account',
     domain: 'verify-login-secure-test.tk',
     target_ip: '104.21.52.19',
-    phishguard_verdict: {
+    phishscope_verdict: {
       risk_level: 'RED',
       detected_at: '2026-11-23T10:14:26Z',
       confidence: 'Confirmed'
@@ -108,7 +108,7 @@ const SAMPLE_INVESTIGATIONS = [
     url: 'https://paypal-update-account.billing-center.xyz/signin',
     domain: 'paypal-update-account.billing-center.xyz',
     target_ip: '198.54.117.200',
-    phishguard_verdict: {
+    phishscope_verdict: {
       risk_level: 'RED',
       detected_at: '2026-11-23T11:05:12Z',
       confidence: 'Confirmed'
@@ -186,7 +186,7 @@ const SAMPLE_INVESTIGATIONS = [
     url: 'https://google.com',
     domain: 'google.com',
     target_ip: '142.250.190.46',
-    phishguard_verdict: {
+    phishscope_verdict: {
       risk_level: 'GREEN',
       detected_at: '2026-11-23T11:42:00Z',
       confidence: 'Confirmed'
@@ -350,7 +350,7 @@ export default function NetworkTrace({ onScanComplete, initialQuery }) {
           url: term.startsWith('http') ? term : `https://${term}`,
           domain: domainClean,
           target_ip: '104.21.19.88',
-          phishguard_verdict: {
+          phishscope_verdict: {
             risk_level: isSuspicious ? 'RED' : 'GREEN',
             detected_at: new Date().toISOString(),
             confidence: 'Confirmed'
@@ -483,8 +483,9 @@ export default function NetworkTrace({ onScanComplete, initialQuery }) {
     y += 70;
 
     // 2. Executive Summary Box
-    const isRedVerdict = r.phishguard_verdict?.risk_level === 'RED';
-    const isYellowVerdict = r.phishguard_verdict?.risk_level === 'YELLOW';
+    const verdictData = r.phishscope_verdict;
+    const isRedVerdict = verdictData?.risk_level === 'RED';
+    const isYellowVerdict = verdictData?.risk_level === 'YELLOW';
     const badgeColor = isRedVerdict ? [220, 38, 38] : isYellowVerdict ? [217, 119, 6] : [22, 163, 74];
     const badgeBg = isRedVerdict ? [254, 242, 242] : isYellowVerdict ? [255, 251, 235] : [240, 253, 244];
 
@@ -496,7 +497,7 @@ export default function NetworkTrace({ onScanComplete, initialQuery }) {
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(12);
     doc.setTextColor(badgeColor[0], badgeColor[1], badgeColor[2]);
-    doc.text(`${r.phishguard_verdict?.risk_level || 'UNKNOWN'} RISK VERDICT`, margin + 16, y + 22);
+    doc.text(`${verdictData?.risk_level || 'UNKNOWN'} RISK VERDICT`, margin + 16, y + 22);
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
@@ -524,7 +525,7 @@ export default function NetworkTrace({ onScanComplete, initialQuery }) {
     // Section 1: Confidence Scoring
     renderSectionHeader('1. FORENSIC CLASSIFICATION & CONFIDENCE TIERS');
     const confScores = [
-      ['Risk Verdict Confidence', r.phishguard_verdict?.confidence || 'N/A'],
+      ['Risk Verdict Confidence', verdictData?.confidence || 'N/A'],
       ['Zeek / Suricata IDS Evidence', r.network_evidence?.confidence || 'N/A'],
       ['BGP Hop Route Trace', r.source_trace?.confidence || 'N/A'],
       ['Infrastructure OSINT Matching', r.infrastructure?.confidence || 'N/A']
@@ -692,7 +693,8 @@ export default function NetworkTrace({ onScanComplete, initialQuery }) {
   const zeekLogs = activeReport?.network_evidence?.zeek || [];
   const suricataAlerts = activeReport?.network_evidence?.wazuh_suricata || [];
   const infra = activeReport?.infrastructure?.details || {};
-  const isRed = activeReport?.phishguard_verdict?.risk_level === 'RED';
+  const activeVerdict = activeReport?.phishscope_verdict;
+  const isRed = activeVerdict?.risk_level === 'RED';
 
   return (
     <div className="network-trace-container">
@@ -831,11 +833,11 @@ export default function NetworkTrace({ onScanComplete, initialQuery }) {
               <div className="verdict-details">
                 <div className="verdict-title-row">
                   <span className={`verdict-pill ${isRed ? 'red' : 'green'}`}>
-                    {activeReport.phishguard_verdict?.risk_level} RISK VERDICT
+                    {activeVerdict?.risk_level} RISK VERDICT
                   </span>
                   <span className="verdict-id">Dossier #{activeReport.investigation_id}</span>
                   <span className="verdict-time">
-                    <Clock size={13} /> {new Date(activeReport.phishguard_verdict?.detected_at).toLocaleString()}
+                    <Clock size={13} /> {new Date(activeVerdict?.detected_at).toLocaleString()}
                   </span>
                 </div>
                 <div className="verdict-target-url">{activeReport.url}</div>
@@ -859,7 +861,7 @@ export default function NetworkTrace({ onScanComplete, initialQuery }) {
             <div className="nt-confidence-grid">
               <div className="conf-item">
                 <span className="conf-label">Risk Classification</span>
-                <span className="conf-val">{activeReport.phishguard_verdict?.confidence}</span>
+                <span className="conf-val">{activeVerdict?.confidence}</span>
               </div>
               <div className="conf-item">
                 <span className="conf-label">Zeek & Suricata IDS</span>

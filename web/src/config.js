@@ -1,5 +1,5 @@
 // PhishScope Cloud API Configuration (Zero localhost dependencies)
-const PRIMARY_CLOUD_API = 'https://phishguard-rl19.onrender.com';
+const PRIMARY_CLOUD_API = 'https://phishscope-api.onrender.com';
 const SECONDARY_CLOUD_API = 'https://emily-romantic-baltimore-reviewing.trycloudflare.com';
 
 // NetworkTrace Forensics Engine Endpoint
