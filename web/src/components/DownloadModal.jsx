@@ -211,7 +211,7 @@ export default function DownloadModal({ isOpen, onClose }) {
                   <div className="step-num">3</div>
                   <div className="step-text">
                     <strong>Load Unpacked Extension</strong>
-                    <p>Click <strong>"Load unpacked"</strong> and select your extracted folder. PhishScope is now actively shielding your browser!</p>
+                    <p>Click <strong>"Load unpacked"</strong> and select the extracted folder containing <code>manifest.json</code>. PhishScope is now actively shielding your browser!</p>
                   </div>
                 </div>
               </div>
