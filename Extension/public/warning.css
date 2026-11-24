@@ -5,167 +5,366 @@
 }
 
 body {
-    font-family: Segoe UI, sans-serif;
-    background: #111827;
-    color: white;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #F8FAFC;
+    color: #0F172A;
     min-height: 100vh;
     display: flex;
     justify-content: center;
-    align-items: flex-start;
-    padding: 40px 20px;
+    align-items: center;
+    padding: 30px 16px;
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(220, 38, 38, 0.05) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(37, 99, 235, 0.05) 0px, transparent 50%);
 }
 
-.container {
-    max-width: 700px;
+.warning-wrapper {
+    max-width: 580px;
     width: 100%;
+}
+
+.warning-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
 }
 
-.icon {
-    font-size: 80px;
-    margin-bottom: 20px;
-}
-
-h1 {
-    margin-bottom: 20px;
-}
-
-.container.level-red h1 {
-    color: #ef4444;
-}
-
-.container.level-yellow h1 {
-    color: #f59e0b;
-}
-
-p {
-    color: #d1d5db;
-    line-height: 1.8;
-    margin-bottom: 25px;
-}
-
-#riskBox {
-    background: #1f2937;
-    border: 1px solid #374151;
-    padding: 15px;
-    border-radius: 10px;
-    font-size: 18px;
-    margin-bottom: 30px;
-}
-
-.container.level-red #riskBox {
-    border-color: #ef4444;
-}
-
-.container.level-yellow #riskBox {
-    border-color: #f59e0b;
-}
-
-.buttons {
+/* 1. Shield Emblem Circle Badge */
+.emblem-circle {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: #FEE2E2;
+    border: 3px solid #FECACA;
     display: flex;
+    align-items: center;
     justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(220, 38, 38, 0.15);
+    animation: pulseRing 2.5s infinite;
+}
+
+.warning-container.level-yellow .emblem-circle {
+    background: #FEF3C7;
+    border-color: #FDE68A;
+    box-shadow: 0 8px 24px rgba(217, 119, 6, 0.15);
+}
+
+@keyframes pulseRing {
+    0% {
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.2);
+    }
+    70% {
+        box-shadow: 0 0 0 14px rgba(220, 38, 38, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+    }
+}
+
+.shield-icon {
+    width: 44px;
+    height: 44px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/* 2. Headings */
+h1 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: #DC2626;
+    letter-spacing: -0.025em;
+    margin-bottom: 8px;
+}
+
+.warning-container.level-yellow h1 {
+    color: #D97706;
+}
+
+p#levelDescription {
+    font-size: 0.95rem;
+    color: #475569;
+    line-height: 1.55;
+    margin-bottom: 24px;
+    max-width: 480px;
+}
+
+/* 3. Forensic Threat Card */
+.threat-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 20px 22px;
+    width: 100%;
+    text-align: left;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    margin-bottom: 22px;
+}
+
+.card-field {
+    margin-bottom: 16px;
+}
+
+.card-field:last-child {
+    margin-bottom: 0;
+}
+
+.field-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #64748B;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.url-box {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #0F172A;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    word-break: break-all;
+    line-height: 1.45;
+}
+
+.card-columns {
+    display: flex;
+    gap: 16px;
+    border-top: 1px solid #F1F5F9;
+    border-bottom: 1px solid #F1F5F9;
+    padding: 14px 0;
+    margin: 14px 0;
+}
+
+.card-field.half {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.score-badge {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #DC2626;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.warning-container.level-yellow .score-badge {
+    color: #D97706;
+}
+
+.engine-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #0284C7;
+    background: #E0F2FE;
+    padding: 4px 8px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+.indicators-container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.indicator-item {
+    font-size: 0.84rem;
+    color: #334155;
+    background: #F8FAFC;
+    border-left: 3px solid #DC2626;
+    padding: 7px 10px;
+    border-radius: 0 6px 6px 0;
+    line-height: 1.4;
+}
+
+.warning-container.level-yellow .indicator-item {
+    border-left-color: #D97706;
+}
+
+/* 4. Action Buttons */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
 }
 
 button {
-    border: none;
-    cursor: pointer;
-    padding: 12px 20px;
-    border-radius: 8px;
-    font-size: 14px;
-}
-
-#backBtn {
-    background: #dc2626;
-    color: white;
-}
-
-#backBtn:hover {
-    background: #b91c1c;
-}
-
-#continueBtn {
-    background: #374151;
-    color: white;
-}
-
-#continueBtn:hover {
-    background: #4b5563;
-}
-
-#detailsBtn {
-    background: #1e40af;
-    color: white;
-}
-
-#detailsBtn:hover {
-    background: #1e3a8a;
-}
-
-.details-panel {
-    margin-top: 25px;
-    text-align: left;
-    background: #1f2937;
-    border: 1px solid #374151;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 13px 20px;
     border-radius: 10px;
-    padding: 20px;
-    font-size: 13px;
-    line-height: 1.7;
-    max-height: 420px;
-    overflow-y: auto;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    width: 100%;
+}
+
+.btn-primary {
+    background: #2563EB;
+    color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+}
+
+.btn-primary:hover {
+    background: #1D4ED8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+.btn-secondary {
+    background: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    color: #1E293B;
+}
+
+.btn-secondary:hover {
+    background: #E2E8F0;
+    border-color: #94A3B8;
+}
+
+.btn-danger-outline {
+    background: transparent;
+    color: #DC2626;
+    border: 1px solid #FECACA;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 10px 16px;
+}
+
+.btn-danger-outline:hover {
+    background: #FEF2F2;
+    border-color: #FCA5A5;
+}
+
+/* 5. Deep Investigation Details Panel */
+.details-panel {
+    margin-top: 18px;
+    width: 100%;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 14px;
+    padding: 18px;
+    text-align: left;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    animation: fadeIn 0.2s ease-out;
 }
 
 .details-panel.hidden {
     display: none;
 }
 
-.detail-section {
-    margin-bottom: 16px;
-    border-bottom: 1px solid #374151;
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.details-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #E2E8F0;
     padding-bottom: 12px;
+    margin-bottom: 14px;
 }
 
-.detail-section:last-child {
-    border-bottom: none;
+.details-panel-header h3 {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #0F172A;
 }
 
-.detail-section h3 {
-    color: #93c5fd;
-    font-size: 14px;
+.investigation-status {
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: #EFF6FF;
+    color: #2563EB;
+    padding: 3px 8px;
+    border-radius: 999px;
+}
+
+.details-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.detail-section {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 12px 14px;
+}
+
+.detail-section h4 {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
     margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .detail-row {
     display: flex;
     justify-content: space-between;
-    gap: 12px;
-    color: #d1d5db;
-    padding: 2px 0;
+    align-items: flex-start;
+    padding: 5px 0;
+    font-size: 0.82rem;
+    border-bottom: 1px dashed #E2E8F0;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
 }
 
 .detail-row .label {
-    color: #9ca3af;
+    color: #64748B;
+    font-weight: 600;
 }
 
 .detail-row .value {
+    color: #0F172A;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
     text-align: right;
-    word-break: break-word;
+    max-width: 60%;
+    word-break: break-all;
 }
 
 .badge-flag {
-    color: #ef4444;
-    font-weight: 700;
+    color: #DC2626;
+    background: #FEE2E2;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 800;
 }
 
 .badge-ok {
-    color: #4ade80;
-    font-weight: 700;
-}
-
-.disclaimer-note {
-    margin-top: 12px;
-    color: #6b7280;
-    font-size: 11px;
-    font-style: italic;
+    color: #16A34A;
+    background: #DCFCE7;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 800;
 }
