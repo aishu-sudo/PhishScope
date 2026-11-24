@@ -24,32 +24,32 @@ export default function Navbar({ activeTab, setActiveTab, apiStatus, onOpenDownl
           onClick={() => setActiveTab('url')}
         >
           <Globe size={18} />
-          URL Inspector
+          <span>URL Inspector</span>
         </button>
         <button
           className={`tab-btn ${activeTab === 'text' ? 'active' : ''}`}
           onClick={() => setActiveTab('text')}
         >
           <MessageSquare size={18} />
-          Email / Text Scanner
+          <span>Email Scanner</span>
         </button>
         <button
           className={`tab-btn ${activeTab === 'network' ? 'active' : ''}`}
           onClick={() => setActiveTab('network')}
         >
           <Network size={18} />
-          Network Trace
+          <span>Network Trace</span>
         </button>
         <button
           className={`tab-btn ${activeTab === 'history' ? 'active' : ''}`}
           onClick={() => setActiveTab('history')}
         >
           <History size={18} />
-          Scan History
+          <span>Scan History</span>
         </button>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+      <div className="nav-actions">
         <button
           className="navbar-download-btn"
           onClick={onOpenDownloads}
@@ -61,7 +61,7 @@ export default function Navbar({ activeTab, setActiveTab, apiStatus, onOpenDownl
 
         <div className="badge-status">
           <div className="pulse-dot"></div>
-          <span>API Online</span>
+          <span className="badge-status-text">API Online</span>
         </div>
       </div>
     </header>
