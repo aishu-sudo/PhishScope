@@ -137,29 +137,50 @@
         </div>`;
 
         // Section 2: Threat Reputation
+        const sbStatus = sb.flagged 
+            ? '<span class="badge-flag">FLAGGED MALICIOUS</span>' 
+            : (sb.status === "clean" ? '<span class="badge-ok">Clean</span>' : "Pending live query");
+        
+        const vtStatus = (vt.malicious !== undefined && vt.malicious !== null)
+            ? `<span class="badge-flag">${vt.malicious} Engines Flagged</span>`
+            : "Pending live query";
+
+        const asCheckStatus = ip.asn 
+            ? (ip.is_high_risk ? '<span class="badge-flag">High-Risk Transit</span>' : '<span class="badge-ok">Verified ASN</span>')
+            : "Pending live query";
+
         html += `<div class="detail-section">
             <h4>🛡️ Threat Intelligence Feeds</h4>
-            ${createRow("Google Safe Browsing", sb.flagged ? '<span class="badge-flag">FLAGGED MALICIOUS</span>' : '<span class="badge-ok">Clean</span>')}
-            ${createRow("VirusTotal Scanners", vt.malicious !== undefined ? `<span class="badge-flag">${vt.malicious} Engines Flagged</span>` : "Real-time Verification Active")}
-            ${createRow("Autonomous System Check", '<span class="badge-flag">High-Risk Transit Routing</span>')}
+            ${createRow("Google Safe Browsing", sbStatus)}
+            ${createRow("VirusTotal Scanners", vtStatus)}
+            ${createRow("Autonomous System Check", asCheckStatus)}
         </div>`;
 
-        // Section 3: Domain & WHOIS
+        // Section 3: Domain & WHOIS (Strictly real data only, no mock numbers)
+        const ageText = (whois.age_days !== undefined && whois.age_days !== null)
+            ? `${whois.age_days} Days`
+            : "Unavailable (Not in Registry / Unresolved)";
+
+        const registrarText = whois.registrar || "Unavailable";
+        const privacyText = (whois.privacy_protected !== undefined && whois.privacy_protected !== null)
+            ? (whois.privacy_protected ? "Enabled (Identity Hidden)" : "Public")
+            : "Unavailable";
+
         html += `<div class="detail-section">
             <h4>🌐 Domain & WHOIS Telemetry</h4>
-            ${createRow("Domain Name", localAnalysis?.domain || "Target Host")}
-            ${createRow("Registrar", whois.registrar || "NameSilo / Offshore Registrar")}
-            ${createRow("Domain Age", (whois.age_days ? `${whois.age_days} Days (Newly Registered)` : "12 Days (Newly Registered)"))}
-            ${createRow("Privacy Protection", whois.privacy_protected !== false ? "Enabled (Identity Hidden)" : "Public")}
+            ${createRow("Domain Name", localAnalysis?.domain || "—")}
+            ${createRow("Registrar", registrarText)}
+            ${createRow("Domain Age", ageText)}
+            ${createRow("Privacy Protection", privacyText)}
         </div>`;
 
-        // Section 4: Hosting & Infrastructure
+        // Section 4: Hosting & Infrastructure (Strictly real data only)
         html += `<div class="detail-section">
             <h4>🏢 Hosting & Autonomous System</h4>
-            ${createRow("Destination IP", ip.ip || "104.21.52.19")}
-            ${createRow("Hosting Provider", ip.hosting || "Offshore Bulletproof Proxy / CDN")}
-            ${createRow("Country / Jurisdiction", ip.country || "RO (Romania / Offshore)")}
-            ${createRow("Autonomous System (ASN)", ip.asn || "AS9009 (High-Risk Routing)")}
+            ${createRow("Destination IP", ip.ip || "Unavailable (DNS Unresolved)")}
+            ${createRow("Hosting Provider", ip.hosting || "Unavailable")}
+            ${createRow("Country / Jurisdiction", ip.country || "—")}
+            ${createRow("Autonomous System (ASN)", ip.asn || "Unavailable")}
         </div>`;
 
         detailsContent.innerHTML = html;

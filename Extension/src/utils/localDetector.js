@@ -130,14 +130,14 @@ export function analyzeUrlLocally(rawUrl) {
     reason: reasons.length > 0 ? reasons.join("; ") : "Normal structural profile",
     threat_intel: {
       whois: {
-        registrar: alertLevel === "RED" ? "NameSilo / Unknown" : "Verified Registrar",
-        age_days: alertLevel === "RED" ? 12 : 365,
-        privacy_protected: true
+        registrar: null,
+        age_days: null,
+        privacy_protected: null
       },
       ip: {
-        asn: alertLevel === "RED" ? "AS9009 (Bulletproof/High-Risk)" : "AS15169",
-        country: alertLevel === "RED" ? "RO" : "US",
-        hosting: alertLevel === "RED" ? "Offshore Bulletproof Proxy" : "Standard Cloud"
+        asn: null,
+        country: null,
+        hosting: null
       },
       safe_browsing: {
         flagged: alertLevel === "RED",
