@@ -19,6 +19,7 @@ Extension/dist/
 .env
 *.log
 .DS_Store
+cloudflared.exe
 
 # Temporary checkpoints
 .ipynb_checkpoints/
