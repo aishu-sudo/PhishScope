@@ -313,12 +313,12 @@ export default function NetworkTrace({ onScanComplete, initialQuery }) {
     try {
       if (liveApiConnected) {
         setScanStep(2);
-        const matched = await safeFetchNetworkTrace(`/full-report/1`);
+        const matched = await safeFetchNetworkTrace(`/analyze-domain?q=${encodeURIComponent(term)}`);
         if (matched && !matched.error) {
           setScanStep(3);
-          await new Promise(r => setTimeout(r, 400));
-          setScanStep(4);
           await new Promise(r => setTimeout(r, 300));
+          setScanStep(4);
+          await new Promise(r => setTimeout(r, 200));
           setActiveReport(matched);
           setLoading(false);
           return;

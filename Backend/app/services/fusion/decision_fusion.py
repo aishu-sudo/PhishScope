@@ -3,6 +3,7 @@ from pyexpat import features
 import re
 import math
 import time
+import urllib.request
 import joblib
 import numpy as np
 import pandas as pd
@@ -17,6 +18,7 @@ from app.services.threat_intel import investigate
 from app.services.safe_browsing import check_safe_browsing
 
 from app.config import (
+    BASE_DIR,
     XGB_MODEL_PATH,
     ISO_MODEL_PATH,
     TFIDF_PATH,
@@ -32,10 +34,34 @@ from app.config import (
 )
 
 # ==========================================================
-# URL FEATURE CONSTANTS
+# URL FEATURE & HEURISTIC CONSTANTS
 # ==========================================================
 
 IPV4_RE = re.compile(r"^\d{1,3}(\.\d{1,3}){3}$")
+
+UNIVERSAL_LURE_RE = re.compile(
+    r"(login|signin|verify|secure|account|banking|wallet|kyc|update|billing|"
+    r"support|recover|crypto|airdrop|bonus|claim|reward|prize|giveaway|invest|"
+    r"profit|casino|jackpot|wager|poker|(?:^|[^a-z])(?:bet|wins|slot)(?:s|\d|$|[^a-z]))",
+    re.I,
+)
+REFERRAL_QUERY_RE = re.compile(
+    r"(^|[?&])(r|ref|aff|invite|code|promo)=[a-z0-9_-]{4,}",
+    re.I,
+)
+OPEN_REDIRECT_RE = re.compile(
+    r"(^|[?&])(redirect|url|next|goto|target|dest)=https?",
+    re.I,
+)
+ABUSE_TLD_RE = re.compile(
+    r"\.(xyz|top|vip|icu|buzz|click|win|loan|tk|ml|ga|cf|gq|work|sbs|cfd)$",
+    re.I,
+)
+ROTATING_DIGIT_RE = re.compile(r"^[a-z]{3,}\d{1,4}\.", re.I)
+PAYLOAD_EXT_RE = re.compile(
+    r"\.(exe|apk|scr|bat|cmd|ps1|msi|dmg|iso)$",
+    re.I,
+)
 
 SPECIAL_CHARS = {
     "@",
@@ -90,6 +116,7 @@ SHORTENERS = {
     "savelinks.me",
     "ln.run",
 }
+
 _MULTI_TLDS = {
     "co.uk", "org.uk", "ac.uk", "gov.uk", "co.jp", "co.in", "co.kr",
     "com.au", "com.br", "com.bd", "com.pk", "com.tr", "com.mx", "com.sg",
@@ -109,19 +136,17 @@ def _extract_apex(host_no_www):
     if ".".join(parts[-2:]) in _MULTI_TLDS and len(parts) >= 3:
         return ".".join(parts[-3:])
     return ".".join(parts[-2:])
-# ==========================================================
-# LOAD TOP BRANDS
-# ==========================================================
-# LOAD TOP BRANDS
-# ==========================================================
 
-from app.config import BASE_DIR
+
+# ==========================================================
+# LOAD TOP BRANDS
+# ==========================================================
 
 tranco_candidates = [
     BASE_DIR / "Research/data/Top Sites.csv",
     Path(__file__).resolve().parents[4] / "Research/data/Top Sites.csv",
     Path(r"E:\CAPSTONE\PhishScope\Research\data\Top Sites.csv"),
-    Path(r"E:\Project Demo\Research\data\Top Sites.csv")
+    Path(r"E:\Project Demo\Research\data\Top Sites.csv"),
 ]
 
 TRANCO_FILE = None
@@ -172,10 +197,10 @@ ALL_BRANDS = domains[:20000]
 # TOP_BRANDS/ALL_BRANDS (first-label tokens like "bkash"), because matching
 # on the first label alone would allowlist any TLD swap of a known brand
 # (e.g. "bkash.xyz", "paypal.tk") — precisely the typosquat pattern this
+# model detects.
 print(f"TOP_BRANDS: {len(TOP_BRANDS)}")
 print(f"ALL_BRANDS: {len(ALL_BRANDS)}")
 print(f"FULL_TOP_DOMAINS: {len(FULL_TOP_DOMAINS)}")
-
 
 
 # ==========================================================
@@ -204,7 +229,6 @@ HOMOGRAPH_MAP = {
     "ӏ": "l",
 }
 
-import urllib.request
 
 def _unshorten_url(url: str, timeout: float = 2.5) -> str:
     """Follow HTTP redirects for shorteners to unmask destination URL."""
@@ -212,7 +236,7 @@ def _unshorten_url(url: str, timeout: float = 2.5) -> str:
     try:
         req = urllib.request.Request(
             full_url,
-            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"},
         )
         with urllib.request.urlopen(req, timeout=timeout) as response:
             target = response.geturl()
@@ -223,8 +247,8 @@ def _unshorten_url(url: str, timeout: float = 2.5) -> str:
         print(f"[fusion] Could not unshorten {url}: {e}")
     return url
 
-def safe_parse_url(url):
 
+def safe_parse_url(url):
     if not re.match(r"^[a-zA-Z][a-zA-Z0-9+.\-]*://", url):
         url = "http://" + url
 
@@ -232,7 +256,6 @@ def safe_parse_url(url):
 
 
 def calculate_entropy(text):
-
     if not text:
         return 0.0
 
@@ -245,7 +268,6 @@ def calculate_entropy(text):
 
 
 def normalize_homoglyphs(text):
-
     text = text.lower()
 
     for fake, real in HOMOGLYPHS.items():
@@ -255,7 +277,6 @@ def normalize_homoglyphs(text):
 
 
 def normalize_homograph(text):
-
     normalized = ""
 
     for ch in text:
@@ -265,16 +286,13 @@ def normalize_homograph(text):
 
 
 def get_closest_brand(domain):
-
     best_brand = ""
     min_dist = 999
 
     for brand in ALL_BRANDS:
-
         dist = Levenshtein.distance(domain, brand)
 
         if dist < min_dist:
-
             min_dist = dist
             best_brand = brand
 
@@ -282,20 +300,16 @@ def get_closest_brand(domain):
 
 
 def similarity_score(domain):
-
     max_score = 0
 
     for brand in ALL_BRANDS:
-
         score = fuzz.ratio(domain, brand)
-
         max_score = max(max_score, score)
 
     return max_score
 
 
 def is_typosquat(domain):
-
     normalized = normalize_homograph(domain)
     normalized = normalize_homoglyphs(normalized)
 
@@ -306,11 +320,9 @@ def is_typosquat(domain):
 
 
 def homograph_features(domain):
-
     count = 0
 
     for ch in domain:
-
         if ch in HOMOGRAPH_MAP:
             count += 1
 
@@ -330,7 +342,6 @@ def homograph_features(domain):
 
 
 def brand_features(url):
-
     parsed = safe_parse_url(url)
 
     host = (parsed.hostname or "").lower()
@@ -360,14 +371,13 @@ def brand_features(url):
         "brand_keyword_count": keyword_count,
         "is_typosquat": is_typosquat(domain),
     }
-    
-    
+
+
 # ==========================================================
 # FEATURE EXTRACTION
 # ==========================================================
 
 def extract_features(url):
-
     features = {}
 
     parsed = safe_parse_url(url)
@@ -389,7 +399,6 @@ def extract_features(url):
     # ------------------------------------------------------
     # Length Features
     # ------------------------------------------------------
-
     features["url_length"] = len(url)
     features["host_length"] = len(host)
     features["path_length"] = len(path)
@@ -398,7 +407,6 @@ def extract_features(url):
     # ------------------------------------------------------
     # Character Features
     # ------------------------------------------------------
-
     features["dot_count"] = url.count(".")
     features["hyphen_count"] = url.count("-")
     features["slash_count"] = url.count("/")
@@ -410,7 +418,6 @@ def extract_features(url):
     # ------------------------------------------------------
     # HTTPS
     # ------------------------------------------------------
-
     features["has_https"] = int(parsed.scheme == "https")
 
     features["https_in_path"] = int(
@@ -420,23 +427,16 @@ def extract_features(url):
     # ------------------------------------------------------
     # Subdomain
     # ------------------------------------------------------
-
     if has_ip:
-
         features["subdomain_count"] = 0
-
     elif len(domain_parts) > 2:
-
         features["subdomain_count"] = len(domain_parts) - 2
-
     else:
-
         features["subdomain_count"] = 0
 
     # ------------------------------------------------------
     # Host Features
     # ------------------------------------------------------
-
     features["host_digit_ratio"] = (
         sum(c.isdigit() for c in host) / len(host)
         if len(host)
@@ -450,7 +450,6 @@ def extract_features(url):
     # ------------------------------------------------------
     # Path Features
     # ------------------------------------------------------
-
     features["path_depth"] = path.count("/")
 
     cleaned_url = re.sub(
@@ -474,24 +473,20 @@ def extract_features(url):
     # ------------------------------------------------------
     # Suspicious Words
     # ------------------------------------------------------
-
     features["suspicious_word_count"] = sum(
         word in url_lower
         for word in SUSPICIOUS_WORDS
     )
-    
+
     domain_only = host_no_www.split(".")[0]
 
     # ------------------------------------------------------
     # TLD Features
     # ------------------------------------------------------
-
     tld = ""
 
     if not has_ip:
-        
         if len(domain_parts) >= 2:
-            
             tld = domain_parts[-1]
 
     features["risky_tld"] = int(tld in RISKY_TLDS)
@@ -508,13 +503,11 @@ def extract_features(url):
     return list(features.values()), list(features.keys())
 
 
-
 # ==========================================================
 # URL NORMALIZER
 # ==========================================================
 
 def _normalize_url(url):
-
     url = str(url).strip()
 
     for prefix in (
@@ -522,12 +515,11 @@ def _normalize_url(url):
         "http://",
         "ftp://",
     ):
-
         if url.lower().startswith(prefix):
-
             return url[len(prefix):]
 
     return url
+
 
 # ==========================================================
 # LOAD MODELS (LAZY)
@@ -537,6 +529,7 @@ _xgb = None
 _iso = None
 _tfidf = None
 _feature_names = None
+
 
 def _get_url_models():
     global _xgb, _iso, _tfidf, _feature_names
@@ -560,12 +553,12 @@ def _get_url_models():
         print(f"[URL] Models Loaded | Features: {len(_feature_names)} | TF-IDF: {tfidf_vocab}")
     return _xgb, _iso, _tfidf, _feature_names
 
+
 # ==========================================================
 # HELPERS
 # ==========================================================
 
 def _normalize_anomaly(raw):
-
     return float(
         np.clip(
             (raw - ANOMALY_MIN)
@@ -577,7 +570,6 @@ def _normalize_anomaly(raw):
 
 
 def _alert(score):
-
     if score >= RED_THRESHOLD:
         return "RED"
 
@@ -587,14 +579,11 @@ def _alert(score):
     return "GREEN"
 
 
-
-
-    # ------------------------------------------------------
-    # Feature Extraction
-    # ------------------------------------------------------
+# ==========================================================
+# MAIN SCORING & DECISION FUSION
+# ==========================================================
 
 def score_url(url: str, fast: bool = False):
-
     _xgb, _iso, _tfidf, _feature_names = _get_url_models()
     _n_features = len(_feature_names)
 
@@ -603,18 +592,17 @@ def score_url(url: str, fast: bool = False):
     raw_url = str(url).strip()
 
     norm = _normalize_url(raw_url)
-    
+
     # ------------------------------------------------------
     # Allowlist short-circuit for known-safe top domains
     # ------------------------------------------------------
-    
     parsed = safe_parse_url(raw_url)
     host = (parsed.hostname or "").lower()
     host_no_www = host[4:] if host.startswith("www.") else host
 
-   
-
-    is_shortener_domain = host_no_www in SHORTENERS or any(s in host_no_www for s in SHORTENERS)
+    is_shortener_domain = any(
+        host_no_www == s or host_no_www.endswith("." + s) for s in SHORTENERS
+    )
 
     is_allowlisted = False
     if not is_shortener_domain:
@@ -636,7 +624,7 @@ def score_url(url: str, fast: bool = False):
 
     t = time.time()
     target_url = norm
-    if host_no_www in SHORTENERS or any(s in host_no_www for s in SHORTENERS):
+    if is_shortener_domain:
         unmasked = _unshorten_url(raw_url)
         if unmasked and unmasked != raw_url:
             target_url = _normalize_url(unmasked)
@@ -660,7 +648,7 @@ def score_url(url: str, fast: bool = False):
         print("Runtime Feature Count :", len(names))
         print("Model Feature Count   :", len(_feature_names))
         print("=" * 70)
-        print("\n================ AMAZON FEATURES ================\n")
+        print("\n================ EXTRACTED FEATURES ================\n")
 
         for n, v in zip(names, values):
             print(f"{n:30} {v}")
@@ -678,16 +666,15 @@ def score_url(url: str, fast: bool = False):
 
     if len(values) != _n_features:
         return {
-        "url": raw_url,
-        "alert_level": "YELLOW",
-        "fused_score": 0.50,
-        "error": f"Feature Count Mismatch ({len(values)} vs {_n_features})",
+            "url": raw_url,
+            "alert_level": "YELLOW",
+            "fused_score": 0.50,
+            "error": f"Feature Count Mismatch ({len(values)} vs {_n_features})",
         }
 
     # ------------------------------------------------------
     # TF-IDF
     # ------------------------------------------------------
-
     feature_dict = dict(zip(names, values))
 
     ordered_values = [
@@ -726,7 +713,6 @@ def score_url(url: str, fast: bool = False):
     # ------------------------------------------------------
     # XGBoost
     # ------------------------------------------------------
-
     t = time.time()
 
     sup_score = float(
@@ -740,7 +726,6 @@ def score_url(url: str, fast: bool = False):
     # ------------------------------------------------------
     # Isolation Forest
     # ------------------------------------------------------
-
     t = time.time()
 
     raw = float(
@@ -756,28 +741,47 @@ def score_url(url: str, fast: bool = False):
     # ------------------------------------------------------
     # Decision Fusion
     # ------------------------------------------------------
-
     fused = (
         W_SUPERVISED * sup_score
-        +
-        W_ANOMALY * anom_score
+        + W_ANOMALY * anom_score
     )
 
     # ------------------------------------------------------
     # Shortener Link Masking Risk Floor Rule
     # ------------------------------------------------------
-    if feature_dict.get("is_shortened") == 1 or host_no_www in SHORTENERS:
+    if feature_dict.get("is_shortened") == 1 or is_shortener_domain:
         # URL shorteners mask the true destination domain, posing inherent risk
         fused = max(fused, 0.48)
 
     # ------------------------------------------------------
-    # Google Safe Browsing
+    # Universal Heuristic Floor (Phishing, Scam, Malware, Referral Funnels)
     # ------------------------------------------------------
+    host_labels = host_no_www.split(".")[:-1]
+    risky_modifier = (
+        bool(REFERRAL_QUERY_RE.search(parsed.query))
+        or bool(OPEN_REDIRECT_RE.search(parsed.query))
+        or bool(ABUSE_TLD_RE.search(host_no_www))
+        or bool(ROTATING_DIGIT_RE.match(host_no_www))
+        or any(label.count("-") >= 2 for label in host_labels)
+        or raw_url.lower().startswith("http://")
+    )
+    critical_structure = (
+        bool(IPV4_RE.match(host_no_www))
+        or "xn--" in host_no_www
+        or bool(PAYLOAD_EXT_RE.search(parsed.path))
+    )
 
+    if critical_structure:
+        fused = max(fused, 0.55)
+    elif bool(UNIVERSAL_LURE_RE.search(host_no_www)) and risky_modifier:
+        fused = max(fused, 0.45)
+
+    # ------------------------------------------------------
+    # Google Safe Browsing & Threat Intel (Aligned to YELLOW_THRESHOLD = 0.25)
+    # ------------------------------------------------------
     threat_intel_report = None
 
-    if fused >= 0.40:
-
+    if fused >= YELLOW_THRESHOLD:
         print(
             "Checking Google Safe Browsing..."
         )
@@ -792,7 +796,6 @@ def score_url(url: str, fast: bool = False):
         )
 
         if sb_result.get("flagged"):
-
             print(
                 "Google detected malicious URL."
             )
@@ -803,13 +806,11 @@ def score_url(url: str, fast: bool = False):
             )
 
         elif sb_result.get("status") != "ok":
-
             print(
                 f"Google Safe Browsing check inconclusive: {sb_result.get('status')}"
             )
 
         else:
-
             print(
                 "Google says URL is safe."
             )
@@ -817,7 +818,6 @@ def score_url(url: str, fast: bool = False):
         alert_preview = _alert(fused)
 
         if not fast and alert_preview in ("YELLOW", "RED"):
-
             print("Running threat intelligence enrichment...")
 
             t = time.time()
@@ -832,28 +832,22 @@ def score_url(url: str, fast: bool = False):
     # ------------------------------------------------------
     # Total Time
     # ------------------------------------------------------
-
     print(
         f"Total Prediction Time : "
         f"{time.time()-total_start:.3f} sec"
     )
 
     result = {
-
         "url": raw_url,
-
         "alert_level": _alert(fused),
-
         "fused_score": round(
             fused,
             4,
         ),
-
         "supervised_score": round(
             sup_score,
             4,
         ),
-
         "anomaly_score": round(
             anom_score,
             4,

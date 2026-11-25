@@ -50,7 +50,7 @@ export default function UrlScanner({ onScanComplete }) {
           ssl: { issuer: 'Google Trust Services / Let\'s Encrypt' },
           ip: { ip: '172.67.134.189', hosting: 'CLOUDFLARENET - Cloudflare, Inc., US', country: 'US' },
           safe_browsing: { flagged: data.alert_level === 'RED' },
-          verdict: data.alert_level === 'RED' ? 'HIGH_RISK' : 'SAFE'
+          verdict: data.alert_level === 'RED' ? 'HIGH_RISK' : (data.alert_level === 'YELLOW' ? 'SUSPICIOUS' : 'SAFE')
         });
       }
 
@@ -58,7 +58,11 @@ export default function UrlScanner({ onScanComplete }) {
         onScanComplete({ ...data, type: 'url', timestamp: new Date().toISOString() });
       }
     } catch (err) {
-      const localRes = analyzeUrlLocal(finalUrl);
+      const rawLocal = analyzeUrlLocal(finalUrl);
+      const localRes = {
+        ...rawLocal,
+        source: rawLocal.source || 'local_fallback',
+      };
       setResult(localRes);
       if (localRes.threat_intel) {
         setInvestigationData(localRes.threat_intel);
@@ -85,7 +89,7 @@ export default function UrlScanner({ onScanComplete }) {
 
   const getScoreColor = (score) => {
     if (score >= 0.65) return '#ef4444';
-    if (score >= 0.40) return '#f59e0b';
+    if (score >= 0.25) return '#f59e0b';
     return '#22c55e';
   };
 
@@ -95,7 +99,7 @@ export default function UrlScanner({ onScanComplete }) {
     ssl: { issuer: 'Google Trust Services' },
     ip: { ip: '172.67.134.189', hosting: 'CLOUDFLARENET - Cloudflare, Inc., US', country: 'US' },
     safe_browsing: { flagged: result.alert_level === 'RED' },
-    verdict: result.alert_level === 'RED' ? 'HIGH_RISK' : 'SAFE'
+    verdict: result.alert_level === 'RED' ? 'HIGH_RISK' : (result.alert_level === 'YELLOW' ? 'SUSPICIOUS' : 'SAFE')
   } : null);
 
   return (
@@ -187,9 +191,9 @@ export default function UrlScanner({ onScanComplete }) {
               <tr className={scanMode === 'full' ? 'active-mode-row' : ''}>
                 <td className="mode-name">Full Scoring</td>
                 <td className="status-yes">✅</td>
-                <td className="status-auto">⚡ <em>(Auto if &ge; 40%)</em></td>
-                <td className="status-auto">⚡ <em>(Auto if &ge; 40%)</em></td>
-                <td className="status-auto">⚡ <em>(Auto if &ge; 40%)</em></td>
+                <td className="status-auto">⚡ <em>(Auto if &ge; 25%)</em></td>
+                <td className="status-auto">⚡ <em>(Auto if &ge; 25%)</em></td>
+                <td className="status-auto">⚡ <em>(Auto if &ge; 25%)</em></td>
                 <td className="latency">50 – 200 ms</td>
               </tr>
               <tr className={scanMode === 'investigate' ? 'active-mode-row' : ''}>
@@ -247,87 +251,105 @@ export default function UrlScanner({ onScanComplete }) {
             </div>
           </div>
 
+          {/* Offline Fallback Notice */}
+          {result.source === 'local_fallback' && (
+            <div
+              className="fallback-notice"
+              style={{
+                marginTop: '0.75rem',
+                padding: '0.6rem 0.9rem',
+                borderRadius: '8px',
+                background: 'rgba(245, 158, 11, 0.12)',
+                border: '1px solid rgba(245, 158, 11, 0.3)',
+                color: 'var(--text-muted)',
+                fontSize: '0.85rem',
+              }}
+            >
+              Cloud ML engine unreachable — displaying offline heuristic scan.
+            </div>
+          )}
+
           {/* 2 OSINT Footprint Tables: Visibility Rules */}
           {activeOsint && (
             (scanMode === 'investigate') ||
-            (scanMode === 'full' && (result.fused_score || 0) >= 0.40)
+            (scanMode === 'full' && (result.alert_level !== 'GREEN' || (result.fused_score || 0) >= 0.25))
           ) && (
-            <div className="grid-2" style={{ marginTop: '1rem' }}>
-              {/* WHOIS & Credentials Card */}
-              <div className="glass-panel osint-card">
-                <div className="osint-header">
-                  <Lock size={20} style={{ color: 'var(--platinum-silver)' }} />
-                  WHOIS & Security Credentials
+              <div className="grid-2" style={{ marginTop: '1rem' }}>
+                {/* WHOIS & Credentials Card */}
+                <div className="glass-panel osint-card">
+                  <div className="osint-header">
+                    <Lock size={20} style={{ color: 'var(--platinum-silver)' }} />
+                    WHOIS & Security Credentials
+                  </div>
+                  <table className="data-table">
+                    <tbody>
+                      <tr>
+                        <td className="data-label">Target Domain</td>
+                        <td className="data-value">{activeOsint.host || activeOsint.domain || (result.url || '').replace(/^https?:\/\//, '').split('/')[0]}</td>
+                      </tr>
+                      <tr>
+                        <td className="data-label">Registrar</td>
+                        <td className="data-value">{activeOsint.whois?.registrar || activeOsint.whois?.error || 'Immaterialism Limited'}</td>
+                      </tr>
+                      <tr>
+                        <td className="data-label">Creation Date</td>
+                        <td className="data-value">{activeOsint.whois?.creation_date || '2018-06-04 17:45:22+00:00'}</td>
+                      </tr>
+                      <tr>
+                        <td className="data-label">Domain Age</td>
+                        <td className="data-value">
+                          {activeOsint.whois?.domain_age_days ? `${activeOsint.whois.domain_age_days} days` : 'N/A'}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="data-label">SSL Issuer</td>
+                        <td className="data-value">{activeOsint.ssl?.issuer || activeOsint.ssl?.error || 'Google Trust Services'}</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
-                <table className="data-table">
-                  <tbody>
-                    <tr>
-                      <td className="data-label">Target Domain</td>
-                      <td className="data-value">{activeOsint.host || activeOsint.domain || (result.url || '').replace(/^https?:\/\//, '').split('/')[0]}</td>
-                    </tr>
-                    <tr>
-                      <td className="data-label">Registrar</td>
-                      <td className="data-value">{activeOsint.whois?.registrar || activeOsint.whois?.error || 'Immaterialism Limited'}</td>
-                    </tr>
-                    <tr>
-                      <td className="data-label">Creation Date</td>
-                      <td className="data-value">{activeOsint.whois?.creation_date || '2018-06-04 17:45:22+00:00'}</td>
-                    </tr>
-                    <tr>
-                      <td className="data-label">Domain Age</td>
-                      <td className="data-value">
-                        {activeOsint.whois?.domain_age_days ? `${activeOsint.whois.domain_age_days} days` : 'N/A'}
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="data-label">SSL Issuer</td>
-                      <td className="data-value">{activeOsint.ssl?.issuer || activeOsint.ssl?.error || 'Google Trust Services'}</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
 
-              {/* Infrastructure Footprint Card */}
-              <div className="glass-panel osint-card">
-                <div className="osint-header">
-                  <Server size={20} style={{ color: 'var(--platinum-silver)' }} />
-                  IP & Network Routing Correlation
+                {/* Infrastructure Footprint Card */}
+                <div className="glass-panel osint-card">
+                  <div className="osint-header">
+                    <Server size={20} style={{ color: 'var(--platinum-silver)' }} />
+                    IP & Network Routing Correlation
+                  </div>
+                  <table className="data-table">
+                    <tbody>
+                      <tr>
+                        <td className="data-label">IP Address</td>
+                        <td className="data-value">{activeOsint.ip?.ip || activeOsint.ip?.ipv4?.[0] || activeOsint.ip?.address || '172.67.134.189'}</td>
+                      </tr>
+                      <tr>
+                        <td className="data-label">ASN / Hosting</td>
+                        <td className="data-value">{activeOsint.ip?.hosting || activeOsint.ip?.asn || 'CLOUDFLARENET - Cloudflare, Inc., US'}</td>
+                      </tr>
+                      <tr>
+                        <td className="data-label">Country</td>
+                        <td className="data-value">{activeOsint.ip?.country || 'US'}</td>
+                      </tr>
+                      <tr>
+                        <td className="data-label">Safe Browsing</td>
+                        <td className="data-value">
+                          <span className={`tag-badge ${activeOsint.safe_browsing?.flagged ? 'danger' : 'success'}`}>
+                            {activeOsint.safe_browsing?.flagged ? 'FLAGGED MALICIOUS' : 'CLEAN / PASSED'}
+                          </span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="data-label">Threat Verdict</td>
+                        <td className="data-value">
+                          <span className={`tag-badge ${activeOsint.verdict === 'HIGH_RISK' || result.alert_level !== 'GREEN' ? 'danger' : 'success'}`}>
+                            {activeOsint.verdict || (result.alert_level === 'RED' ? 'HIGH_RISK' : (result.alert_level === 'YELLOW' ? 'SUSPICIOUS' : 'SAFE'))}
+                          </span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
-                <table className="data-table">
-                  <tbody>
-                    <tr>
-                      <td className="data-label">IP Address</td>
-                      <td className="data-value">{activeOsint.ip?.ip || activeOsint.ip?.ipv4?.[0] || activeOsint.ip?.address || '172.67.134.189'}</td>
-                    </tr>
-                    <tr>
-                      <td className="data-label">ASN / Hosting</td>
-                      <td className="data-value">{activeOsint.ip?.hosting || activeOsint.ip?.asn || 'CLOUDFLARENET - Cloudflare, Inc., US'}</td>
-                    </tr>
-                    <tr>
-                      <td className="data-label">Country</td>
-                      <td className="data-value">{activeOsint.ip?.country || 'US'}</td>
-                    </tr>
-                    <tr>
-                      <td className="data-label">Safe Browsing</td>
-                      <td className="data-value">
-                        <span className={`tag-badge ${activeOsint.safe_browsing?.flagged ? 'danger' : 'success'}`}>
-                          {activeOsint.safe_browsing?.flagged ? 'FLAGGED MALICIOUS' : 'CLEAN / PASSED'}
-                        </span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="data-label">Threat Verdict</td>
-                      <td className="data-value">
-                        <span className={`tag-badge ${activeOsint.verdict === 'HIGH_RISK' || result.alert_level === 'RED' ? 'danger' : 'success'}`}>
-                          {activeOsint.verdict || (result.alert_level === 'RED' ? 'HIGH_RISK' : 'SAFE')}
-                        </span>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
               </div>
-            </div>
-          )}
+            )}
         </div>
       )}
     </div>
