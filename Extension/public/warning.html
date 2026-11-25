@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
     <div class="warning-wrapper">
         <div class="warning-container" id="mainContainer">
@@ -68,7 +70,7 @@
                     </div>
                     <div class="card-field half">
                         <span class="field-label">ANALYZER ENGINE</span>
-                        <div class="engine-badge" id="engineBadge">HYBRID_ML_ENSEMBLE</div>
+                        <div class="engine-badge" id="engineBadge">Hybrid ML Ensemble</div>
                     </div>
                 </div>
 
@@ -103,6 +105,15 @@
                 </button>
             </div>
 
+            <!-- Theme Toggle -->
+            <div class="theme-toggle-row">
+                <label class="theme-switch" for="darkModeToggle">
+                    <input type="checkbox" id="darkModeToggle" />
+                    <span class="slider"></span>
+                </label>
+                <span class="theme-label">Dark Mode</span>
+            </div>
+
             <!-- Expandable Investigation Details Panel -->
             <div id="detailsPanel" class="details-panel hidden">
                 <div class="details-panel-header">
@@ -118,4 +129,5 @@
 
     <script src="warning.js"></script>
 </body>
+
 </html>
