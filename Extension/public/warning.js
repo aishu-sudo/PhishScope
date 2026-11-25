@@ -52,11 +52,11 @@
             return `<div class="detail-row"><span class="label">${label}</span><span class="value">${displayVal}</span></div>`;
         }
 
-        function analyzeUrlSignals(rawUrl) {
+        function analyzeUrlSignals(rawUrl, cachedData) {
             let u;
             let str = (rawUrl || "").trim();
             if (!str.startsWith("http://") && !str.startsWith("https://")) {
-                str = "https://" + str;
+                str = "http://" + str;
             }
             try {
                 u = new URL(str);
@@ -73,27 +73,67 @@
             const reasons = [];
             let calculatedScore = 0.20;
 
+            // 1. Unencrypted HTTP protocol
+            if (u.protocol === "http:") {
+                calculatedScore += 0.15;
+                reasons.push("Insecure unencrypted HTTP connection (no TLS/HTTPS)");
+            }
+
+            // 2. IP address host
             if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
                 calculatedScore += 0.45;
                 reasons.push("Raw IP address used instead of legitimate domain name");
             }
 
+            // 3. Executable / Malware Payload Extension in Path (.arm, .exe, .sh, .apk, etc.)
+            const exeMatch = u.pathname.toLowerCase().match(/\.(arm|mips|x86|sh|elf|bin|exe|scr|bat|ps1|vbs|apk|dmg|iso|jar|zip|rar)$/);
+            if (exeMatch) {
+                calculatedScore += 0.50;
+                reasons.push(`Direct executable or binary payload download detected (.${exeMatch[1]})`);
+            }
+
+            // 4. Short / Cryptic Domain or URL Shortener Pattern (e.g., kpq.at)
+            const baseDomain = host.replace(/^www\./, "").split(".")[0];
+            if (baseDomain.length <= 3 && !/^(ibm|hp|att|ups|bbc|cnn|fox|nba|nfl|nih|gov)$/.test(baseDomain)) {
+                calculatedScore += 0.25;
+                reasons.push(`Short cryptic domain ('${host}') commonly used to mask destinations`);
+            }
+
+            // 5. Digits embedded in domain name (e.g., betwins7)
+            if (/\d/.test(baseDomain)) {
+                calculatedScore += 0.15;
+                reasons.push(`Numeric characters embedded in domain name ('${baseDomain}')`);
+            }
+
+            // 6. Hyphens
             const hyphens = (host.match(/-/g) || []).length;
             if (hyphens >= 2) {
                 calculatedScore += 0.25;
                 reasons.push(`Multiple hyphens in domain (${hyphens} detected)`);
             }
 
-            const lures = ["login", "verify", "secure", "account", "bank", "update", "signin", "password", "confirm", "wallet", "crypto", "bonus", "alert", "support", "billing", "service", "validation", "claim", "free", "recovery"];
-            let lureCount = 0;
-            lures.forEach(function(w) {
-                if (host.includes(w) || path.includes(w)) lureCount++;
+            // 7. Phishing & Scam Lure Keywords (including betting/casino/referral lures)
+            const lures = [
+                "login", "verify", "secure", "account", "bank", "update", "signin",
+                "password", "confirm", "wallet", "crypto", "bonus", "alert", "support",
+                "billing", "service", "validation", "claim", "free", "recovery",
+                "bet", "win", "wins", "casino", "jackpot", "spin", "prize", "reward"
+            ];
+            const matchedLures = lures.filter(function(w) {
+                return host.includes(w) || path.includes(w);
             });
-            if (lureCount > 0) {
-                calculatedScore += Math.min(0.40, 0.15 * lureCount);
-                reasons.push(`Contains phishing lure keywords (${lureCount} detected)`);
+            if (matchedLures.length > 0) {
+                calculatedScore += Math.min(0.40, 0.15 * matchedLures.length);
+                reasons.push(`High-risk lure keywords detected (${matchedLures.slice(0, 3).join(", ")})`);
             }
 
+            // 8. Referral / Tracking Parameter Obfuscation (e.g., ?r=ghd8054)
+            if (u.search && /[?&](r|ref|aff|sub|clickid|campaign)=[a-z0-9]{5,}/i.test(u.search)) {
+                calculatedScore += 0.15;
+                reasons.push("Obfuscated affiliate or redirect tracking parameter in query string");
+            }
+
+            // 9. Brand Impersonation
             const brands = ["paypal", "facebook", "google", "apple", "microsoft", "netflix", "amazon", "binance", "instagram", "chase"];
             brands.forEach(function(b) {
                 if (host.includes(b) && !host.endsWith(`.${b}.com`)) {
@@ -102,14 +142,26 @@
                 }
             });
 
-            if (/\.(xyz|top|club|work|gq|cf|tk|ml|ga|rest|fit|site|live)$/i.test(host)) {
-                calculatedScore += 0.30;
-                reasons.push("High-risk or low-reputation top-level domain (TLD)");
+            // 10. High risk TLD
+            if (/\.(xyz|top|club|work|gq|cf|tk|ml|ga|rest|fit|site|live|at|cc|su)$/i.test(host)) {
+                calculatedScore += 0.20;
+                reasons.push(`Elevated-risk or frequently abused TLD (.${host.split(".").pop()})`);
             }
 
+            // 11. Excessive length
             if (str.length > 75) {
                 calculatedScore += 0.15;
                 reasons.push(`Excessively long URL string (${str.length} characters)`);
+            }
+
+            // 12. Add ML engine breakdown if cached from backend
+            if (cachedData) {
+                if (Number(cachedData.supervised_score) >= 0.65) {
+                    reasons.push(`XGBoost classifier flagged structural phishing pattern (${Math.round(cachedData.supervised_score * 100)}%)`);
+                }
+                if (Number(cachedData.anomaly_score) >= 0.65) {
+                    reasons.push(`Isolation Forest detected out-of-distribution URL anomaly (${Math.round(cachedData.anomaly_score * 100)}%)`);
+                }
             }
 
             if (reasons.length === 0) {
@@ -118,7 +170,7 @@
 
             return {
                 domain: host,
-                score: Math.min(0.99, Math.max(0.40, calculatedScore)),
+                score: Math.min(0.99, Math.max(0.25, calculatedScore)),
                 reasons: reasons
             };
         }
@@ -220,7 +272,7 @@
         }
 
         targetUrlText.textContent = decodedUrl;
-        const localAnalysis = analyzeUrlSignals(decodedUrl);
+        const localAnalysis = analyzeUrlSignals(decodedUrl, null);
 
         const finalScore = Number(scoreParam) || localAnalysis.score;
         const pct = Math.round(finalScore * 100);
@@ -248,14 +300,10 @@
             chrome.storage.session.get([decodedUrl], function (items) {
                 if (items && items[decodedUrl]) {
                     const cached = items[decodedUrl];
-                    if (cached.reason && cached.reason !== "Normal structural profile") {
-                        const splitReasons = cached.reason.split(";").map(function (s) {
-                            return s.trim();
-                        }).filter(Boolean);
-                        if (splitReasons.length > 0) renderIndicators(splitReasons);
-                    }
+                    const enrichedAnalysis = analyzeUrlSignals(decodedUrl, cached);
+                    renderIndicators(enrichedAnalysis.reasons);
                     if (cached.threat_intel) {
-                        renderInvestigationGrid(cached.threat_intel, localAnalysis);
+                        renderInvestigationGrid(cached.threat_intel, enrichedAnalysis);
                     }
                 }
             });
@@ -276,7 +324,9 @@
                     chrome.runtime.sendMessage({ type: "PG_INVESTIGATE", url: decodedUrl }, function (res) {
                         if (investigationStatus) investigationStatus.textContent = "Analysis Complete";
                         if (!chrome.runtime.lastError && res && res.ok && res.data) {
-                            renderInvestigationGrid(res.data, analyzeUrlSignals(decodedUrl));
+                            const updatedAnalysis = analyzeUrlSignals(decodedUrl, res.data);
+                            renderIndicators(updatedAnalysis.reasons);
+                            renderInvestigationGrid(res.data, updatedAnalysis);
                         }
                     });
                 }
