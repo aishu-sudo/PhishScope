@@ -7,7 +7,9 @@ import ScanHistory from './components/ScanHistory';
 import CyberBackground from './components/CyberBackground';
 import DownloadModal from './components/DownloadModal';
 import { API_BASE_URL } from './config';
-
+const params = new URLSearchParams(window.location.search);
+const initialTab = params.get("tab") === "network" ? "network" : "inspector";
+const initialUrl = params.get("url") || "";
 export default function App() {
   const getInitialTabState = () => {
     try {

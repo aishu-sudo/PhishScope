@@ -3,6 +3,10 @@ import { Search, ShieldAlert, ShieldCheck, AlertTriangle, Zap, Server, Lock, Glo
 import { safeFetch } from '../config';
 import { analyzeUrlLocal } from '../utils/localAnalysis';
 
+
+const params = new URLSearchParams(window.location.search);
+const initialTab = params.get("tab") === "network" ? "network" : "inspector";
+const initialUrl = params.get("url") || "";
 export default function UrlScanner({ onScanComplete }) {
   const [urlInput, setUrlInput] = useState('');
   const [loading, setLoading] = useState(false);
