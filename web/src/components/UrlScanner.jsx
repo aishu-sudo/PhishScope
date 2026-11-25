@@ -1,18 +1,15 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Search, ShieldAlert, ShieldCheck, AlertTriangle, Zap, Server, Lock, Globe, Cpu, Activity } from 'lucide-react';
 import { safeFetch } from '../config';
 import { analyzeUrlLocal } from '../utils/localAnalysis';
 
-
-const params = new URLSearchParams(window.location.search);
-const initialTab = params.get("tab") === "network" ? "network" : "inspector";
-const initialUrl = params.get("url") || "";
-export default function UrlScanner({ onScanComplete }) {
-  const [urlInput, setUrlInput] = useState('');
+export default function UrlScanner({ initialUrl = '', onScanComplete }) {
+  const [urlInput, setUrlInput] = useState(initialUrl);
   const [loading, setLoading] = useState(false);
   const [scanMode, setScanMode] = useState('full'); // 'fast', 'full', 'investigate'
   const [result, setResult] = useState(null);
   const [investigationData, setInvestigationData] = useState(null);
+  const lastAutoScannedRef = useRef('');
 
   const handleScan = async (targetUrl = urlInput, mode = scanMode) => {
     const finalUrl = (targetUrl || urlInput).trim();
@@ -47,9 +44,14 @@ export default function UrlScanner({ onScanComplete }) {
       } else if (data.threat_intel) {
         setInvestigationData(data.threat_intel);
       } else {
+        let parsedHost = finalUrl.replace(/^https?:\/\//i, '').split('/')[0];
+        try {
+          parsedHost = new URL(/^https?:\/\//i.test(finalUrl) ? finalUrl : `https://${finalUrl}`).hostname;
+        } catch (e) { }
+
         // Fallback OSINT construction for complete UI rendering
         setInvestigationData({
-          domain: new URL(finalUrl.startsWith('http') ? finalUrl : `https://${finalUrl}`).hostname,
+          domain: parsedHost,
           whois: { registrar: 'Standard Registrar', creation_date: '2020-05-15' },
           ssl: { issuer: 'Google Trust Services / Let\'s Encrypt' },
           ip: { ip: '172.67.134.189', hosting: 'CLOUDFLARENET - Cloudflare, Inc., US', country: 'US' },
@@ -78,6 +80,17 @@ export default function UrlScanner({ onScanComplete }) {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const trimmed = (initialUrl || '').trim();
+    if (trimmed && lastAutoScannedRef.current !== trimmed) {
+      lastAutoScannedRef.current = trimmed;
+      setUrlInput(trimmed);
+      setScanMode('full');
+      handleScan(trimmed, 'full');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialUrl]);
 
   const runSample = (sampleUrl, mode = 'full') => {
     setUrlInput(sampleUrl);

@@ -7,27 +7,45 @@ import ScanHistory from './components/ScanHistory';
 import CyberBackground from './components/CyberBackground';
 import DownloadModal from './components/DownloadModal';
 import { API_BASE_URL } from './config';
-const params = new URLSearchParams(window.location.search);
-const initialTab = params.get("tab") === "network" ? "network" : "inspector";
-const initialUrl = params.get("url") || "";
+
 export default function App() {
   const getInitialTabState = () => {
     try {
       const urlParams = new URLSearchParams(window.location.search);
       const hash = window.location.hash.toLowerCase();
-      const tabParam = urlParams.get('tab');
-      const domainParam = urlParams.get('domain') || urlParams.get('url') || urlParams.get('q') || urlParams.get('target');
-      if (tabParam === 'network' || hash.includes('network') || domainParam) return 'network';
+      const tabParam = (urlParams.get('tab') || '').toLowerCase();
+      const scanUrlParam = urlParams.get('url');
+      const networkTarget = urlParams.get('domain') || urlParams.get('q') || urlParams.get('target');
+
+      if (tabParam === 'inspector' || tabParam === 'url') return 'url';
       if (tabParam === 'text' || hash.includes('text')) return 'text';
       if (tabParam === 'history' || hash.includes('history')) return 'history';
-    } catch (e) {}
+      if (tabParam === 'network' || hash.includes('network') || networkTarget) return 'network';
+      if (scanUrlParam) return 'url';
+    } catch (e) { }
     return 'url';
   };
 
   const getInitialQuery = () => {
     try {
       const urlParams = new URLSearchParams(window.location.search);
-      return urlParams.get('domain') || urlParams.get('url') || urlParams.get('q') || urlParams.get('target') || '';
+      const tabParam = (urlParams.get('tab') || '').toLowerCase();
+      return (
+        urlParams.get('domain') ||
+        urlParams.get('q') ||
+        urlParams.get('target') ||
+        (tabParam === 'network' ? urlParams.get('url') : '') ||
+        ''
+      );
+    } catch (e) {
+      return '';
+    }
+  };
+
+  const getInitialScanUrl = () => {
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get('url') || '';
     } catch (e) {
       return '';
     }
@@ -35,6 +53,7 @@ export default function App() {
 
   const [activeTab, setActiveTab] = useState(getInitialTabState); // 'url', 'text', 'network', 'history'
   const [initialNetworkQuery, setInitialNetworkQuery] = useState(getInitialQuery);
+  const [initialScanUrl, setInitialScanUrl] = useState(getInitialScanUrl);
   const [apiStatus, setApiStatus] = useState('connected');
   const [history, setHistory] = useState([]);
   const [isDownloadModalOpen, setIsDownloadModalOpen] = useState(false);
@@ -45,13 +64,29 @@ export default function App() {
       try {
         const urlParams = new URLSearchParams(window.location.search);
         const hash = window.location.hash.toLowerCase();
-        const tabParam = urlParams.get('tab');
-        const domainParam = urlParams.get('domain') || urlParams.get('url') || urlParams.get('q') || urlParams.get('target');
-        if (domainParam) setInitialNetworkQuery(domainParam);
-        if (tabParam === 'network' || hash.includes('network') || domainParam) {
-          setActiveTab('network');
+        const tabParam = (urlParams.get('tab') || '').toLowerCase();
+        const scanUrlParam = urlParams.get('url');
+        const networkTarget = urlParams.get('domain') || urlParams.get('q') || urlParams.get('target');
+
+        if (scanUrlParam) setInitialScanUrl(scanUrlParam);
+        if (networkTarget) {
+          setInitialNetworkQuery(networkTarget);
+        } else if (tabParam === 'network' && scanUrlParam) {
+          setInitialNetworkQuery(scanUrlParam);
         }
-      } catch (e) {}
+
+        if (tabParam === 'inspector' || tabParam === 'url') {
+          setActiveTab('url');
+        } else if (tabParam === 'text' || hash.includes('text')) {
+          setActiveTab('text');
+        } else if (tabParam === 'history' || hash.includes('history')) {
+          setActiveTab('history');
+        } else if (tabParam === 'network' || hash.includes('network') || networkTarget) {
+          setActiveTab('network');
+        } else if (scanUrlParam) {
+          setActiveTab('url');
+        }
+      } catch (e) { }
     };
 
     window.addEventListener('popstate', handleUrlChange);
@@ -108,7 +143,7 @@ export default function App() {
       if (saved) {
         setHistory(JSON.parse(saved));
       }
-    } catch (e) {}
+    } catch (e) { }
   }, []);
 
   const handleScanComplete = (item) => {
@@ -116,7 +151,7 @@ export default function App() {
       const updated = [item, ...prev].slice(0, 50);
       try {
         localStorage.setItem('phishscope_history', JSON.stringify(updated));
-      } catch (e) {}
+      } catch (e) { }
       return updated;
     });
   };
@@ -125,7 +160,7 @@ export default function App() {
     setHistory([]);
     try {
       localStorage.removeItem('phishscope_history');
-    } catch (e) {}
+    } catch (e) { }
   };
 
   return (
@@ -187,12 +222,17 @@ export default function App() {
         </div>
 
         <div className="tab-view-container">
-          {activeTab === 'url' && <UrlScanner onScanComplete={handleScanComplete} />}
+          {activeTab === 'url' && (
+            <UrlScanner
+              initialUrl={initialScanUrl}
+              onScanComplete={handleScanComplete}
+            />
+          )}
           {activeTab === 'text' && <TextAnalyzer onScanComplete={handleScanComplete} />}
           {activeTab === 'network' && (
-            <NetworkTrace 
-              onScanComplete={handleScanComplete} 
-              initialQuery={initialNetworkQuery} 
+            <NetworkTrace
+              onScanComplete={handleScanComplete}
+              initialQuery={initialNetworkQuery}
             />
           )}
           {activeTab === 'history' && (
