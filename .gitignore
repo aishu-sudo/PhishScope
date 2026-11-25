@@ -26,3 +26,6 @@ cloudflared.exe
 scratch/
 *.zip
 !web/public/*.zip
+Research/data/
+Research/models/
+Research/venv311/
