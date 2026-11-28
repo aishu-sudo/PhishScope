@@ -8,7 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
 > **Live Web Application**: [https://phishscope-web.vercel.app/](https://phishscope-web.vercel.app/)  
-> **Source Code**: [https://github.com/marufahmedanik/phishscope](https://github.com/marufahmedanik/phishscope)
+> **Source Code**: [https://github.com/aishu-sudo/PhishScope](https://github.com/aishu-sudo/PhishScope)
 
 ---
 
@@ -115,22 +115,16 @@ uvicorn app.main:app --reload --port 8000
 ## 👥 Research & Development Team
 
 Developed as a Cyber Security Capstone Project:
+- **Jannatul Ferdaus Oishi** — *Network Routing & Forensics*
 - **Md. Maruf Ahmed Anik** — *Full-Stack Architecture & Threat Intelligence* ([GitHub](https://github.com/marufahmedanik))
 - **MD Arham Jawad Akib** — *Machine Learning & Anomaly Modeling*
-- **Jannatul Ferdaus Oishi** — *Network Routing & Forensics*
 - **Mahin Ahmed Meghla** — *NLP & Social Engineering Classification*
 
+### 🤝 Contributors
+- **Aishu** ([GitHub](https://github.com/aishu-sudo)) — *Browser Extension & Network-Layer Investigation*
+  - Chromium Manifest V3 extension: service worker, FastAPI integration, SAFE / SUSPICIOUS / DANGEROUS risk levels, scan interstitial and investigation warning panel
+  - Network-path investigation workflow: DNS → IP → ASN/ISP → traceroute → TLS → Zeek/Suricata correlation
+  - Debugging of threshold calibration and false positives across the extension and backend
 ---
 
-## 📜 Citation & Keywords
 
-```bibtex
-@software{phishscope2026,
-  author = {Anik, Md. Maruf Ahmed and Akib, MD Arham Jawad and Oishi, Jannatul Ferdaus and Meghla, Mahin Ahmed},
-  title = {PhishScope: A System for Detecting Phishing and Network Routing Using Machine Learning},
-  url = {https://phishscope-web.vercel.app/},
-  year = {2026}
-}
-```
-
-*Keywords: Phishing Detection, Malicious URL Scanner, BGP Route Forensics, Autonomous System Security, Machine Learning Cybersecurity, XGBoost, Isolation Forest, Threat Intelligence, Zeek Network Forensics, Suricata IDS.*
