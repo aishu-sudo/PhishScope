@@ -8,7 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
 > **Live Web Application**: [https://phishscope-web.vercel.app/](https://phishscope-web.vercel.app/)  
-> **Source Code**: [https://github.com/aishu-sudo/PhishScope](https://github.com/aishu-sudo/PhishScope)
+> **Source Code**: [https://github.com/aishu-sudo/PhishScope](https://github.com/aishu-sudo/PhishScope/)
 > **Our trained NLP model is available on Hugging Face**: [aishuzaman/phishguard-nlp-v2](https://huggingface.co/aishuzaman/phishguard-nlp-v2)
  
 ---
